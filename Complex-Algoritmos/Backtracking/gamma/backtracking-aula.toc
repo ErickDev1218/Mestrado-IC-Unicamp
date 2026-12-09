@@ -1,0 +1,9 @@
+\babel@toc {brazilian}{}\relax 
+\beamer@sectionintoc {1}{A ideia}{3}{0}{1}
+\beamer@sectionintoc {2}{N Rainhas}{6}{0}{2}
+\beamer@sectionintoc {3}{Árvores de jogo}{13}{0}{3}
+\beamer@sectionintoc {4}{Soma de Subconjuntos}{17}{0}{4}
+\beamer@sectionintoc {5}{Padrão geral}{24}{0}{5}
+\beamer@sectionintoc {6}{Segmentação de texto}{27}{0}{6}
+\beamer@sectionintoc {7}{LIS}{35}{0}{7}
+\beamer@sectionintoc {8}{Conclusão}{41}{0}{8}

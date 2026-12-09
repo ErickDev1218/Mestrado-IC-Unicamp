@@ -1,0 +1,69 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+
+\usepackage[utf8]{inputenc} % Para aceitar acentos
+\usepackage[T1]{fontenc}    % Para renderizar fontes com acentos corretamente
+\usepackage[brazil]{babel}  % Para português (hifenização, datas, etc.)
+\usepackage[a4paper, margin=2.5cm]{geometry} % Ajusta a largura da folha
+\usepackage[ruled,vlined, linesnumbered]{algorithm2e}% Escrever pseudocódigo
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{Prova 07 - Complexidade de algoritmos}
+\author{Antônio Erick Freitas Ferreira - 322980\\
+        \small Instituto de Computação - Unicamp - São Paulo - Brasil
+}
+
+\begin{document}
+\maketitle
+
+Seja $FBE$ o problema da fórmula booleana equilibrada, além disso, vou assumir que a quantidade de variáveis é sempre par. Para demonstrar que FBE é NP-completo é necessário demonstar que FBE $\in$ NP e FBE $\in$ NP-difícil.
+
+Bom, um algoritmo que recebe um certificado $x$ e verifica em tempo polinomial é completamente direto. Basta atribuir os valores das variáveis de $x$, verificar se a fórmula tem retorno 1 e verificar se exatamente metade das variáveis são verdadeiras. Seja $F$ o algoritmo que realiza esses passos. Um verificador pode ser dado como segue:
+
+\begin{algorithm}[H]
+\SetAlgoLined
+\caption{Verificador FBE}
+\KwIn{Fórmula booleana $\phi$ e certificado $x$}
+\KwOut{1 se $F(\phi,x) = 1$, 0 caso contrário}
+
+\If{$F(\phi,x) = 1$}{
+        \Return 1
+}
+\Return 0
+
+\end{algorithm}
+
+Portanto, FBE $\in$ NP.
+
+Agora, para demonstrar que FBE $\in$ NP-difícil, é necessário reduzir um problema conhecido NP-completo para FBE. Aqui, usarei uma redução do problema SAT para FBE, sabendo que SAT é NP-completo. A ideia é transformar uma fórmula booleana $\phi \in$ SAT em uma fórmula booleana equilibrada $\phi' \in$ FBE de tal forma que $\phi$ seja satisfatível se e somente se $\phi'$ admitir uma atribuição equilibrada que a satisfaça.
+
+Dado uma fórmula booleana $\phi$ com $n$ variáveis, podemos criar uma nova fórmula $\phi'$ adicionando $n$ novas variáveis e cláusulas que garantam que exatamente metade das variáveis sejam verdadeiras. Seja as variáveis originais $x_1, x_2, \ldots, x_n$ e as novas variáveis $y_1, y_2, \ldots, y_n$. A fórmula $\phi'$ pode ser construída da seguinte forma:
+
+\begin{equation}
+\phi' = \phi \land (y_1 \lor \neg y_1) \land (y_2 \lor \neg y_2) \land \ldots \land (y_n \lor \neg y_n)
+\end{equation}
+
+Se considerarmos que existe um algoritmo $A$ que resolve FBE em tempo polinomial, então podemos usar esse algoritmo para resolver SAT em tempo polinomial, o que é uma contradição, pois SAT é NP-completo.
+
+Por fim, precisamos mostrar que a redução de SAT para FBE é feita em tempo polinomial e que $\phi \text{ é satisfatível} \iff \phi' \text{ admitir uma atribuição equilibrada que a satisfaça}$.
+
+A princípio, a construção de $\phi'$ é linear na quantidade de variáveis de $\phi$, pois estamos apenas adicionando $n$ novas variáveis e cláusulas. Portanto, a redução é feita em tempo polinomial. 
+
+($\Longleftarrow$) Além disso, se o algoritmo $A$ encontrar uma atribuição equilibrada que satisfaça $\phi'$, então podemos extrair a atribuição das variáveis originais $x_1, x_2, \ldots, x_n$ e verificar que ela satisfaz $\phi$. Isso se da pela construção de $\phi'$, note que a parte da fórmula $\phi$ permanece inalterada, e a adição das novas variáveis $y_i$ não interfere na satisfatibilidade da fórmula original, pois $(y_i \lor \neg y_i) = 1$ independente da atribuição, isto é, são \textbf{tautologias}. Portanto, se $\phi'$ é satisfatível com uma atribuição equilibrada, então $\phi$ também é satisfatível.
+
+($\Longrightarrow$) Por outro lado, se $\phi$ é satisfatível, então existe uma atribuição das variáveis $x_1, x_2, \ldots, x_n$ que satisfaz $\phi$. Podemos então atribuir valores às novas variáveis $y_1, y_2, \ldots, y_n$ baseado na atribuição das variáveis originais da seguinte forma. Seja $k$ o número de variáveis verdadeiras em $phi$, como as cláusulas adicionais em $\phi'$ são tautologias, podemos escolher $n-k$ variáveis $y_i$ para serem verdadeiras e $k$ variáveis $y_i$ para serem falsas, garantindo que exatamente metade das variáveis em $\phi'$ sejam verdadeiras. Isso garante que a atribuição resultante para $\phi'$ seja equilibrada e satisfaça a fórmula.
+
+Portanto, como $SAT \leq_p FBE$ e FBE $\in$ NP, podemos concluir que FBE $\in$ NP-completo.
+
+
+
+
+\end{document}

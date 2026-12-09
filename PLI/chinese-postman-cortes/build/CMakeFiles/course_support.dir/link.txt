@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcourse_support.a CMakeFiles/course_support.dir/vendor/optimization_v3/src/mygraphlib.cpp.o CMakeFiles/course_support.dir/vendor/optimization_v3/src/geompack.cpp.o CMakeFiles/course_support.dir/vendor/optimization_v3/src/myutils.cpp.o CMakeFiles/course_support.dir/vendor/optimization_v3/src/mycolor.cpp.o CMakeFiles/course_support.dir/vendor/optimization_v3/src/deprecated.cpp.o
+/usr/bin/ranlib libcourse_support.a

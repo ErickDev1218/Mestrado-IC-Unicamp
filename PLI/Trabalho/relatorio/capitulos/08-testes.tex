@@ -1,0 +1,175 @@
+\chapter{Testes e validação}
+\label{cap:testes}
+
+\section{Filosofia: oráculos independentes}
+
+Um algoritmo exato pode estar errado de formas silenciosas: um limitante inferior maior que
+o ótimo (por exemplo, usando $\zpmr$ sem certificação) produz uma saída de aparência
+perfeita (``ótimo provado'') e falsa. Para pegar esses erros, o código foi conferido por
+\textbf{oráculos que não compartilham nenhuma linha com o solver em C++}, escritos em
+Python (só biblioteca padrão), em \arq{entrega-final/testes/}.
+
+\begin{center}
+\begin{tabular}{@{}lp{9.6cm}@{}}
+\toprule
+script & o que confere \\
+\midrule
+\arq{forca_bruta.py} & $\OPT$ exato de instâncias pequenas, por \textbf{dois} métodos
+independentes \\
+\arq{pl_completo.py} & $\zlp$ exato, enumerando \textbf{todas} as colunas \\
+\arq{verificar_saida.py} & formato, viabilidade e a validade do limitante gravado \\
+\arq{testar_tempo.py} & o limite de tempo $T$, executando o \codigo{binpack} \\
+\arq{gerar_instancias.py} & instâncias de quatro famílias \\
+\arq{gerar_ramificacao.py} & instâncias em que $\ceil{\zlp}<\OPT$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Força bruta: dois métodos que se conferem}
+
+\paragraph{Busca em profundidade (DFS).} Os itens, em ordem decrescente de tamanho, são
+colocados um a um num recipiente já aberto (se cabe e não conflita) ou em \textbf{um}
+recipiente novo. Abrir ``o'' recipiente novo de uma só forma quebra a simetria entre
+recipientes (não importa \emph{qual} recipiente vazio recebe o item). Poda: com $m$
+recipientes abertos, espaço livre $F$ e volume restante $R$, qualquer completamento usa pelo
+menos $m+\ceil{\max(0,R-F)/C}$ recipientes; se isso já é $\ge$ o melhor conhecido, poda.
+
+\paragraph{Programação dinâmica sobre subconjuntos.} Para $S\subseteq I$ (representado por
+uma máscara de bits),
+\[
+  \OPT[\emptyset]=0,\qquad
+  \OPT[S]=\min\big\{1+\OPT[S\setminus B]\ :\ B\subseteq S \text{ válido},\ \min S\in B\big\}.
+\]
+Exigir que $B$ contenha o \emph{menor} item de $S$ evita contar a mesma partição várias
+vezes. A validade de cada máscara é pré-calculada incrementalmente (máscara sem o bit mais
+baixo, mais um teste de carga e de conflito do item retirado). Custo $O(3^n)$; usado até
+$n=14$.
+
+Os dois métodos não compartilham código de busca: concordaram em todas as 60 instâncias
+pequenas e no exemplo.
+
+\section{O PL completo}
+
+\arq{pl_completo.py} enumera todos os recipientes válidos (recursão com conjunto de itens
+bloqueados por conflito), escreve o PL de (M) no formato \arq{.lp} e o resolve com o
+\codigo{gurobi\_cl} (o executável de linha de comando do Gurobi). Assim $\zlp$ é obtido sem o
+nosso C++, e serve para conferir o Lema 6:
+\begin{itemize}
+  \item com só a heurística de pricing: $\zpmr\ge\zlp$ \emph{sempre} (violação seria bug);
+  \item com o pricing exato: $\zpmr=\zlp$ \emph{exatamente}.
+\end{itemize}
+
+\section{O verificador}
+\label{sec:verificador}
+
+\arq{verificar_saida.py} confere uma saída do \codigo{binpack}:
+\begin{enumerate}
+  \item formato (Seção 9.3) e número de recipientes $=$ valor;
+  \item viabilidade: partição de $\{1..n\}$, capacidade e conflitos;
+  \item $\text{limitante trivial}\le LB\le\text{valor}$;
+  \item com $\OPT$ conhecido: $LB\le\OPT\le\text{valor}$, e se $LB=\text{valor}$
+    (otimalidade declarada) então $\text{valor}=\OPT$.
+\end{enumerate}
+O item 4 é o mais importante: ele pega um limitante \textbf{inválido}. O verificador foi
+testado com saídas propositalmente erradas (conflito, carga excedida, $LB>\OPT$, ``ótimo''
+falso, linha faltando) e acusou todas.
+
+\section{As famílias de instâncias}
+
+\begin{center}
+\begin{tabular}{@{}lp{9.8cm}@{}}
+\toprule
+família & construção ($C=100$, tamanhos uniformes em $[10,50]$) \\
+\midrule
+\arq{semconf} & $k=0$: bin packing clássico \\
+\arq{pequenas} & $\approx n/2$ classes de 2 a 4 itens, sorteadas (podem se sobrepor) \\
+\arq{grandes} & 1 a 3 classes com 30\%--60\% dos itens cada (cota de classe forte) \\
+\arq{densidade}$d$ & cada par vira uma classe de 2 itens com probabilidade $d\in\{0{,}2;\ 0{,}5\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+O lote padrão tem 60 instâncias pequenas ($n=6$ a 12, $\OPT$ por força bruta), 20 médias
+($n=30$ e 60) e 20 grandes ($n=120$ e 200). Como as sementes são fixas, o lote é
+reproduzível byte a byte.
+
+\section{A propriedade IRUP e a busca por instâncias difíceis}
+\label{sec:irup}
+
+Para testar a árvore contra a força bruta, precisávamos de instâncias pequenas em que
+$\ceil{\zlp}<\OPT$: nelas a raiz não basta e a árvore precisa \emph{provar} o limitante.
+Sorteamos \textbf{9\,000} instâncias aleatórias pequenas (itens maiores, conflitos variados,
+grafos densos) e \textbf{nenhuma} tinha $\ceil{\zlp}<\OPT$.
+
+Isso não é um defeito do gerador: é um fenômeno conhecido. Diz-se que uma instância tem a
+\emph{propriedade de arredondamento inteiro} (IRUP, \emph{integer round-up property}) se
+$\OPT=\ceil{\zlp}$. Para o bin packing (e o \emph{cutting stock}), a formulação por conjuntos
+de Gilmore e Gomory \cite{gilmore} é tão forte que quase toda instância tem IRUP, e conjectura-
+se (MIRUP, \emph{modified IRUP} \cite{mirup}) que sempre $\OPT\le\ceil{\zlp}+1$.
+Instâncias sem IRUP são raras e costumam ser construídas de propósito.
+
+\section{Instâncias de Mycielski}
+\label{sec:mycielski}
+
+A saída veio dos conflitos. Com tamanhos minúsculos (capacidade folgada), o problema vira
+coloração (\cref{sec:grafo}): $\OPT=\chi(G)$. E o PL de (M) vira o PL da \textbf{coloração
+fracionária}: as colunas são os conjuntos independentes, e
+\[
+  \zlp=\min\Big\{\sum_{B}x_B:\ \sum_{B\ni i}x_B=1\ \forall i,\ x\ge0\Big\}=\chi_f(G),
+\]
+o \emph{número cromático fracionário}. Logo, precisamos de grafos com
+$\ceil{\chi_f(G)}<\chi(G)$.
+
+\paragraph{A construção de Mycielski \cite{mycielski}.} Dado $G$ com vértices
+$v_1,\dots,v_n$, o grafo $M(G)$ tem vértices $u_1,\dots,u_n$ (uma cópia de $G$),
+$w_1,\dots,w_n$ e $z$, com arestas:
+\begin{itemize}
+  \item as arestas de $G$ entre os $u_i$;
+  \item $w_i$ ligado a cada vizinho (em $G$) de $u_i$;
+  \item $z$ ligado a todos os $w_i$.
+\end{itemize}
+Resultados clássicos: $\chi(M(G))=\chi(G)+1$ e (Larsen, Propp e Ullman \cite{lpu})
+$\chi_f(M(G))=\chi_f(G)+1/\chi_f(G)$.
+
+\paragraph{O grafo de Grötzsch} é $M(C_5)$, com 11 vértices. Para o ciclo $C_5$:
+$\chi=3$ e $\chi_f=5/2$. Logo
+\[
+  \chi(\text{Grötzsch})=4,\qquad
+  \chi_f(\text{Grötzsch})=\frac52+\frac25=\frac{29}{10}=2{,}9,\qquad
+  \ceil{2{,}9}=3<4.
+\]
+Exatamente o que procurávamos. E o nosso programa calculou $\zlp=2{,}9$ na raiz dessa
+instância (\cref{sec:arvore-grotzsch}), uma confirmação independente de que a geração de
+colunas está correta.
+
+\begin{observacao}
+Com conflitos, a diferença entre $\ceil{\zlp}$ e $\OPT$ pode ser \emph{arbitrariamente
+grande}, ao contrário do bin packing puro (em que se conjectura $\OPT\le\ceil{\zlp}+1$).
+Aplicando Mycielski repetidamente a partir de $C_5$, $\chi$ cresce uma unidade por passo,
+enquanto $\chi_f$ cresce cada vez menos ($\chi_f\mapsto\chi_f+1/\chi_f$, isto é, como
+$\sqrt{2r}$ após $r$ passos). Nessas instâncias, a árvore teria muito mais trabalho para
+provar a otimalidade.
+\end{observacao}
+
+\paragraph{As instâncias de \arq{ramificacao/}} (22 no total):
+\begin{itemize}
+  \item o grafo de Grötzsch original (tamanhos 1, $C=100$);
+  \item 20 variantes: itens renumerados ao acaso, tamanhos aleatórios pequenos, e de 0 a 4
+    itens extras com conflitos aleatórios. Cada uma foi conferida: $\OPT$ por força bruta e
+    $\zlp$ pelo PL completo, com $\ceil{\zlp}<\OPT$;
+  \item o Mycielskiano do grafo de Petersen (21 vértices; Petersen tem $\chi=3$ e
+    $\chi_f=5/2$, então $M(\text{Petersen})$ tem $\chi=4$ e $\chi_f=2{,}9$).
+\end{itemize}
+
+\section{O teste do limite de tempo}
+
+\arq{testar_tempo.py} executa o \codigo{binpack} com vários valores de $T$ (de 0 a 3 s),
+mede o tempo real de cada execução e verifica cada saída com o verificador (com $\OPT$,
+quando conhecido). Relata o maior ``estouro'' (tempo real $-T$).
+
+\section{Casos de borda da entrada}
+
+Além das famílias, foram testados à mão: $n=1$ (com e sem classe); todos os itens com
+tamanho $C$; uma classe com todos os itens; classe vazia, classe unitária e itens
+\emph{repetidos} numa classe (\codigo{4 1 1 2 2}, que o \codigo{main} reduz a $\{1,2\}$);
+comentários e linhas em branco no meio do arquivo; classes sobrepostas; e $n=500$ com
+$T=5$ s. Todos corretos, com $\OPT$ conferido pela força bruta.

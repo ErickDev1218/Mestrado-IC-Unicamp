@@ -1,0 +1,17 @@
+# valor da solucao (numero de recipientes)
+10
+# limitante inferior
+10
+# numero de recipientes
+10
+# itens de cada recipiente
+1 16 22
+3 6 9
+5 12 19
+7 11 18
+8 20 25
+13 15 24
+14 23 26
+17
+21 27
+2 4 10

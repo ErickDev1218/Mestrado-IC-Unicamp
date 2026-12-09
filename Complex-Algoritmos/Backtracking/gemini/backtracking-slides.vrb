@@ -1,0 +1,14 @@
+\frametitle{Variante Construtiva: Retornando o Subconjunto}
+\begin{block}{Construindo a Solução}
+        Em vez de apenas responder SIM ou NÃO, podemos retornar a lista de elementos que formam a soma $T$.
+    \end{block}
+\begin{lstlisting}[language=C]
+ConstructSubset(X, i, T):
+    if T == 0: return empty_set
+    if T < 0 or i == 0: return NIL
+    Y = ConstructSubset(X, i - 1, T)
+    if Y != NIL: return Y  // Solucao encontrada sem X[i]
+    Y = ConstructSubset(X, i - 1, T - X[i])
+    if Y != NIL: return Y U { X[i] }  // Solucao com X[i]
+    return NIL
+\end{lstlisting}

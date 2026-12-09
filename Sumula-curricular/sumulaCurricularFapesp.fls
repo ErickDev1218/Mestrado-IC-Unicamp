@@ -26,8 +26,6 @@ INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/ae/ae.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/tools/indentfirst.sty
-INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/tools/indentfirst.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/multirow/multirow.sty
@@ -237,9 +235,13 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/pslatex/pcrr8rn.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/adobe/times/ptmb8t.vf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/adobe/times/ptmr8c.vf
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmri8t.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/adobe/times/ptmri8t.vf
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmri8r.tfm
 INPUT sumulaCurricularFapesp.aux
 INPUT ./sumulaCurricularFapesp.out
 INPUT ./sumulaCurricularFapesp.out
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmb8a.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmr8a.pfb
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.pfb

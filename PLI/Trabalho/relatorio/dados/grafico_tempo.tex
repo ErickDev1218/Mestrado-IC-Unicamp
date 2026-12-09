@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, bar width=7pt, width=\textwidth, height=7.5cm,
+  ylabel={tempo (s)}, xtick={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15},
+  xticklabels={{d20/120/s1},{d20/120/s2},{d20/200/s1},{d20/200/s2},{d50/120/s1},{d50/120/s2},{d50/200/s1},{d50/200/s2},{peq/120/s1},{peq/120/s2},{peq/200/s1},{peq/200/s2},{sem/120/s1},{sem/120/s2},{sem/200/s1},{sem/200/s2}},
+  x tick label style={rotate=60,anchor=east,font=\scriptsize}, ymin=0,
+  legend style={at={(0.02,0.98)},anchor=north west,font=\scriptsize},
+  enlarge x limits=0.04]
+\addplot[fill=blue!55] coordinates {(0,1.190) (1,2.060) (2,3.810) (3,6.010) (4,0.010) (5,14.510) (6,37.050) (7,45.940) (8,0.150) (9,0.150) (10,1.600) (11,0.490) (12,0.010) (13,0.010) (14,0.030) (15,0.030)};
+\addplot[fill=orange!70] coordinates {(0,7.070) (1,8.360) (2,12.660) (3,14.200) (4,5.230) (5,8.670) (6,18.000) (7,12.000) (8,6.270) (9,6.240) (10,18.010) (11,18.010) (12,6.540) (13,6.290) (14,18.000) (15,18.000)};
+\addplot[fill=gray!40] coordinates {(0,0.551) (1,0.503) (2,2.288) (3,2.658) (4,0.243) (5,0.542) (6,2.638) (7,2.783) (8,0.495) (9,0.482) (10,1.949) (11,2.372) (12,0.463) (13,0.465) (14,2.003) (15,2.705)};
+\legend{pricing exato, arredondamento, {resto (PLs, heurísticas e árvore)}}
+\end{axis}
+\end{tikzpicture}

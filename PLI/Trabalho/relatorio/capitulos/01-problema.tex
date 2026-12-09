@@ -1,0 +1,188 @@
+\chapter{O problema}
+\label{cap:problema}
+
+\section{Motivação}
+
+Uma empresa precisa guardar ou transportar itens em recipientes idênticos, todos com a
+mesma capacidade, e quer usar o \textbf{menor número possível} de recipientes. Esse é o
+clássico problema de \emph{bin packing}. A variante deste projeto acrescenta
+\textbf{classes de conflito}: certos itens não podem dividir o mesmo recipiente (alimentos e
+produtos químicos, produtos de fornecedores concorrentes etc.).
+
+Há uma tensão entre os dois aspectos. A capacidade empurra para recipientes \emph{cheios};
+os conflitos obrigam a \emph{separar} itens, o que pode deixar espaço vazio. O problema é
+achar o melhor compromisso.
+
+\section{Definição formal}
+
+\begin{definicao}[Instância]
+Uma instância é formada por
+\begin{itemize}
+  \item um inteiro $n\ge 1$ e o conjunto de itens $I=\{1,\dots,n\}$;
+  \item a capacidade $C\in\N^*$;
+  \item um tamanho inteiro $s_i$ para cada item, com $0<s_i\le C$;
+  \item um inteiro $k\ge0$ e $k$ subconjuntos $S_1,\dots,S_k\subseteq I$, as
+        \emph{classes de conflito}.
+\end{itemize}
+As classes não precisam ser disjuntas, não precisam cobrir $I$ e podem ter qualquer
+tamanho. Uma classe com no máximo um item não restringe nada.
+\end{definicao}
+
+\begin{definicao}[Recipiente válido]
+\label[definicao]{def:recipiente}
+Um conjunto $B\subseteq I$ é um \emph{recipiente válido} se
+\begin{enumerate}[label=(\alph*)]
+  \item $s(B)\le C$ (capacidade); e
+  \item $\abs{B\cap S_t}\le 1$ para todo $t\in\{1,\dots,k\}$ (conflitos): dois itens
+        distintos de $B$ nunca pertencem a uma mesma classe.
+\end{enumerate}
+Denotamos por $\B$ o conjunto de todos os recipientes válidos \textbf{não vazios}.
+\end{definicao}
+
+\begin{definicao}[Solução viável e problema]
+Uma \emph{solução viável} é uma coleção $\mathcal{S}=\{B_1,\dots,B_m\}$ de recipientes
+válidos que forma uma \textbf{partição} de $I$: os $B_j$ são disjuntos dois a dois e
+$B_1\cup\dots\cup B_m=I$. O \emph{valor} da solução é $m$. O problema é encontrar uma
+solução viável de valor mínimo; esse valor é denotado $\OPT$.
+\end{definicao}
+
+\begin{observacao}[Propriedade de hereditariedade]
+\label[observacao]{obs:hereditaria}
+Se $B$ é um recipiente válido e $B'\subseteq B$, então $B'$ também é válido: a carga só
+diminui ($s(B')\le s(B)\le C$) e $\abs{B'\cap S_t}\le\abs{B\cap S_t}\le1$. Essa observação
+simples é usada em \textbf{quatro} lugares deste trabalho: para ignorar itens de dual
+não positivo no pricing (\cref{sec:ignorar-negativos}), para reparar soluções da heurística
+de arredondamento (\cref{sec:reparo}), na prova da \cref{prop:sem-artificiais} e no
+argumento de que $x_B\le1$ é implicado em (M).
+\end{observacao}
+
+\section{O exemplo do enunciado}
+\label{sec:exemplo}
+
+O enunciado (Seção 7) traz uma instância com $n=8$, $C=10$, $k=3$ e
+\[
+  S_1=\{1,2\},\qquad S_2=\{3,4\},\qquad S_3=\{5,6,7\}.
+\]
+\begin{center}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+item $i$ & 1&2&3&4&5&6&7&8\\
+tamanho $s_i$ & 5&5&4&4&3&3&3&3\\
+classe & $S_1$&$S_1$&$S_2$&$S_2$&$S_3$&$S_3$&$S_3$&--\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Uma solução com quatro recipientes é $B_1=\{1,3\}$, $B_2=\{2,5\}$, $B_3=\{4,6,8\}$ e
+$B_4=\{7\}$, com cargas 9, 8, 10 e 3 (\cref{fig:exemplo}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.28cm,
+  it/.style={draw,minimum width=1.2cm,anchor=south west,inner sep=0pt,font=\scriptsize}]
+  \def\cA{red!25}\def\cB{blue!20}\def\cC{green!25}\def\cN{gray!15}
+  \draw[dashed,gray] (-0.3,10) -- (7.8,10) node[right,black,font=\scriptsize]{$C=10$};
+  % B1
+  \node[it,fill=\cA,minimum height=5*0.28cm] at (0,0) {1 (5)};
+  \node[it,fill=\cB,minimum height=4*0.28cm] at (0,5) {3 (4)};
+  \node[font=\small] at (0.6,-1.4) {$B_1$};
+  % B2
+  \node[it,fill=\cA,minimum height=5*0.28cm] at (2,0) {2 (5)};
+  \node[it,fill=\cC,minimum height=3*0.28cm] at (2,5) {5 (3)};
+  \node[font=\small] at (2.6,-1.4) {$B_2$};
+  % B3
+  \node[it,fill=\cB,minimum height=4*0.28cm] at (4,0) {4 (4)};
+  \node[it,fill=\cC,minimum height=3*0.28cm] at (4,4) {6 (3)};
+  \node[it,fill=\cN,minimum height=3*0.28cm] at (4,7) {8 (3)};
+  \node[font=\small] at (4.6,-1.4) {$B_3$};
+  % B4
+  \node[it,fill=\cC,minimum height=3*0.28cm] at (6,0) {7 (3)};
+  \node[font=\small] at (6.6,-1.4) {$B_4$};
+\end{tikzpicture}
+\caption{A solução do enunciado. Cada retângulo é um item $i\,(s_i)$. Vermelho: $S_1$;
+azul: $S_2$; verde: $S_3$; cinza: nenhuma classe.}
+\label{fig:exemplo}
+\end{figure}
+
+\begin{proposicao}[Proposição 3 do enunciado]
+\label[proposicao]{prop:opt4}
+O valor ótimo do exemplo é $\OPT=4$.
+\end{proposicao}
+\begin{proof}
+A solução acima mostra $\OPT\le4$. Suponha uma solução com 3 recipientes. Como
+$s(I)=30=3C$ e cada recipiente carrega no máximo 10, os três teriam carga
+\emph{exatamente} 10. O recipiente que contém o item 1 (tamanho 5) precisaria de outros
+itens somando exatamente 5. O item 2 é proibido ($1,2\in S_1$), e os tamanhos restantes,
+$\{4,4,3,3,3,3\}$, não têm subconjunto com soma 5 (as somas possíveis de um ou dois deles
+são 3, 4, 6, 7, 8). Contradição.
+\end{proof}
+
+Este exemplo vai acompanhar o relatório inteiro: nós o resolveremos com geração de colunas
+no \cref{cap:cg} e veremos que o algoritmo prova $\OPT=4$ \emph{já no nó raiz}.
+
+\section{Cotas inferiores simples}
+
+\begin{fato}[Fato 1 do enunciado]
+\label[fato]{fato:cotas}
+\begin{enumerate}[label=(\alph*)]
+  \item $\{\{1\},\dots,\{n\}\}$ é viável; logo toda instância tem solução e $\OPT\le n$.
+  \item $\OPT\ge\ceil{s(I)/C}$ (cota de volume).
+  \item $\OPT\ge\abs{S_t}$ para toda classe $S_t$ (cota de classe).
+\end{enumerate}
+\end{fato}
+\begin{proof}
+(a) Cada $\{i\}$ é válido: $s_i\le C$ e um único item não conflita consigo mesmo.
+(b) Numa solução com $m$ recipientes, $s(I)=\sum_j s(B_j)\le mC$, logo $m\ge s(I)/C$; como
+$m$ é inteiro, $m\ge\ceil{s(I)/C}$.
+(c) Os itens de $S_t$ precisam estar em recipientes dois a dois distintos.
+\end{proof}
+
+No exemplo, as duas cotas dão $\ceil{30/10}=3$ e $\max_t\abs{S_t}=3$; nenhuma alcança
+$\OPT=4$. O código fornecido calcula $\max\{\ceil{s(I)/C},\max_t\abs{S_t}\}$ e chama esse
+valor de limitante trivial.
+
+\begin{nocodigo}
+\codigo{BinPackingData::TrivialLowerBound()} em \arq{binpacking.h} (fornecido, sem
+alteração). O valor inicial de \codigo{data.lower\_bound} é esse limitante, e o
+limitante gravado pelo programa \emph{nunca} fica abaixo dele (exigência da Seção 10.5).
+\end{nocodigo}
+
+\section{Complexidade}
+
+\begin{fato}[Fato 2 do enunciado]
+O problema é NP-difícil, mesmo com $k=0$.
+\end{fato}
+\begin{proof}
+Com $k=0$ é o bin packing clássico, NP-difícil \cite{garey}.
+\end{proof}
+
+Ele também é NP-difícil quando a capacidade não importa: se todos os tamanhos forem
+minúsculos (por exemplo $s_i=1$ e $C\ge n$), o problema vira \textbf{coloração de grafos}
+(próxima seção), também NP-difícil. O problema combina, portanto, duas fontes de
+dificuldade.
+
+\section{O grafo de conflitos}
+\label{sec:grafo}
+
+\begin{definicao}[Grafo de conflitos]
+$G=(I,E)$, em que $\{i,j\}\in E$ (com $i\ne j$) se $i$ e $j$ pertencem a alguma classe
+comum.
+\end{definicao}
+
+Então $B$ é um recipiente válido se, e somente se, $B$ é um \textbf{conjunto
+independente} de $G$ com $s(B)\le C$. Cada classe $S_t$ induz uma \textbf{clique} de $G$; as
+classes são uma descrição compacta de $G$ quando ele é formado por cliques. Qualquer grafo
+pode ser descrito com uma classe de dois itens por aresta (é assim que a família
+``densidade'' das nossas instâncias de teste é gerada).
+
+\begin{intuicao}
+Dois casos extremos ajudam a pensar:
+\begin{itemize}
+  \item \textbf{sem conflitos} ($k=0$): bin packing clássico; só a capacidade importa;
+  \item \textbf{capacidade folgada} ($C\ge s(I)$): só os conflitos importam, e o problema
+        é colorir $G$ com o menor número de cores (cada cor é um recipiente), ou seja,
+        $\OPT=\chi(G)$, o \emph{número cromático}.
+\end{itemize}
+Esse segundo caso será crucial no \cref{cap:testes}: é por ele que encontramos instâncias
+em que o limitante do PL \emph{não} basta para provar a otimalidade.
+\end{intuicao}

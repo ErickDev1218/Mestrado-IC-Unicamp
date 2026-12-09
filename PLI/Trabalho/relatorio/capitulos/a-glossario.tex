@@ -1,0 +1,32 @@
+\chapter{Glossário}
+
+\begin{description}[style=nextline,leftmargin=1.5em]
+  \item[Admissível (coluna)] coluna que, num nó, contém cada grupo inteiro ou nenhum item
+    dele, e nenhum par ``separado''.
+  \item[Banco de colunas] todas as colunas já geradas, em qualquer nó, cada conjunto de itens
+    uma única vez.
+  \item[Branch-and-price] branch-and-bound em que a relaxação de cada nó é resolvida por
+    geração de colunas.
+  \item[Cascata] aplicar métodos do mais barato ao mais caro, passando ao seguinte só se o
+    anterior falhar (H1 $\to$ H2 $\to$ exato).
+  \item[Certificado] prova verificável de um limitante (por exemplo, um dual viável).
+  \item[Clique] conjunto de elementos dois a dois em conflito; cada classe é uma clique.
+  \item[Coluna] um recipiente válido, visto como coluna da matriz de (M).
+  \item[Custo reduzido] $\cred_B=1-u(B)$; negativo indica coluna que melhora o PMR.
+  \item[Degenerescência] iterações em que o valor do PL não muda, só as duais.
+  \item[Dual] variável $u_i$ associada à restrição do item $i$; ``preço'' do item.
+  \item[Farley (limitante de)] $\zlp\ge\zpmr/\alpha$, se $u(B)\le\alpha$ para todo $B$.
+  \item[Grupo] componente conexa do grafo de pares ``juntos'' de um nó.
+  \item[Incumbente] melhor solução viável conhecida.
+  \item[IRUP] \emph{integer round-up property}: $\OPT=\ceil{\zlp}$.
+  \item[Mycielski (construção de)] transforma $G$ em $M(G)$ com $\chi$ uma unidade maior e
+    $\chi_f$ só $1/\chi_f(G)$ maior.
+  \item[\codigo{ObjBound}] limitante provado pelo Gurobi para o ótimo de um programa inteiro.
+  \item[PMR] problema mestre restrito: o PL de (M) com só as colunas conhecidas.
+  \item[Pricing] problema de achar a coluna de menor custo reduzido (aqui, a mochila com
+    conflitos).
+  \item[Ryan--Foster] regra de branching sobre pares de itens (``juntos''/``separados'').
+  \item[Tailing-off] cauda longa da geração de colunas, com melhoras minúsculas.
+  \item[Union-find] estrutura de conjuntos disjuntos, usada para calcular os grupos.
+  \item[Warm start] reaproveitar a base do simplex anterior ao resolver um PL modificado.
+\end{description}

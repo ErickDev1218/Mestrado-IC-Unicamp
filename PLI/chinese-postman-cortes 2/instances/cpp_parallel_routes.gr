@@ -1,0 +1,17 @@
+nnodes nedges type
+5 8 graph
+nodename posx posy
+P 0 2
+Q 3 4
+R 6 2
+S 3 0
+T 9 2
+endpoint1 endpoint2 weight
+P Q 2
+P Q 7
+Q R 2
+R S 2
+S P 2
+Q S 3
+R T 4
+S T 9

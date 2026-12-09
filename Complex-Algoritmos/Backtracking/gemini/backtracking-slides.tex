@@ -1,0 +1,382 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\definecolor{mainblue}{RGB}{24, 76, 120}
+\definecolor{accentblue}{RGB}{41, 128, 185}
+\definecolor{darkgray}{RGB}{50, 50, 50}
+\definecolor{lightgray}{RGB}{245, 247, 250}
+\definecolor{codebg}{RGB}{240, 243, 246}
+\setbeamercolor{palette primary}{bg=mainblue,fg=white}
+\setbeamercolor{palette secondary}{bg=accentblue,fg=white}
+\setbeamercolor{palette tertiary}{bg=mainblue!80,fg=white}
+\setbeamercolor{structure}{fg=mainblue}
+\setbeamercolor{frametitle}{bg=mainblue,fg=white}
+\setbeamercolor{block title}{bg=mainblue,fg=white}
+\setbeamercolor{block body}{bg=lightgray,fg=darkgray}
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\small\color{darkgray},
+    keywordstyle=\bfseries\color{mainblue},
+    commentstyle=\itshape\color{gray},
+    stringstyle=\color{accentblue},
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{mainblue!30},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=5pt
+}
+\title[Videoaula: Backtracking]{Algoritmos de Backtracking: Projeto, Análise e Aplicações}
+\subtitle{Roteiro Didático para Videoaula de 60 Minutos}
+\author[Apresentação Individual]{Apresentação Individual -- Análise de Algoritmos}
+\institute[Universidade]{Baseado no capítulo de Jeff Erickson \& CLRS (3ª ed.)}
+\date{\today}
+\begin{document}
+\begin{frame}
+    \titlepage
+\end{frame}
+\begin{frame}{Roteiro da Videoaula (60 Minutos)}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Parte I: Fundamentos (20 min)}
+                \begin{itemize}
+                    \item Conceituação e Força Bruta Recursiva
+                    \item Origem Histórica: O \textit{Tâtonner} de Gauss
+                    \item O Problema das $N$-Rainhas ($N$-Queens)
+                    \item Execução Passo a Passo e Árvore de Recursão
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Parte II: Estudo Técnico \& Padrões (40 min)}
+                \begin{itemize}
+                    \item Soma de Subconjuntos (\textit{Subset Sum})
+                    \item Prova de Correção por Indução
+                    \item Análise de Complexidade de Pior Caso
+                    \item O Padrão Geral e Minimização de Estado
+                    \item Conexão com Programação Dinâmica
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+\begin{frame}{Bloco 1: O que é Backtracking?}
+    \begin{block}{Definição Fundamental}
+        O \textbf{Backtracking} é uma estratégia recursiva de resolução de problemas que constrói a solução de forma incremental, toma decisões passo a passo e retrocede assim que detecta um caminho inviável.
+    \end{block}
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item \textbf{Força Bruta Recursiva:} Explora sistematicamente todas as alternativas válidas.
+        \item \textbf{A Recursion Fairy:} Cada chamada recursiva é responsável por resolver o restante do problema a partir da decisão atual.
+        \item \textbf{Busca em Profundidade (DFS):} O processo equivale a percorrer a \textit{árvore de decisões} até atingir uma folha (solução) ou um beco sem saída (\textit{dead end}).
+    \end{itemize}
+\end{frame}
+\begin{frame}{Origem Histórica: O \textit{Tâtonner} de Gauss}
+    \begin{columns}[T]
+        \begin{column}{0.6\textwidth}
+            \begin{block}{A Intuição de Gauss (1836)}
+                Em carta a Heinrich Schumacher, Carl Friedrich Gauss descreveu a resolução do problema das 8 Rainhas como um processo metódico de \textit{tâtonner}.
+            \end{block}
+            \begin{itemize}
+                \item \textbf{Do francês \textit{tâtonner}:} Tatear ou apalpar às cegas no escuro.
+                \item \textbf{Ideia Central:} Avançar linha a linha no tabuleiro. Se uma posição for atacada, descarte-a; se for válida, avance tentativamente para a próxima linha.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.38\textwidth}
+            \begin{exampleblock}{Solução de Gauss para 8-Rainhas}
+                Vetor de posições: \\
+                $Q = [5, 7, 1, 4, 2, 8, 6, 3]$
+                \vspace{0.2cm}
+                Cada $Q[i]$ indica a coluna da rainha na linha $i$.
+            \end{exampleblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+\begin{frame}{Bloco 2: O Problema das $N$-Rainhas ($N$-Queens)}
+    \begin{block}{Formulação Formal}
+        Posicionar $n$ rainhas em um tabuleiro $n \times n$ de modo que nenhuma rainha ataque outra (isto é, duas rainhas não podem compartilhar a mesma linha, coluna ou diagonal).
+    \end{block}
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item \textbf{Representação do Estado:} Vetor $Q[1..n]$, onde $Q[i]$ guarda a coluna da rainha na linha $i$.
+        \item \textbf{Invariante Recursivo:} Ao tentar colocar a rainha na linha $r$, já temos posições válidas fixadas em $Q[1..r-1]$.
+        \item \textbf{Checagem de Conflito para rainha em $(r, j)$}:
+        \begin{itemize}
+            \item Mesma coluna: $Q[i] = j$
+            \item Diagonais: $Q[i] = j + r - i$ ou $Q[i] = j - r + i$
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+\begin{frame}[fragile]{Pseudocódigo: $N$-Queens (\texttt{PlaceQueens})}
+\begin{lstlisting}[language=C]
+PlaceQueens(Q[1..n], r):
+    if r == n + 1:
+        print Q[1..n]  // Caso Base: Solucao Completa Encontrada!
+    else:
+        for j = 1 to n:
+            legal = TRUE
+            for i = 1 to r - 1:
+                if (Q[i] == j) or (Q[i] == j + r - i) or (Q[i] == j - r + i):
+                    legal = FALSE
+            if legal:
+                Q[r] = j
+                PlaceQueens(Q[1..n], r + 1)  // Recurso!
+\end{lstlisting}
+\end{frame}
+\begin{frame}{Árvore de Recursão e Podas no $N$-Queens}
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \begin{block}{Estrutura da Árvore de Recursão}
+                \begin{itemize}
+                    \item \textbf{Raiz ($r=1$):} Tabuleiro vazio.
+                    \item \textbf{Nós Internos ($r \le n$):} Configurações parciais válidas em $Q[1..r-1]$.
+                    \item \textbf{Arestas:} Escolha da coluna $j$ para a linha $r$.
+                    \item \textbf{Folhas:}
+                    \begin{itemize}
+                        \item Sucesso: $r = n+1$ (solução válida).
+                        \item Poda (Beco Sem Saída): Nenhum $j$ é legal na linha $r$.
+                    \end{itemize}
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \begin{alertblock}{Conceito de Poda (\textit{Pruning})}
+                O algoritmo não explora as subárvores de configurações já inválidas! Isso reduz drasticamente o espaço de busca em comparação com testar todas as $n^n$ arranjos possíveis.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+\begin{frame}{Bloco 3: Estudo de Caso -- Soma de Subconjuntos}
+    \begin{block}{O Problema da Soma de Subconjuntos (\textit{Subset Sum})}
+        Dado um conjunto $X$ de inteiros positivos e um valor alvo $T$, existe algum subconjunto de $X$ cuja soma dos elementos seja exatamente igual a $T$?
+    \end{block}
+    \vspace{0.2cm}
+    \begin{exampleblock}{Exemplo Prático}
+        Se $X = \{8, 6, 7, 5, 3, 10, 9\}$ e $T = 15$:
+        \begin{itemize}
+            \item Resposta: \textbf{VERDADEIRO} (Subconjuntos válidos: $\{8, 7\}$, $\{7, 5, 3\}$, $\{6, 9\}$, $\{5, 10\}$).
+        \end{itemize}
+        Se $X = \{11, 6, 5, 1, 7, 13, 12\}$ e $T = 15$:
+        \begin{itemize}
+            \item Resposta: \textbf{FALSO} (Nenhum subconjunto soma 15).
+        \end{itemize}
+    \end{exampleblock}
+\end{frame}
+\begin{frame}{Decisão Binária no \textit{Subset Sum}}
+    \begin{block}{A Escolha em Cada Etapa}
+        Para um elemento arbitrário $x \in X$, a resposta para $\text{SubsetSum}(X, T)$ depende de exatamente duas opções:
+    \end{block}
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Opção 1: Incluir $x$}
+                Verificar se existe subconjunto de $X \setminus \{x\}$ com soma igual a $T - x$.
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Opção 2: Excluir $x$}
+                Verificar se existe subconjunto de $X \setminus \{x\}$ com soma igual a $T$.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{0.4cm}
+    $$\text{SubsetSum}(X, T) = \text{SubsetSum}(X \setminus \{x\}, T - x) \lor \text{SubsetSum}(X \setminus \{x\}, T)$$
+\end{frame}
+\begin{frame}[fragile]{Formulação Otimizada por Índices}
+    \begin{block}{Evitando Cópias de Vetores}
+        Passar subvetores cria overhead $O(n)$. Passamos o vetor global $X[1..n]$ e o índice do prefixo $i$.
+    \end{block}
+\begin{lstlisting}[language=C]
+SubsetSum(X, i, T):
+    if T == 0:
+        return TRUE   // Casos Base: Soma atingida!
+    else if T < 0 or i == 0:
+        return FALSE  // Impossivel / Limite atingido
+    else:
+        with_elem = SubsetSum(X, i - 1, T - X[i])  // Inclui X[i]
+        wout_elem = SubsetSum(X, i - 1, T)         // Exclui X[i]
+        return (with_elem OR wout_elem)
+\end{lstlisting}
+\end{frame}
+\begin{frame}{Prova de Correção por Indução Finita}
+    \begin{block}{Teorema de Correção}
+        O algoritmo \texttt{SubsetSum(X, i, T)} retorna VERDADEIRO se e somente se existe um subconjunto do prefixo $X[1..i]$ que soma exatamente $T$.
+    \end{block}
+    \vspace{0.2cm}
+    \begin{proof}
+    \textbf{Base da Indução:}
+    \begin{itemize}
+        \item Se $T=0$, o conjunto vazio $\emptyset \subseteq X$ soma $0 \implies$ Correto.
+        \item Se $T < 0$ ou $i=0$ (com $T \neq 0$), nenhum subconjunto de inteiros positivos soma $T \implies$ Correto.
+    \end{itemize}
+    \textbf{Passo Indutivo ($i > 0$):}
+    \begin{itemize}
+        \item Por hipótese de indução, as chamadas para $i-1$ funcionam corretamente.
+        \item Qualquer subconjunto válido de $X[1..i]$ ou contém $X[i]$ (reduzindo a $T-X[i]$) ou não contém $X[i]$ (reduzindo a $T$).
+        \item O operador booleano OR cobre exaustivamente ambas as possibilidades. $\qed$
+    \end{itemize}
+    \end{proof}
+\end{frame}
+\begin{frame}{Análise de Complexidade do \textit{Subset Sum}}
+    \begin{block}{Relação de Recorrência}
+        Seja $T(n)$ o tempo de execução para um conjunto de tamanho $n$:
+        $$T(n) \le 2T(n-1) + O(1)$$
+    \end{block}
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Resolução por Árvore de Recursão}
+                \begin{itemize}
+                    \item Profundidade da árvore: $n$.
+                    \item Nós no nível $k$: $2^k$.
+                    \item Total de nós examinados:
+                    $$\sum_{k=0}^{n} 2^k = 2^{n+1} - 1 = O(2^n)$$
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{Pior Caso}
+                No pior caso (ex: $T$ maior que a soma de todos os elementos), o algoritmo explora todos os $2^n$ subconjuntos possíveis de $X$.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+\begin{frame}[fragile]{Variante Construtiva: Retornando o Subconjunto}
+    \begin{block}{Construindo a Solução}
+        Em vez de apenas responder SIM ou NÃO, podemos retornar a lista de elementos que formam a soma $T$.
+    \end{block}
+\begin{lstlisting}[language=C]
+ConstructSubset(X, i, T):
+    if T == 0: return empty_set
+    if T < 0 or i == 0: return NIL
+    Y = ConstructSubset(X, i - 1, T)
+    if Y != NIL: return Y  // Solucao encontrada sem X[i]
+    Y = ConstructSubset(X, i - 1, T - X[i])
+    if Y != NIL: return Y U { X[i] }  // Solucao com X[i]
+    return NIL
+\end{lstlisting}
+\end{frame}
+\begin{frame}{Bloco 4: O Padrão Geral do Backtracking}
+    \begin{block}{Sequência de Decisões}
+        Algoritmos de backtracking constroem a solução fazendo uma \textbf{sequência de decisões}, onde cada chamada recursiva faz \textbf{exatamente uma escolha}.
+    \end{block}
+    \vspace{0.3cm}
+    \begin{table}
+        \centering
+        \small
+        \begin{tabular}{@{}lll@{}}
+            \toprule
+            \textbf{Problema} & \textbf{Decisão em Cada Etapa} & \textbf{Objetivo Construído} \\
+            \midrule
+            $N$-Queens & Onde colocar a rainha na linha $r$ & Sequência de posições legais \\
+            Game Trees & Qual movimento jogar no estado $X$ & Sequência de lances vitoriosos \\
+            Subset Sum & Incluir ou excluir elemento $X[i]$ & Sequência/Subconjunto com soma $T$ \\
+            Text Segment. & Onde termina a próxima palavra & Sequência de palavras válidas \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+\end{frame}
+\begin{frame}{Minimização de Estado}
+    \begin{block}{O que a recursão precisa lembrar?}
+        Para garantir eficiência de memória e tempo, o estado passado à recursão deve ser o \textbf{menor resumo possível} das decisões passadas.
+    \end{block}
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{exampleblock}{Grau de Memória Exigido}
+                \begin{itemize}
+                    \item \textbf{$N$-Queens:} Memória total ($Q[1..r-1]$) para validar diagonais/colunas.
+                    \item \textbf{Game Trees:} Apenas o estado atual da mesa (o histórico anterior não afeta o futuro).
+                \end{itemize}
+            \end{exampleblock}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{exampleblock}{Resumo Compacto}
+                \begin{itemize}
+                    \item \textbf{Subset Sum:} Apenas o índice $i$ e o alvo restante $T - \sum\text{escolhidos}$.
+                    \item \textbf{LIS:} Apenas o índice do último elemento escolhido ($prev$) e o índice atual ($j$).
+                \end{itemize}
+            \end{exampleblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+\begin{frame}{Outros Problemas do Capítulo}
+    \begin{block}{Segmentação de Texto (\textit{Text Segmentation})}
+        Dada uma string sem espaços (ex: \texttt{BOTHEARTHANDSATURNSPIN}), determinar se ela pode ser dividida em palavras válidas.
+        $$\text{Splittable}(i) = \bigvee_{j=i}^{n} (\text{IsWord}(i, j) \land \text{Splittable}(j+1))$$
+    \end{block}
+    \vspace{0.3cm}
+    \begin{block}{Subsequência Crescente Mais Longa (LIS)}
+        Dada uma sequência de inteiros, encontrar o comprimento da maior subsequência estritamente crescente.
+        $$\text{LIS}(i, j) = \max\{ \text{LIS}(i, j+1), 1 + \text{LIS}(j, j+1) \}$$
+    \end{block}
+\end{frame}
+\begin{frame}{Bloco 5: Conclusão \& Comparação Tecnológica}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Vantagens do Backtracking}
+                \begin{itemize}
+                    \item Simplicidade conceitual e implementação direta.
+                    \item Aplicável a uma gama imensa de problemas NP-difíceis.
+                    \item Podas reduzem drasticamente o espaço de busca na prática.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{Limitações e Conexão com PD}
+                \begin{itemize}
+                    \item Complexidade no pior caso é geralmente exponencial ($O(2^n)$, $O(n!)$, $O(3^n)$).
+                    \item \textbf{Ponte para Programação Dinâmica:} Quando os subproblemas recursivos se sobrepõem, o backtracking evolui para PD (memorização).
+                \end{itemize}
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+\begin{frame}{Dicas Práticas para a Sua Gravação (1 Hora)}
+    \begin{block}{Organização na Tela (Google Meet / OBS)}
+        \begin{itemize}
+            \item Posicione a câmera em uma janela lateral ou canto superior que não encubra os pseudocódigos.
+            \item Teste o áudio e a resolução antes da gravação final.
+        \end{itemize}
+    \end{block}
+    \vspace{0.2cm}
+    \begin{block}{Postura Didática Exigida no Trabalho}
+        \begin{itemize}
+            \item \textbf{Explicação do Pseudocódigo:} Explique as decisões de projeto (ex: por que passar $i$ em vez do subvetor) em vez de apenas ler o código.
+            \item \textbf{Desenho de Exemplo:} Mostre a execução passo a passo desenhando a árvore de decisão ou o tabuleiro para um caso pequeno (ex: $N=4$ ou $X=\{3,5,8\}, T=8$).
+            \item \textbf{Respeito ao Tempo:} Reserve 10-15 min para cada bloco principal.
+        \end{itemize}
+    \end{block}
+\end{frame}
+\begin{frame}{Referências Bibliográficas}
+    \begin{thebibliography}{99}
+        \bibitem{erickson}
+        Jeff Erickson.
+        \newblock \emph{Algorithms}, Chapter 2: Backtracking.
+        \newblock 1st Edition, 2019.
+        \bibitem{clrs}
+        Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, e Clifford Stein.
+        \newblock \emph{Introduction to Algorithms}.
+        \newblock MIT Press, 3rd Edition, 2009.
+        \bibitem{gauss}
+        Carl Friedrich Gauss.
+        \newblock \emph{Briefwechsel mit H. C. Schumacher}.
+        \newblock Carta sobre o problema das 8 Rainhas, 1836.
+    \end{thebibliography}
+\end{frame}
+\begin{frame}
+    \centering
+    \Huge \textbf{Obrigado!} \\
+    \vspace{0.5cm}
+    \Large Dúvidas ou Perguntas? \\
+    \vspace{0.3cm}
+    \small Boa sorte na gravação da sua videoaula!
+\end{frame}
+\end{document}

@@ -1,0 +1,8 @@
+# familia=grandes n=6 C=100 semente=1
+# n (itens), C (capacidade), k (classes de conflito)
+6 100 2
+# tamanhos s_1 ... s_n
+18 46 14 26 17 41
+# classes: m_t seguido dos itens da classe
+3 1 2 4
+3 1 4 6

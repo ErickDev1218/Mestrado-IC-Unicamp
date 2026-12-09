@@ -1,0 +1,169 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+
+\usepackage[utf8]{inputenc} % Para aceitar acentos
+\usepackage[T1]{fontenc}    % Para renderizar fontes com acentos corretamente
+\usepackage[brazil]{babel}  % Para português (hifenização, datas, etc.)
+\usepackage[a4paper, margin=2.5cm]{geometry} % Ajusta a largura da folha
+\usepackage[ruled,vlined, linesnumbered]{algorithm2e}% Escrever pseudocódigo
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{Prova 05 - Complexidade de algoritmos}
+\author{Antônio Erick Freitas Ferreira - 322980\\
+        \small Instituto de Computação - Unicamp - São Paulo - Brasil
+}
+
+\begin{document}
+\maketitle
+
+\textbf{Questão 01:}
+
+        \textbf{Item A)}
+
+        Para essa questão, eu quero propor algoritmos clássicos com leves alterações para resolver o problema completo.
+
+        \begin{algorithm}[H]
+                \caption{DFS-Com-Descoberta-de-Ciclo}
+                \KwIn{Grafo direcionado $G = (V, E)$}
+                \KwOut{$(1, T)$ se $G$ for acíclico, em que $T$ é uma ordenação topológica; ou $(-1, C)$, em que $C$ é um ciclo direcionado}
+
+                
+                \For{$u \in V[G]$}{
+                        $cor[u] \leftarrow branco$
+                        
+                        $\pi[u] \leftarrow NIL$
+                }
+                        
+                Crie os vetores $T$ e $C$
+                
+                $tempo \leftarrow 0$
+
+                \For{$u \in V[G]$}{
+                        \If{$cor[u] = branco$}{
+                                $(i, v) \leftarrow $ DFS-Visit($u$)
+
+                                \If{$i = -1$}{
+                                        Constroi-Ciclo($u,v$)
+
+                                        \Return $(-1,C)$
+                                }
+                        }
+                }
+
+                \Return $(1,T)$
+        \end{algorithm}
+
+        \begin{algorithm}[H]
+                \caption{DFS-Visit}
+                \KwIn{Vértice $u$}
+                \KwOut{Par $(1,NIL)$ se não houver ciclos ou $(-1,v)$ caso haja ciclos}
+
+                $cor[u] \leftarrow cinza$
+                
+                $tempo \leftarrow tempo + 1$
+
+                $d[u] \leftarrow tempo$
+
+                \For{$v \in Adj[u]$}{
+                        \If{$cor[v] = cinza$}{
+                                \Return $(-1,v)$
+                        }\ElseIf{$cor[v] = branco$}{
+                                $\pi[v] \leftarrow u$
+
+                                $(i, w) \leftarrow \text{DFS-Visit}(v)$
+
+                                \If{$i = -1$}{
+                                        \Return $(-1, w)$
+                                }
+                        }
+                }
+
+                $cor[u] \leftarrow preto$
+
+                Insira $u$ no início de $T$
+
+                $tempo \leftarrow tempo + 1$
+
+                $f[u] \leftarrow tempo$
+
+                \Return $(1,NIL)$
+        \end{algorithm}
+
+        \begin{algorithm}
+                \caption{Constroi-Ciclo}
+                \KwIn{Vértices $u$ e $v$}
+                \KwOut{Ciclo direcionado C}
+
+                $curr \leftarrow u$
+        
+                Insira $v$ no início de $C$
+        
+                \While{$curr \neq v$}{
+                        Insira $curr$ no início de $C$
+
+                        $curr \leftarrow \pi[curr]$
+                }
+        
+                Insira $v$ no início de $C$
+        \end{algorithm}
+
+        \begin{algorithm}[H]
+                \caption{Principal}
+                \label{principal}
+                \KwIn{Grafo direcionado $G = (V, E)$, vetor de durações $p$ e número de tarefas $n$}
+                \KwOut{Vetor $Res[1..n]$ onde $Res[v] = (\text{início}, \text{término})$ para todo $v \in V$, ou ciclo direcionado $C$}
+
+                $(status, S) \leftarrow \text{DFS-Com-Descoberta-de-Ciclo}(G)$
+
+                \If{$status = -1$}{
+                        \Return $S$
+                }
+
+                % seja $T = S$
+                
+                Crie o vetor $I[1..n]$ e inicialize $I[v] \leftarrow 0$ para todo $v \in V$
+
+                Crie o vetor de saída $Res[1..n]$
+
+                \For{cada vértice $u$ tomado na ordem da lista $S$}{
+                        \For{$v \in Adj[u]$}{
+
+                                $termino \leftarrow I[u] + p[u]$
+
+                                \If{$I[v] < termino$}{
+                                        $I[v] \leftarrow termino$
+                                }
+                        }
+                }
+
+                \For{$v \in V[G]$}{
+                        $Res[v] \leftarrow (I[v], I[v] + p[v])$
+                }
+
+                \Return $Res$
+        \end{algorithm}
+
+        Note que o algoritmo que soluciona o problema é o algoritmo Principal (~\ref{principal}), todas as outras funções são apenas rotinas que auxiliam a solução final.
+
+        \textbf{Item B)}
+
+        Para resolver o problema, a solução baseia-se diretamente nos algoritmos clássicos apresentados em aula (DFS, DFS-Visit e Topological-Sort), aplicando pequenas adaptações que mantêm a sua corretude e a sua complexidade de tempo e espaço.
+
+        Na primeira etapa, a busca em profundidade é executada com a coloração padrão dos vértices (branco, cinza e preto). A única alteração no DFS-Visit ocorre quando uma aresta encontra um vértice da cor cinza. Por definição das propriedades da busca em profundidade, alcançar um nó cinza caracteriza a presença de uma aresta de retorno (back-edge), o que comprova a existência de um ciclo direcionado no grafo. Quando isso ocorre, a rotina Constroi-Ciclo é chamada e ela apenas percorre os ponteiros de antecessor ($\pi$) a partir do nó atual até alcançar novamente o nó cinza inicial. Como essa reconstrução segue estritamente o caminho percorrido pela pilha da recursão do DFS, a sequência gerada é exatamente as dependências conflitantes do ciclo. Se nenhum ciclo for encontrado, os vértices são ordenados no término da visita, garantindo uma ordenação topológica correta, assim como no Topological-Sort padrão. 
+
+        Na segunda etapa, assumindo que o grafo é acíclico, processamos os vértices estritamente na ordem topológica gerada. Essa ordem garante que, quando analisamos uma tarefa $u$, todas as suas tarefas predecessoras já tiveram seus tempos de início e término calculados. Para cada vizinho $v$ de $u$, atualizamos o tempo de início de $v$ para ser o máximo entre seu valor atual e o instante de término de $u$. Essa propagação por programação dinâmica (lembrando fortemente o algoritmo conta-caminho visto em sala) garante a minimalidade do tempo total de execução: cada tarefa é agendada para começar no menor instante possível logo após a conclusão da última dependência que ela precisava esperar, respeitando as restrições impostas pelas arestas do grafo. 
+
+        Quanto à análise de complexidade, o tempo total de execução é $O(n + m)$. A fase do DFS visita cada vértice e cada aresta uma única vez, levando $O(n + m)$. A reconstrução do ciclo passa no máximo pelos vértices pertencentes ao ciclo ($O(n)$). A etapa de propagação dos tempos percorre cada nó e relaxa cada aresta exatamente uma vez em ordem topológica, custando também $O(n + m)$. Por fim, a montagem do vetor de respostas exige uma simples varredura de tamanho $O(n)$. Portnato, $T(n)$ pode ser escrito como:
+        
+        $T(n) = O(n + m) + O(n + m) + O(n) + O(n + m) + O(n) = O(n + m)$
+
+        Finalmnete, em relação ao espaço utilizado, a complexidade de memória é $O(n)$, além da representação do grafo em listas de adjacência (que consome $O(n + m)$). As estruturas auxiliares adicionadas (vetor de cores, o vetor de antecessores ($\pi$), o vetor de tempos de início e a pilha de recursão) utilizam todas espaço proporcional ao número de vértices $n$.  
+\end{document}

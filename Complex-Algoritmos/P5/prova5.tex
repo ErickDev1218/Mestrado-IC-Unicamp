@@ -1,0 +1,221 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+
+\usepackage[utf8]{inputenc} % Para aceitar acentos
+\usepackage[T1]{fontenc}    % Para renderizar fontes com acentos corretamente
+\usepackage[brazil]{babel}  % Para português (hifenização, datas, etc.)
+\usepackage[a4paper, margin=2.5cm]{geometry} % Ajusta a largura da folha
+\usepackage[ruled,vlined, linesnumbered]{algorithm2e}% Escrever pseudocódigo
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{Prova 05 - Complexidade de algoritmos}
+\author{Antônio Erick Freitas Ferreira - 322980\\
+        \small Instituto de Computação - Unicamp - São Paulo - Brasil
+}
+
+\begin{document}
+\maketitle
+    
+    \textbf{Questão 1:} 
+
+    \textbf{Item A)}
+
+        Para um dia $i$ é preciso decidir sobre a compra ou não de um passe $j$. Se $u_i = 0$, não há necessidade de comprar passe, dado que nesse dia não tem viagem, portanto, o valor permanece inalterado. Por outro lado, se $u_i = 1$, precisamos decidir entre comprar um passe do tipo $j$ no dia $i$ ou olhar se um passe comprado anteriormente no dia $m$, onde $m < i$, cobre o dia $i$.
+
+        Seja $V[i]$ o menor valor para cobrir os dias de viagem do dia 1 ao dia $i$, com $V[0] = 0$ como caso base, pois para cobrir 0 dias de viagem temos custo 0. Para um dia $i$, defina
+
+        \[
+            V[i] = 
+            \begin{cases}
+                V[i-1], & \text{se } u_i = 0, \\
+                \min_{1 \leq j \leq k}(V[\max(0, i - d_j)] + p_j), & \text{se } u_i = 1
+            \end{cases}
+        \]
+
+        Dessa forma, se $u_i = 0$, não compramos um novo passe, pois consideramos que todas as viagens até o dia $i-1$ estão cobertas, caso contrário, olhamos todas as opções de passes do tipo $j$ que podem alcançar o dia $i$, somando o preço do passe $p_j$ ao custo ótimo acumulado até o dia anterior ao início da validade desse passe e escolhemos a opção que tem menor custo.
+
+    \pagebreak
+
+    \textbf{Item B)}
+
+        \begin{algorithm}[H]
+            \caption{Algoritmo PD}
+            \KwIn{Vetor de viagens $u[1 \dots n]$, número de tipos de passes $k$, durações $d[1 \dots k]$, preços $p[1 \dots k]$}
+            \KwOut{Custo mínimo $V[n]$ e conjunto de compras no formato (tipo\_de\_passe, dia\_da\_compra)}
+
+            $n \leftarrow u.comprimento$
+
+            Crie os vetores $V[0 \dots n]$ e $escolha[1 \dots n]$
+
+            $V[0] \leftarrow 0$
+
+        \For{$i \leftarrow 1$ \KwTo $n$}{
+            \eIf{$u_i == 0$}{
+                $V[i] \leftarrow V[i - 1]$
+
+                $escolha[i] \leftarrow 0$
+                %  \tcp*{Nenhum passe comprado neste dia}
+            }{
+                $V[i] \leftarrow \infty$
+
+                \For{$j \leftarrow 1$ \KwTo $k$}{
+                    $r \leftarrow \max(0, i - d_j)$
+
+                    \If{$V[r] + p_j < V[i]$}{
+                        $V[i] \leftarrow V[r] + p_j$
+
+                        $escolha[i] \leftarrow j$ 
+                        
+                        % \tcp*{Guarda o tipo de passe ideal que cobre o dia i}
+                    }
+                }
+            }
+    }
+
+    % \BlankLine
+    % \tcp{Reconstrução da solução (Backtracking)}
+        Crie uma lista vazia $compras$
+
+        $i \leftarrow n$
+
+        \While{$i > 0$}{
+            \eIf{$u_i == 0$}{
+                $i \leftarrow i - 1$
+            }{
+                $j \leftarrow escolha[i]$
+
+                $dia\_compra \leftarrow \max(1, i - d_j + 1)$
+
+                Adicione o par $(j, dia\_compra)$ em $compras$
+
+                $i \leftarrow i - d_j$ 
+                % \tcp*{Salta para o dia anterior ao início da validade do passe}
+            }
+        }
+
+        \Return $(V[n], compras)$ \;
+    \end{algorithm}
+
+    \pagebreak
+
+    \textbf{Item C)}
+
+    Como o algoritmo é baseado em programação dinâmica, podemos provar sua correção usando indução. Primeiro, o caso base é $V[0] = 0$, que é correto, pois não há custo para cobrir 0 dias de viagem.
+
+    Em seguida, como hipótese de indução, assumimos que o algoritmo é correto para todos os dias de viagem até $i - 1$. Para o dia $i$, temos duas possibilidades:
+
+    \begin{itemize}
+
+        \item Se $u_i = 1$, então há uma viagem no dia $i$, e o algoritmo considera todas as opções de passes do tipo $j$ que podem cobrir o dia $i$. Para cada passe, ele calcula o custo total como a soma do custo mínimo para cobrir os dias de viagem até o dia anterior ao início da validade do passe ($V[\max(0, i - d_j)]$) e o preço do passe ($p_j$). O algoritmo escolhe a opção com o menor custo total, garantindo que $V[i]$ seja o custo mínimo para cobrir os dias de viagem até $i$. Isso está refletido na linha do algoritmo onde $V[i]$ é atualizado com o mínimo entre o valor atual e o custo calculado para cada passe.
+         
+        \item Se $u_i = 0$, então não há viagem no dia $i$, e o custo mínimo para cobrir os dias de viagem até $i$ é o mesmo que o custo mínimo para cobrir os dias de viagem até $i - 1$, ou seja, $V[i] = V[i - 1]$. Isso é refletido na linha do algoritmo onde $V[i]$ é simplesmente atribuído o valor de $V[i - 1]$.
+        
+    \end{itemize}
+
+    Portanto, por indução, o algoritmo é correto para todos os dias de viagem de 1 a $n$. Como o algoritmo retorna o custo armazenado em $V[n]$, temos que o custo mínimo para cobrir todos os dias de viagem é corretamente retornado.
+
+    Além disso, a reconstrução da solução garante que o conjunto de compras retornado seja consistente com o custo mínimo calculado, pois ele segue as escolhas feitas durante a execução do algoritmo.
+
+    \vspace{1cm}
+
+
+    \textbf{Item D)}
+
+    O tempo de execução do algoritmo é $O(n \cdot k)$, onde $n$ é o número de dias e $k$ é o número de tipos de passes. 
+    
+    Isso se dá por conta do loop externo da linha 4 que percorre todos os dias de viagen (de 1 a $n$) e do loop interno da linha 10 que percorre todos os tipos de passes (de 1 a $k$) para cada dia. A reconstrução da solução tem um tempo de execução adicional de $O(n)$, isso se dá pelo fato de que, no pior caso, podemos ter que percorrer todos os dias de viagem para reconstruir a lista de compras. Portanto, o tempo total de execução do algoritmo é $O(n \cdot k) + O(n) = O(n \cdot k)$.
+
+    Com relação ao espaço, o vetor $V$ tem tamanho $n+1$, portanto seu espaço usado é $O(n)$. Al;em disso, a lista de escolhas contém as escolhas $j$ para todos os $n$ dias, logo seu espaço utilizado é $O(n)$. Fianlmente, podemos concluir que a complexidade de espaço auxiliar total é $O(n)$.
+
+    \pagebreak
+
+    \textbf{Questão 2:}
+
+    \textbf{Item A)}
+
+    Para o algoritmo a seguir, eu considerei que cada tarefa $i$ é um objeto que possui os atributos $p$ e $w$ e, além disso, podemos definir um novo atributo $v$.
+    
+    \begin{algorithm}[H]
+        \caption{Algoritmo Guloso}
+        \KwIn{Vetor de tarefas $T$}
+        \KwOut{Tarefas ordenadas de forma ótima}
+
+        $n \leftarrow T.comprimento$
+        
+        \For{$i \leftarrow 1$ \KwTo $n$}{
+            $T[i].v \leftarrow \frac{T[i].w}{T[i].p} $
+        }
+
+        Ordene T usando MergeSort pelo atributo $v$ de forma decrescente.
+
+        \Return T
+        
+    \end{algorithm}
+
+    \textbf{Item B)}
+
+    Suponha que temos uma solução ótima $S$ para o problema. Além disso, suponha também, por contradição, que a escolha gulosa não esteja na primeira posição de $S$. Então em $S$ existem duas tarefas sequenciais $i$ e $j$, onde a tarefa $i$ é executada imediatamente antes da tarefa $j$, mas ela não obedece o critério guloso $v$ (onde $v_i = \frac{w_i}{p_i}$), isto é, temos que 
+    
+    $\frac{w_j}{p_j} > \frac{w_i}{p_i} \implies w_j p_i > w_i p_j$
+
+    Seja $t$ o istante em que a tarefa $i$ começa a ser executada. Os tempos de término de $i$ e $j$ em $S$ são:
+
+    $C_i = t + p_i$
+
+    $C_j = C_i + p_j = p_j + t + p_i$
+
+    Seja $R$ o valor da soma dos custos das outras tarefas (que não mudam com a troca local que faremos posteriormente). Podemos expressar o custo de $S$ como:
+
+    $\text{Custo}(S) = w_i C_i + w_j C_j + R = w_i(t+p_i) + w_j(p_j + t + p_i) + R$
+
+    Agora, considere uma solução $S'$, onde a única diferença entre $S$ e $S'$ seja a ordem de $i$ e $j$. Portanto, temos que 
+
+    $C_j' = t + p_j$
+
+    $C_i' = p_i + C_j' = p_i + t + p_j$
+
+    E o custo de $S'$ é
+
+    $\text{Custo}(S') = w_j C_j' + w_i C_i' + R = w_j(t + p_j) + w_i (p_i + t + p_j) + R$
+
+    Se subtrairmos o custo de $S'$ de $S$ temos:
+
+    \[
+        \begin{aligned}
+            \text{Custo}(S) - \text{Custo}(S')
+            &= (w_i(t+p_i) + w_j(p_j+t+p_i)+R) \\
+            &\quad{}- (w_j(t+p_j) + w_i(p_i+t+p_j)+R) \\
+            &= w_jp_i - w_ip_j.
+        \end{aligned}
+    \]
+
+    Como $w_j p_i > w_i p_j$, temos que $w_jp_i - w_ip_j > 0$. Portanto, $\text{Custo}(S) - \text{Custo}(S') > 0 \implies \text{Custo}(S) > \text{Custo}(S')$. Como o problema é de minimização de custos, temos que a troca local obedecendo o critério $v$ garante um custo menor, contradizendo a hipótese de que $S$ era ótimo. Então, a primeira tarega em uma solução ótima deve ser a que tem maior $v$.
+    
+    Sobre a subestrutura ótima, após colocar a tarefa com maior $v$ na primeira posição, resta resolver o mesmo problema para as tarefas restantes. Isso ocorre porque, se a ordenação dessas tarefas não for ótima, existirá uma ordenação com custo menor, que poderá substituir a anterior (utilizando o argumento de troca supracitado) e, consequentemente, reduzir o custo total da solução. Portanto, para garantir a otimalidade da solução completa, é necessário que a ordenação das tarefas restantes também seja ótima.
+
+    \vspace{1cm}
+
+    \textbf{Item C)}
+
+    A linha 1 tem complexidade $\Theta(1)$
+
+    A linha 2 tem complexidade $\Theta(n)$
+
+    A linha 3 tem complexidade $\Theta(n)$
+
+    A linha 4 tem complexidade $\Theta(n \log n)$
+
+    A linha 5 tem complexidade $\Theta(1)$
+
+    Portanto, a complexidade total $T(n)$ pode ser escrita como: 
+
+    $T(n) = \Theta(1) + \Theta(n) + \Theta(n) + \Theta(n \log n) + \Theta(1) = \Theta(n \log n)$
+\end{document}

@@ -1,0 +1,33 @@
+# variante do grafo de Grotzsch, semente=766026 | OPT=4 z_LP=3.000000
+# n (itens), C (capacidade), k (classes de conflito)
+13 100 27
+# tamanhos s_1 ... s_n
+1 6 18 17 17 14 1 4 6 12 9 18 10
+# classes: m_t seguido dos itens da classe
+2 2 5
+2 5 9
+2 8 9
+2 8 11
+2 2 11
+2 5 12
+2 2 7
+2 7 9
+2 5 10
+2 8 10
+2 1 9
+2 1 11
+2 3 8
+2 2 3
+2 11 12
+2 4 12
+2 4 7
+2 4 10
+2 1 4
+2 3 4
+2 6 11
+2 6 12
+2 1 6
+2 3 6
+2 7 13
+2 3 13
+2 4 13

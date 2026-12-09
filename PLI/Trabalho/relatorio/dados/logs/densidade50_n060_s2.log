@@ -1,0 +1,13 @@
+Instance: n = 60, C = 100, k = 897 conflict classes; lower bound 19
+[Heuristic: randomized FFD] round 1 (bias 0.133877): 23 bins
+[Heuristic: randomized FFD] round 2 (bias 0.000607955): 22 bins
+[Heuristic: randomized FFD] round 8 (bias 0.555081): 21 bins
+[B&P] colunas iniciais: 81 (60 unitarias + recipientes da heuristica)
+[Raiz] geracao de colunas convergiu: z_PMR = 19.026981  limitante: 19.026981 => OPT >= 20  (280 iteracoes, 360 colunas, 22 chamadas ao exato)
+[Arred] no 0: nova incumbente com 20 recipientes (360 colunas, 0.08s)
+[B&P] arvore esgotada: solucao OTIMA
+[B&P] nos: processados 1, ramificados 0, podados (inviavel 0, limitante 1, inteiro 0), abertos 0, profundidade max 0
+[B&P] colunas: 360 (H1 169, H2 89, exato 21); PLs 280; chamadas ao exato 22 (1.46s)
+[B&P] nos em que a parada antecipada por Farley teria ocorrido: 1 (desligada)
+[B&P] arredondamento: 1 chamadas, 1 com nova incumbente (0.08s)
+Feasible solution with 20 bins (lower bound 20)

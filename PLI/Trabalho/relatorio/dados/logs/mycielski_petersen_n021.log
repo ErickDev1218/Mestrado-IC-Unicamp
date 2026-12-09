@@ -1,0 +1,103 @@
+Instance: n = 21, C = 100, k = 55 conflict classes; lower bound 2
+[Heuristic: randomized FFD] round 1 (bias 0.133877): 5 bins
+[Heuristic: randomized FFD] round 3 (bias 0.506688): 4 bins
+[B&P] colunas iniciais: 25 (21 unitarias + recipientes da heuristica)
+[CG] it 1: z_PMR = 4.0000  H1 -> {3,6,10,13,16,20}  custo reduzido -5.0000
+[CG] it 2: z_PMR = 4.0000  H1 -> {2,4,8,12,14,18}  custo reduzido -5.0000
+[CG] it 3: z_PMR = 4.0000  H1 -> {2,4,8,12,14}  custo reduzido -4.0000
+[CG] it 4: z_PMR = 4.0000  H1 -> {2,4,8,21}  custo reduzido -3.0000
+[CG] it 5: z_PMR = 4.0000  H1 -> {2,4,10,14,16}  custo reduzido -4.0000
+[CG] it 6: z_PMR = 4.0000  H1 -> {2,4,14,16,20}  custo reduzido -3.5000
+[CG] it 7: z_PMR = 4.0000  H1 -> {2,4,10,12,20}  custo reduzido -3.3333
+[CG] it 8: z_PMR = 4.0000  H1 -> {2,4,16}  custo reduzido -1.1111
+[CG] it 9: z_PMR = 4.0000  H1 -> {3,5,7,13,15,17}  custo reduzido -5.0000
+[CG] it 10: z_PMR = 4.0000  H1 -> {4,7,8,11}  custo reduzido -2.7500
+[CG] it 11: z_PMR = 4.0000  H1 -> {1,4,7,8}  custo reduzido -2.5000
+[CG] it 12: z_PMR = 4.0000  H1 -> {4,6,10,16,20}  custo reduzido -1.5000
+[CG] it 13: z_PMR = 4.0000  H1 -> {1,7,11,13,14}  custo reduzido -3.5000
+[CG] it 14: z_PMR = 4.0000  H1 -> {2,5,8,9,15,19}  custo reduzido -4.6000
+[CG] it 15: z_PMR = 4.0000  H1 -> {7,13,15,16}  custo reduzido -2.5000
+[CG] it 16: z_PMR = 4.0000  H1 -> {3,5,6,7,21}  custo reduzido -1.8889
+[CG] it 17: z_PMR = 4.0000  H1 -> {5,12,13,16,17,19}  custo reduzido -2.6522
+[CG] it 18: z_PMR = 4.0000  H1 -> {3,11,15,16,19,20}  custo reduzido -2.3478
+[CG] it 19: z_PMR = 4.0000  H1 -> {2,5,6,12,15,16}  custo reduzido -0.9130
+[CG] it 20: z_PMR = 4.0000  H1 -> {1,4,7,21}  custo reduzido -1.0678
+[CG] it 21: z_PMR = 4.0000  H1 -> {5,9,21}  custo reduzido -1.2703
+[CG] it 22: z_PMR = 4.0000  H1 -> {3,11,16,17,20}  custo reduzido -1.9231
+[CG] it 23: z_PMR = 4.0000  H1 -> {9,10,11,12}  custo reduzido -2.6667
+[CG] it 24: z_PMR = 4.0000  H1 -> {1,4,8,11,14,17,18}  custo reduzido -3.2000
+[CG] it 25: z_PMR = 3.9000  H1 -> {7,11,16,17,18}  custo reduzido -2.5000
+[CG] it 26: z_PMR = 3.7938  H1 -> {12,14,16,17,19}  custo reduzido -1.8812
+[CG] it 27: z_PMR = 3.7249  H1 -> {6,7,21}  custo reduzido -0.5048
+[CG] it 28: z_PMR = 3.7115  H1 -> {1,10,21}  custo reduzido -0.5686
+[CG] it 29: z_PMR = 3.6986  H1 -> {2,4,6,10,21}  custo reduzido -0.2603
+[CG] it 30: z_PMR = 3.6719  H1 -> {8,9,21}  custo reduzido -0.1875
+[CG] it 31: z_PMR = 3.6667  H2 -> {4,11,12,14,16,17,18,20}  custo reduzido -1.0833
+[CG] it 32: z_PMR = 3.5333  H1 -> {1,8,9,21}  custo reduzido -0.3333
+[CG] it 33: z_PMR = 3.4783  H1 -> {13,14,15,16,18,19,20}  custo reduzido -1.9130
+[CG] it 34: z_PMR = 3.4464  H1 -> {1,9,13,18}  custo reduzido -0.6964
+[CG] it 35: z_PMR = 3.4419  H1 -> {3,5,6,7,13,16,17}  custo reduzido -0.5382
+[CG] it 36: z_PMR = 3.4262  H1 -> {1,4,10,21}  custo reduzido -0.0820
+[CG] it 37: z_PMR = 3.4231  H1 -> {5,7,8,21}  custo reduzido -0.3205
+[CG] it 38: z_PMR = 3.4218  H1 -> {1,3,7,21}  custo reduzido -0.0816
+[CG] it 39: z_PMR = 3.4212  H1 -> {2,9,10,21}  custo reduzido -0.1801
+[CG] it 40: z_PMR = 3.4186  H1 -> {1,4,7,8,21}  custo reduzido -0.2102
+[CG] it 41: z_PMR = 3.4091  H1 -> {1,3,9,21}  custo reduzido -0.2045
+[CG] it 42: z_PMR = 3.4013  H1 -> {2,8,9,21}  custo reduzido -0.0811
+[CG] it 43: z_PMR = 3.3986  H1 -> {1,3,9,10,21}  custo reduzido -0.0639
+[CG] it 44: z_PMR = 3.3959  H2 -> {9,11,12,13,15,18,19}  custo reduzido -1.0762
+[CG] it 45: z_PMR = 3.3636  H2 -> {1,13,14,17,18,19,20}  custo reduzido -0.5000
+[CG] it 46: z_PMR = 3.3551  H1 -> {2,5,8,9,21}  custo reduzido -0.1807
+[CG] it 47: z_PMR = 3.3417  H1 -> {4,6,10,12,14,16,20}  custo reduzido -0.7857
+[CG] it 48: z_PMR = 3.3283  H2 -> {7,11,13,14,15,16,17,18}  custo reduzido -0.2952
+[CG] it 49: z_PMR = 3.3167  H2 -> {8,11,12,14,15,17,18,19}  custo reduzido -0.5127
+[CG] it 50: z_PMR = 3.2939  H1 -> {5,7,13,15,16,17,18}  custo reduzido -0.3738
+[CG] it 51: z_PMR = 3.2842  H1 -> {3,6,7,21}  custo reduzido -0.0026
+[CG] it 52: z_PMR = 3.2842  H2 -> {2,9,12,15,18,19,20}  custo reduzido -0.5405
+[CG] it 53: z_PMR = 3.2332  H2 -> {2,4,6,10,12,14,16,20}  custo reduzido -0.3184
+[CG] it 54: z_PMR = 3.1542  H2 -> {3,5,13,15,16,17,19}  custo reduzido -0.2523
+[CG] it 55: z_PMR = 3.1442  H2 -> {6,12,13,14,15,16,17,20}  custo reduzido -0.3537
+[CG] it 56: z_PMR = 3.1354  H2 -> {1,7,11,13,14,17,18}  custo reduzido -0.0640
+[CG] it 57: z_PMR = 3.1348  H2 -> {1,3,9,10,11,13,19}  custo reduzido -0.0054
+[CG] it 58: z_PMR = 3.1346  H2 -> {1,4,7,8,11,14,17,18}  custo reduzido -0.1154
+[CG] it 59: z_PMR = 3.1221  H2 -> {11,12,13,15,16,17,18,19,20}  custo reduzido -0.2784
+[CG] it 60: z_PMR = 3.1111  H2 -> {3,5,6,7,13,15,16}  custo reduzido -0.2222
+[CG] it 61: z_PMR = 3.0862  H2 -> {5,6,12,13,15,17}  custo reduzido -0.1724
+[CG] it 62: z_PMR = 3.0826  H2 -> {5,9,12,13,15,18,19}  custo reduzido -0.2248
+[CG] it 63: z_PMR = 3.0714  H2 -> {2,5,8,9,12,15,18,19}  custo reduzido -0.2500
+[CG] it 64: z_PMR = 3.0000  H1 -> {1,9,10,21}  custo reduzido -0.0952
+[CG] it 65: z_PMR = 3.0000  H2 -> {1,11,14,17,18,19,20}  custo reduzido -0.0741
+[CG] it 66: z_PMR = 3.0000  EXATO: alpha <= 1.2000 (otimo)  Farley: z_LP >= 2.5000
+[CG] it 66: z_PMR = 3.0000  EXATO -> {5,6,7,15,16,17}  custo reduzido -0.2000
+[CG] it 67: z_PMR = 3.0000  H2 -> {2,6,14,15,16,20}  custo reduzido -0.0588
+[CG] it 68: z_PMR = 3.0000  H2 -> {2,12,14,15,16,18,19,20}  custo reduzido -0.0851
+[CG] it 69: z_PMR = 3.0000  EXATO: alpha <= 1.2121 (otimo)  Farley: z_LP >= 2.4750
+[CG] it 69: z_PMR = 3.0000  EXATO -> {3,5,6,7,13,15,16,17}  custo reduzido -0.2121
+[CG] it 70: z_PMR = 3.0000  H2 -> {14,15,17,19,20}  custo reduzido -0.2500
+[CG] it 71: z_PMR = 3.0000  H2 -> {1,10,11,13,14,19,20}  custo reduzido -0.0625
+[CG] it 72: z_PMR = 3.0000  H2 -> {11,12,13,14,15,16,17,19,20}  custo reduzido -0.2500
+[CG] it 73: z_PMR = 2.9845  H2 -> {11,12,13,14,15,16,17,18,19}  custo reduzido -0.2112
+[CG] it 74: z_PMR = 2.9783  H2 -> {11,12,13,14,15,17,18,20}  custo reduzido -0.2536
+[CG] it 75: z_PMR = 2.9737  H1 -> {2,4,10,21}  custo reduzido -0.0263
+[CG] it 76: z_PMR = 2.9737  H2 -> {3,9,10,13,19,20}  custo reduzido -0.1842
+[CG] it 77: z_PMR = 2.9713  H2 -> {5,12,13,15,16,17,18,19}  custo reduzido -0.0637
+[CG] it 78: z_PMR = 2.9713  H2 -> {10,12,13,14,16,19,20}  custo reduzido -0.0478
+[CG] it 79: z_PMR = 2.9713  H2 -> {7,13,14,15,16,17,18}  custo reduzido -0.0191
+[CG] it 80: z_PMR = 2.9713  H2 -> {1,3,9,10,13,19,20}  custo reduzido -0.0191
+[CG] it 81: z_PMR = 2.9706  EXATO: alpha <= 1.1765 (otimo)  Farley: z_LP >= 2.5250
+[CG] it 81: z_PMR = 2.9706  EXATO -> {12,13,14,15,16,17,18,19,20}  custo reduzido -0.1765
+[CG] it 82: z_PMR = 2.9615  H2 -> {1,11,13,14,18,19,20}  custo reduzido -0.0769
+[CG] it 83: z_PMR = 2.9615  H2 -> {11,13,14,15,16,18,19,20}  custo reduzido -0.1538
+[CG] it 84: z_PMR = 2.9545  EXATO: alpha <= 1.1364 (otimo)  Farley: z_LP >= 2.6000
+[CG] it 84: z_PMR = 2.9545  EXATO -> {11,12,13,14,15,16,17,18,19,20}  custo reduzido -0.1364
+[CG] it 85: z_PMR = 2.9000  EXATO: alpha <= 1.0000 (otimo)  Farley: z_LP >= 2.9000
+[Raiz] geracao de colunas convergiu: z_PMR = 2.900000  limitante: 2.900000 => OPT >= 3  (85 iteracoes, 109 colunas, 5 chamadas ao exato)
+[No 0] prof 0 T={} D={}: z_PMR = 2.9000, LB 3 -> ramifica no par (1,3), phi = 0.5000
+[No 1] prof 1: LB 4 >= incumbente 4 -> podado
+[No 2] prof 1: LB 4 >= incumbente 4 -> podado
+[B&P] arvore esgotada: solucao OTIMA
+[B&P] nos: processados 3, ramificados 1, podados (inviavel 0, limitante 2, inteiro 0), abertos 0, profundidade max 1
+[B&P] colunas: 128 (H1 56, H2 42, exato 4); PLs 105; chamadas ao exato 7 (0.02s)
+[B&P] nos em que a parada antecipada por Farley teria ocorrido: 1 (desligada)
+[B&P] arredondamento: 1 chamadas, 0 com nova incumbente (0.00s)
+Feasible solution with 4 bins (lower bound 4)

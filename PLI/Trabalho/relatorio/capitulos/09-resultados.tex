@@ -1,0 +1,175 @@
+\chapter{Resultados}
+\label{cap:resultados}
+
+\input{dados/agregados}
+
+\section{Como os dados foram obtidos}
+
+Todos os números deste capítulo vêm de \textbf{uma única bateria}, rodada com o código final
+entregue (com a parada antecipada por Farley desligada), pelo script
+\arq{coletar_resultados.py} (na pasta \arq{relatorio/}):
+\begin{itemize}
+  \item o \codigo{binpack} é compilado a partir de uma \emph{cópia limpa} de
+    \arq{entrega-final/};
+  \item as 123 instâncias (exemplo, pequenas, ramificação, médias, grandes) rodam em
+    sequência, uma de cada vez, com $T=120$ s;
+  \item cada saída é conferida pelo verificador independente, com $\OPT$ quando conhecido;
+  \item as estatísticas são extraídas do log de cada execução (os logs ficam na subpasta
+    \arq{dados/logs/}).
+\end{itemize}
+Máquina: Apple M4 (4 núcleos de desempenho, 6 de eficiência), 16 GB, macOS 27.0.1,
+Gurobi 13.0.3 com \codigo{Threads = 1}.
+
+\section{Visão geral}
+
+\begin{center}
+\input{dados/tab_resumo}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Todas as 123 instâncias foram resolvidas com otimalidade provada}, e o
+    verificador independente aprovou todas as saídas.
+  \item \textbf{67} instâncias foram resolvidas pela heurística fornecida sozinha: o valor
+    da FFD atingiu o limitante trivial (Fato 1) e o branch-and-price nem rodou.
+  \item \textbf{15} foram provadas ótimas na raiz, sem ramificar: o limitante
+    $\ceil{\zlp}$ (ou uma solução encontrada pelo arredondamento na raiz) fechou o gap.
+  \item \textbf{41} precisaram da árvore.
+  \item O exemplo levou 0{,}28 s por ser a primeira execução do executável recém-compilado
+    (partida a frio do macOS); nas demais execuções ele leva cerca de 0{,}01 s.
+\end{itemize}
+
+\section{A geração de colunas confere com o PL completo}
+
+Para as 34 instâncias com $n\le30$ em que a raiz roda, o $\zpmr$ final da raiz foi comparado
+com o $\zlp$ calculado pelo \arq{pl_completo.py} (todas as colunas, sem o nosso C++):
+\textbf{34 de 34 iguais} (diferença $\le10^{-6}$). Em particular, no exemplo $\zlp=3{,}5$ e,
+no grafo de Grötzsch, $\zlp=2{,}9=\chi_f$.
+
+\section{Instâncias de ramificação}
+
+Todas as 22 têm $\ceil{\zlp}=3<\OPT=4$: a raiz não basta, e a árvore precisa provar o
+limitante. Todas foram resolvidas, com o limitante final igual a $\OPT$.
+
+\begin{center}
+\small
+\input{dados/tab_ramificacao}
+\end{center}
+
+Note que $\zlp$ é 2{,}9 ou 3{,}0 em todas: nas variantes com itens extras o número cromático
+fracionário pode subir para 3, mas o teto continua 3, abaixo de $\chi=4$.
+
+\section{Instâncias médias e grandes}
+
+A tabela mostra as 22 instâncias médias e grandes em que o branch-and-price rodou (nas
+demais, a heurística já era ótima). ``FFD'' é o valor da heurística fornecida; $\zlp$ é o
+valor do PL da raiz; ``ótimo'' é o valor gravado, que em todas as linhas é igual ao
+limitante gravado (otimalidade provada) \emph{e} a $\ceil{\zlp}$ (o gerador da tabela
+confere essas igualdades).
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{dados/tab_grandes}
+\end{center}
+
+\paragraph{O padrão: IRUP e mergulho.} Em todas, o valor final é igual a $\ceil{\zlp}$
+(propriedade IRUP, \cref{sec:irup}) e a FFD estava 1 a 3 recipientes acima. O trabalho da
+árvore foi \textbf{encontrar} a solução de valor $\ceil{\zlp}$. A busca ``mergulha'' (o
+desempate por profundidade transforma o \emph{best-bound} numa DFS quando todos os nós
+empatam no limitante) até um nó com PL inteiro ou até o arredondamento achar a solução;
+em seguida, todos os outros nós abertos são podados de uma vez, porque o limitante deles
+já é igual à nova incumbente.
+
+\section{O trabalho do pricing}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\input{dados/tab_pricing}
+\end{center}
+
+Somando as \aggInstBP{} instâncias em que o branch-and-price rodou:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+origem das colunas & colunas & \% \\
+\midrule
+H1 (guloso de Dantzig) & \aggHUm & \aggHUmPct\% \\
+H2 (multi-início) & \aggHDois & \aggHDoisPct\% \\
+exato (programa inteiro) & \aggExato & \aggExatoPct\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+O exato foi chamado em \aggChamadas{} de \aggPLs{} iterações (\aggChamadasPct\%). A cascata
+cumpre o seu papel: as heurísticas baratas resolvem a grande maioria das iterações, e o
+exato entra quase só para \emph{certificar} o fim da geração de colunas de cada nó.
+
+\paragraph{Onde o exato pesa.} Nas instâncias \arq{densidade50} (grafo de conflitos denso),
+o pricing exato consome a maior parte do tempo (até 46 s em \arq{densidade50_n200_s2}):
+com muitos conflitos, a mochila do pricing é mais difícil e cada certificação é cara.
+Nas \arq{semconf}, ele custa centésimos de segundo no total.
+
+\paragraph{A parada antecipada por Farley.} A coluna ``oport. Farley'' conta os nós em que
+a parada antecipada (desligada) \emph{teria} disparado: \textbf{122} no total, concentrados
+nas instâncias que ramificam. É o dado de partida para um estudo futuro: ligar a opção e
+medir o efeito, sobretudo nas instâncias densas, em que cada chamada ao exato é cara.
+
+\section{A decomposição do tempo}
+
+\begin{figure}[H]
+\centering
+\input{dados/grafico_tempo}
+\caption{Tempo total das instâncias grandes em que o branch-and-price rodou, decomposto em
+pricing exato, heurística de arredondamento e o restante (PLs, heurísticas de pricing,
+gerenciamento da árvore). $T=120$ s.}
+\label{fig:tempo}
+\end{figure}
+
+O gráfico mostra dois perfis:
+\begin{itemize}
+  \item nas \arq{densidade50}, o \textbf{pricing exato} domina;
+  \item nas demais, o \textbf{arredondamento} domina, e isso merece explicação.
+\end{itemize}
+
+\subsection{Um efeito inesperado: o arredondamento e o valor de $T$}
+\label{sec:efeito-T}
+
+O orçamento do arredondamento é proporcional a $T$ (5\% por chamada). Quando o banco
+\emph{não contém} uma solução melhor que a incumbente, o \codigo{Cutoff} obriga o Gurobi a
+\emph{provar} isso, o que em geral consome a chamada inteira. Com $T=120$ s, cada chamada
+tem 6 s. Comparando com uma execução de ontem da mesma versão do código, com $T=20$ s
+(1 s por chamada):
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+instância & tempo com $T=20$ s & tempo com $T=120$ s \\
+\midrule
+\arq{semconf_n120_s1} & 1{,}98 & 7{,}01 \\
+\arq{semconf_n200_s1} & 5{,}00 & 20{,}03 \\
+\arq{pequenas_n200_s1} & 6{,}53 & 21{,}56 \\
+\arq{densidade20_n200_s2} & 11{,}68 & 22{,}87 \\
+\arq{densidade50_n120_s2} & 16{,}62 & 23{,}72 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Com $T$ maior, essas instâncias levaram \emph{mais} tempo para ser resolvidas. Não há erro
+de correção (todas foram resolvidas com otimalidade provada nas duas execuções); é um
+compromisso de projeto. O arredondamento economiza muito quando encontra a solução cedo
+(\arq{densidade50_n060_s2}: resolvida em 1 nó, contra 27 sem ele) e custa caro quando não
+encontra. Possíveis ajustes, \emph{não} feitos por estarem fora do escopo pedido: um teto
+absoluto menor por chamada, ou parar a chamada assim que o Gurobi não melhorar por um
+certo número de nós.
+
+\section{Limite de tempo}
+
+Com \arq{testar_tempo.py}, para $T\in\{0;\ 0{,}05;\ 0{,}5;\ 1;\ 3\}$ s, em instâncias de
+todas as famílias (incluindo as mais difíceis): \textbf{nenhuma falha} (todas as saídas
+viáveis, todos os limitantes válidos), com estouro máximo de 0{,}05 s. A primeira execução de um executável recém-compilado
+pode levar cerca de 0{,}3 s a mais (partida a frio do macOS, antes do \codigo{main});
+repetindo a mesma execução, o estouro cai para menos de 0{,}02 s. Com $T$ pequeno, o programa devolve a melhor solução encontrada e um
+limitante menor, mas sempre correto: por exemplo, em \arq{densidade50_n060_s2} o limitante
+gravado é 19 até $T=1$ s (a geração de colunas da raiz ainda não terminou; vale o trivial
+ou um Farley) e 20 a partir de $T=2$ s.

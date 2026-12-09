@@ -1,0 +1,532 @@
+% Videoaula: Backtracking (60 min)
+% Compile com: pdflatex backtracking-aula.tex (duas vezes)
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usetikzlibrary{positioning,arrows.meta}
+
+\usetheme{metropolis}
+\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{footnote}{size=\tiny}
+
+% se o tema metropolis não estiver instalado, troque por: \usetheme{Madrid}
+
+\newcommand{\Q}{\mathit{Q}}
+\algrenewcommand\algorithmicfunction{\textbf{função}}
+\algrenewcommand\algorithmicif{\textbf{se}}
+\algrenewcommand\algorithmicthen{\textbf{então}}
+\algrenewcommand\algorithmicelse{\textbf{senão}}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicdo{\textbf{faça}}
+\algrenewcommand\algorithmicreturn{\textbf{devolva}}
+\algrenewcommand\algorithmiccomment[1]{\hfill$\triangleright$ #1}
+
+\title{Backtracking}
+\subtitle{Força bruta recursiva: N Rainhas, Soma de Subconjuntos, Segmentação de Texto e LIS}
+\author{SEU NOME}
+\institute{Projeto e Análise de Algoritmos}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% ---------------------------------------------------------------- ROTEIRO
+\begin{frame}{Roteiro da aula (60 min)}
+\begin{enumerate}
+  \item A ideia geral de backtracking \hfill \small(5 min)
+  \item N Rainhas \hfill \small(12 min)
+  \item Árvores de jogo \hfill \small(8 min)
+  \item Soma de Subconjuntos \hfill \small(12 min)
+  \item O padrão geral: o que lembrar do passado? \hfill \small(5 min)
+  \item Segmentação de texto \hfill \small(9 min)
+  \item Maior subsequência crescente (LIS) \hfill \small(7 min)
+  \item Conclusão: de backtracking a programação dinâmica \hfill \small(2 min)
+\end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------- 1
+\section{A ideia}
+
+\begin{frame}{Backtracking: a ideia}
+\begin{block}{Estratégia}
+Construir a solução \alert{incrementalmente}, uma pequena parte por vez.
+Sempre que há várias alternativas para o próximo componente, \alert{avaliar recursivamente todas} e escolher a melhor.
+\end{block}
+\pause
+\begin{itemize}
+  \item Cada chamada toma \alert{exatamente uma decisão}, consistente com as anteriores.
+  \item A \alert{árvore de recursão} é a árvore de todas as sequências de decisões.
+  \item Backtracking $=$ busca em profundidade nessa árvore.
+  \item ``Força bruta recursiva'': sem ser esperto; otimizar vem depois.
+\end{itemize}
+\vspace{4pt}
+\centering\small Pergunta-guia: \emph{que decisão tomo agora, e o que preciso lembrar das anteriores?}
+\end{frame}
+
+% ---------------------------------------------------------------- 2
+\section{N Rainhas}
+
+\begin{frame}{O problema das N rainhas}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{itemize}
+  \item Colocar $n$ rainhas num tabuleiro $n\times n$ sem que duas se ataquem.
+  \item Ataque: mesma \alert{linha}, \alert{coluna} ou \alert{diagonal}.
+  \item Proposto por Bezzel (1848); para $n=8$ existem \alert{92 soluções}.
+  \item Gauss descreveu o método de tentativa e erro em 1850.
+\end{itemize}
+\column{0.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.6]
+  \foreach \x in {0,...,3}{\foreach \y in {0,...,3}{
+    \pgfmathparse{mod(\x+\y,2)==0?"white":"gray!35"}
+    \fill[\pgfmathresult] (\x,\y) rectangle ++(1,1);}}
+  \draw (0,0) grid (4,4);
+  % solução [2,4,1,3]: linha 1 (topo) coluna 2, etc.
+  \node at (1.5,3.5) {\Large $\mathbf{Q}$};
+  \node at (3.5,2.5) {\Large $\mathbf{Q}$};
+  \node at (0.5,1.5) {\Large $\mathbf{Q}$};
+  \node at (2.5,0.5) {\Large $\mathbf{Q}$};
+\end{tikzpicture}
+
+\small Solução para $n=4$: $Q=[2,4,1,3]$
+\end{columns}
+\end{frame}
+
+\begin{frame}{Decisões e estado}
+\begin{itemize}
+  \item Decisão: em que coluna da linha $r$ colocar a rainha? ($n$ alternativas)
+  \item Representação (de Gauss): vetor $Q[1..n]$, $Q[i]$ = coluna da rainha da linha $i$.
+  \item Ao chamar com $r$: $Q[1..r-1]$ já está fixado.
+  \item O que lembrar do passado? \alert{Tudo}: as posições de todas as rainhas anteriores.
+\end{itemize}
+\pause
+\begin{block}{Quando a casa $(r,j)$ é ilegal?}
+Para algum $i<r$: \quad $Q[i]=j$ \;ou\; $Q[i]=j+r-i$ \;ou\; $Q[i]=j-r+i$
+\end{block}
+\small (mesma coluna, diagonal $\nearrow$, diagonal $\searrow$)
+\end{frame}
+
+\begin{frame}{Algoritmo de Gauss e Laquière}
+\begin{algorithmic}[1]
+\Function{PlaceQueens}{$Q[1..n], r$}
+  \If{$r = n+1$} \State imprimir $Q[1..n]$
+  \Else
+    \For{$j \gets 1$ \textbf{até} $n$}
+      \State $legal \gets$ \textbf{verdadeiro}
+      \For{$i \gets 1$ \textbf{até} $r-1$}
+        \If{$Q[i]=j$ \textbf{ou} $Q[i]=j+r-i$ \textbf{ou} $Q[i]=j-r+i$}
+          \State $legal \gets$ \textbf{falso}
+        \EndIf
+      \EndFor
+      \If{$legal$}
+        \State $Q[r] \gets j$
+        \State \Call{PlaceQueens}{$Q, r+1$} \Comment{recursão!}
+      \EndIf
+    \EndFor
+  \EndIf
+\EndFunction
+\end{algorithmic}
+\vspace{2pt}
+\small Chamada inicial: \textsc{PlaceQueens}$(Q[1..n],1)$.
+\end{frame}
+
+\begin{frame}{Execução passo a passo: $n=4$}
+\centering
+\begin{tikzpicture}[scale=0.55,every node/.style={font=\scriptsize}]
+\newcommand{\board}[5]{% x y q1 q2 q3 (colunas, 0 = vazio)
+}
+% Árvore compacta, nós rotulados com o prefixo Q
+\tikzset{n/.style={draw,rounded corners,inner sep=2pt,fill=white},
+         dead/.style={n,fill=red!15},ok/.style={n,fill=green!25}}
+\node[n] (r) at (0,0) {$[\;]$};
+\node[n] (a) at (-6,-2) {$[1]$};
+\node[n] (b) at (-2,-2) {$[2]$};
+\node[n] (c) at (2,-2) {$[3]$};
+\node[n] (d) at (6,-2) {$[4]$};
+\draw (r)--(a) (r)--(b) (r)--(c) (r)--(d);
+\node[n] (a1) at (-7,-4) {$[1,3]$};
+\node[n] (a2) at (-5,-4) {$[1,4]$};
+\draw (a)--(a1) (a)--(a2);
+\node[dead] at (-7,-5.5) {sem casa};
+\node[n] (a21) at (-5,-5.5) {$[1,4,2]$};
+\draw (a2)--(a21);
+\node[dead] at (-5,-7) {sem casa};
+\node[n] (b1) at (-2,-4) {$[2,4]$};
+\draw (b)--(b1);
+\node[n] (b2) at (-2,-5.5) {$[2,4,1]$};
+\draw (b1)--(b2);
+\node[ok] at (-2,-7) {$[2,4,1,3]$ \checkmark};
+\draw (b2)--(-2,-6.6);
+\node[n] (c1) at (2,-4) {$[3,1]$};
+\draw (c)--(c1);
+\node[n] (c2) at (2,-5.5) {$[3,1,4]$};
+\draw (c1)--(c2);
+\node[ok] at (2,-7) {$[3,1,4,2]$ \checkmark};
+\draw (c2)--(2,-6.6);
+\node[n] (d1) at (6,-4) {$[4,1]$};
+\draw (d)--(d1);
+\node[n] (d2) at (6,-5.5) {$[4,1,3]$};
+\draw (d1)--(d2);
+\node[dead] at (6,-7) {sem casa};
+\end{tikzpicture}
+
+\small Árvore (parcial) de recursão: folhas vermelhas são becos sem saída $\Rightarrow$ \alert{voltar}.
+Exatamente 2 soluções para $n=4$.
+\end{frame}
+
+\begin{frame}{Correção e complexidade de PlaceQueens}
+\textbf{Correção (indução em $n-r$).}
+\begin{itemize}
+  \item $r=n+1$: o prefixo é um posicionamento completo e consistente, impresso.
+  \item $r\le n$: toda solução consistente com $Q[1..r-1]$ tem rainha na linha $r$ em alguma coluna $j$ legal. O laço tenta \alert{todas} e só recorre nas legais.
+  \item Logo cada solução é impressa \alert{exatamente uma vez}.
+\end{itemize}
+\textbf{Complexidade.}
+\begin{itemize}
+  \item Cada nó faz $O(n^2)$ de trabalho (laços aninhados), mas há no máximo $n$ filhos legais.
+  \item Pior caso: $n^n$ folhas possíveis, mas a poda corta quase tudo; o número de nós visitados ainda é exponencial.
+  \item Não existe fórmula simples para o número exato de nós visitados.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 3
+\section{Árvores de jogo}
+
+\begin{frame}{Jogos de dois jogadores}
+\begin{itemize}
+  \item Sem aleatoriedade, sem informação oculta, finitos.
+  \item \alert{Estado} = posição das peças + de quem é a vez.
+  \item \alert{Árvore de jogo}: aresta $X\to Y$ se o jogador da vez em $X$ pode ir para $Y$.
+  \item Raiz = posição inicial; caminho raiz--folha = partida completa.
+\end{itemize}
+\pause
+\begin{block}{Definição de Zermelo (1913)}
+\begin{itemize}
+  \item Estado \alert{bom}: o jogador já ganhou, ou pode mover para um estado \alert{ruim} do adversário.
+  \item Estado \alert{ruim}: o jogador já perdeu, ou \alert{todo} movimento leva a um estado bom do adversário.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Algoritmo e exemplo}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{algorithmic}[1]
+\Function{PlayAnyGame}{$X, p$}
+  \If{$p$ já ganhou em $X$} \State \Return BOM
+  \EndIf
+  \If{$p$ já perdeu em $X$} \State \Return RUIM
+  \EndIf
+  \For{cada movimento $X\to Y$}
+    \If{\Call{PlayAnyGame}{$Y,\neg p$} $=$ RUIM}
+      \State \Return BOM
+    \EndIf
+  \EndFor
+  \State \Return RUIM
+\EndFunction
+\end{algorithmic}
+\column{0.48\textwidth}
+\centering
+\begin{tikzpicture}[level distance=1.1cm,
+  level 1/.style={sibling distance=1.8cm},
+  level 2/.style={sibling distance=0.8cm},
+  every node/.style={circle,draw,inner sep=1.5pt,font=\scriptsize}]
+\node[fill=green!25] {B}
+  child {node[fill=red!20] {R}
+    child {node[fill=green!25] {B}}
+    child {node[fill=green!25] {B}}}
+  child {node[fill=green!25] {B}
+    child {node[fill=red!20] {R}}
+    child {node[fill=green!25] {B}}};
+\end{tikzpicture}
+
+\small B = bom, R = ruim (para quem joga). Um nó é B se algum filho é R.
+\end{columns}
+\vspace{4pt}
+\small A árvore do jogo \emph{é} a árvore de recursão: DFS. Nada do passado é necessário; basta o estado atual. Na prática, programas usam \alert{poda} e corte por profundidade (heurísticas).
+\end{frame}
+
+% ---------------------------------------------------------------- 4
+\section{Soma de Subconjuntos}
+
+\begin{frame}{Soma de Subconjuntos (SubsetSum)}
+\begin{block}{Problema}
+Dados um conjunto $X$ de inteiros positivos e um alvo $T$, existe subconjunto de $X$ cuja soma é $T$?
+\end{block}
+\begin{itemize}
+  \item $X=\{8,6,7,5,3,10,9\}$, $T=15$: \alert{VERDADEIRO} ($\{8,7\}$, $\{7,5,3\}$, $\{6,9\}$, $\{5,10\}$).
+  \item $X=\{11,6,5,1,7,13,12\}$, $T=15$: \alert{FALSO}.
+\end{itemize}
+\pause
+\textbf{Casos triviais}
+\begin{itemize}
+  \item $T=0$: VERDADEIRO (o conjunto vazio soma 0).
+  \item $T<0$, ou $X=\emptyset$ com $T\ne0$: FALSO.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{A decisão: incluir ou não o último elemento?}
+Para $x=X[i]$, existe subconjunto com soma $T$ se e somente se:
+\begin{itemize}
+  \item existe subconjunto de $X[1..i-1]$ com soma $T-x$ \hfill (\alert{inclui} $x$), ou
+  \item existe subconjunto de $X[1..i-1]$ com soma $T$ \hfill (\alert{exclui} $x$).
+\end{itemize}
+\vspace{4pt}
+\begin{algorithmic}[1]
+\Function{SubsetSum}{$X,i,T$}
+  \If{$T=0$} \State \Return VERDADEIRO
+  \ElsIf{$T<0$ \textbf{ou} $i=0$} \State \Return FALSO
+  \Else
+    \State $with \gets$ \Call{SubsetSum}{$X,i-1,T-X[i]$}
+    \State $wout \gets$ \Call{SubsetSum}{$X,i-1,T$}
+    \State \Return $with \lor wout$
+  \EndIf
+\EndFunction
+\end{algorithmic}
+\small Passamos o índice $i$ em vez de copiar o prefixo (copiar custaria $\Theta(n)$ por chamada).
+\end{frame}
+
+\begin{frame}{Execução: $X=[3,5,7]$, $T=10$}
+\centering
+\begin{tikzpicture}[level distance=1.3cm,
+  level 1/.style={sibling distance=6.2cm},
+  level 2/.style={sibling distance=3.1cm},
+  level 3/.style={sibling distance=1.5cm},
+  every node/.style={draw,rounded corners,inner sep=2pt,font=\scriptsize},
+  edge from parent/.style={draw,->},
+  edge from parent node/.style={draw=none,font=\tiny}]
+\node {$(3,10)$}
+ child {node {$(2,3)$}
+   child {node {$(1,-4)$} child {node[fill=red!15] {F}} child[missing] }
+   child {node {$(1,3)$}
+      child {node[fill=red!15] {$(0,0)$ F?}}
+      child {node[fill=red!15] {F}}}}
+ child {node {$(2,10)$}
+   child {node {$(1,3)$}
+     child {node[fill=green!25] {V}}
+     child {node[fill=red!15] {F}}}
+   child {node {$(1,10)$}
+     child {node[fill=red!15] {F}}
+     child {node[fill=red!15] {F}}}};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Correção e complexidade}
+\textbf{Correção:} indução em $i$ (a ``Fada da Recursão'' resolve os subproblemas menores).
+\begin{itemize}
+  \item $T=0$: o vazio serve. $T<0$ ou $i=0$ com $T\neq 0$: nada serve.
+  \item Caso geral: toda solução inclui ou exclui $X[i]$; as duas chamadas cobrem ambos os casos.
+\end{itemize}
+\textbf{Complexidade:}
+\[ T(n) \le 2T(n-1) + O(1) \;\Longrightarrow\; T(n)=O(2^n) \]
+\begin{itemize}
+  \item Mesma recorrência da Torre de Hanói; pela árvore de recursão: árvore binária completa de altura $n$.
+  \item Pior caso (ex.: $T>\sum X$): examina todos os $2^n$ subconjuntos.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Variantes}
+\begin{itemize}
+  \item \alert{Construir} o subconjunto (devolve $Y$ ou NONE), mesma estratégia, também $O(2^n)$.
+  \item \alert{Contar} subconjuntos: trocar $\lor$ por $+$.
+  \item Escolher o \alert{melhor} segundo outro critério.
+\end{itemize}
+\begin{block}{Lição de projeto}
+Ao projetar um backtracking, resolva a \alert{versão mais simples} (um booleano ou um número); as variantes são pequenas modificações.
+\end{block}
+\end{frame}
+
+% ---------------------------------------------------------------- 5
+\section{Padrão geral}
+
+\begin{frame}{O padrão geral de backtracking}
+\begin{enumerate}
+  \item Identifique a \alert{sequência de decisões} que constrói a estrutura-objetivo.
+  \item Cada chamada toma \alert{exatamente uma} decisão, consistente com o passado.
+  \item Determine \alert{o que lembrar} do passado, o menor resumo possível.
+  \item Tente \alert{todas} as opções consistentes; a recursão cuida do resto.
+\end{enumerate}
+\pause
+\vspace{2pt}
+\small
+\begin{tabular}{lll}
+\hline
+Problema & Decisão & Resumo do passado\\ \hline
+N Rainhas & coluna da linha $r$ & posições de todas as rainhas\\
+Jogo & próximo movimento & só o estado atual\\
+SubsetSum & incluir $X[i]$? & índice $i$ e alvo restante $T$\\ \hline
+\end{tabular}
+\vspace{4pt}
+
+\normalsize Se o resumo não é trivial, talvez seja preciso resolver um problema \alert{mais geral} (como no \textsc{Select}).
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+\section{Segmentação de texto}
+
+\begin{frame}{Segmentação de texto}
+\begin{itemize}
+  \item Dada uma string sem espaços, dividi-la em palavras.
+  \item Aplicações: línguas sem espaços (chinês, tailandês\ldots), reconhecimento de fala, tipografia.
+\end{itemize}
+\vspace{4pt}
+\centering
+\texttt{BOTHEARTHANDSATURNSPIN}\\[4pt]
+\texttt{BOTH$\cdot$EARTH$\cdot$AND$\cdot$SATURN$\cdot$SPIN}\\
+\texttt{BOT$\cdot$HEART$\cdot$HANDS$\cdot$AT$\cdot$URNS$\cdot$PIN}
+\vspace{6pt}
+
+\raggedright
+Versão simples: a string \alert{pode} ser segmentada? Supomos uma sub-rotina \textsc{IsWord}$(w)$.
+\end{frame}
+
+\begin{frame}{Decisão: onde termina a próxima palavra?}
+\centering
+\texttt{BLUE STEM UNIT ROBOT $\mid$ HEARTHANDSATURNSPIN}
+\vspace{6pt}
+
+\raggedright
+Candidatas à próxima palavra: \texttt{HE}, \texttt{HEAR}, \texttt{HEART}, \texttt{HEARTH}.
+\begin{itemize}
+  \item Tentar cada uma, e deixar a recursão segmentar o restante.
+  \item Basta \alert{um} sucesso; se não há candidata, falha.
+\end{itemize}
+\pause
+\begin{block}{O que lembrar do passado?}
+\alert{Nada}, só o sufixo ainda não processado. Segmentações diferentes (\texttt{BLUE STEM UNIT ROBOT} e \texttt{BLUEST EMU NITRO BOT}) levam ao mesmo sufixo.
+\end{block}
+\end{frame}
+
+\begin{frame}{Algoritmo e formulação por índices}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{algorithmic}[1]
+\Function{Splittable}{$i$}
+  \If{$i>n$} \State \Return VERDADEIRO
+  \EndIf
+  \For{$j \gets i$ \textbf{até} $n$}
+    \If{\Call{IsWord}{$i,j$}}
+      \If{\Call{Splittable}{$j+1$}}
+        \State \Return VERDADEIRO
+      \EndIf
+    \EndIf
+  \EndFor
+  \State \Return FALSO
+\EndFunction
+\end{algorithmic}
+\column{0.5\textwidth}
+\[
+\mathit{Splittable}(i)=
+\begin{cases}
+\text{V} & i>n\\
+\displaystyle\bigvee_{j=i}^{n}\big(\mathit{IsWord}(i,j)\wedge \mathit{Splittable}(j{+}1)\big) & \text{c.c.}
+\end{cases}
+\]
+\small Os subproblemas são sempre \alert{sufixos} $A[i..n]$; usar índices evita copiar arrays e prepara a programação dinâmica.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Análise de Splittable}
+Contando chamadas a \textsc{IsWord}:
+\[ T(n) \le \sum_{i=0}^{n-1} T(i) + \alpha n \]
+\pause
+Subtraindo $T(n-1)$ (``histórico completo'' $\to$ ``histórico limitado''):
+\begin{align*}
+T(n)-T(n-1) &= T(n-1)+\alpha \\
+T(n) &= 2T(n-1)+\alpha \;\Rightarrow\; T(n)=O(2^n)
+\end{align*}
+\pause
+\begin{itemize}
+  \item Tight: há $2^{n-1}$ segmentações (cada letra termina ou não uma palavra, exceto a última).
+  \item Variante: maximizar a soma de \textsc{Score}: trocar $\vee,\wedge$ por $\max,+$.
+\end{itemize}
+\[\mathit{MaxScore}(i)=\max_{i\le j\le n}\big(\mathit{Score}(A[i..j])+\mathit{MaxScore}(j{+}1)\big)\]
+\end{frame}
+
+% ---------------------------------------------------------------- 7
+\section{LIS}
+
+\begin{frame}{Maior subsequência crescente (LIS)}
+\begin{itemize}
+  \item \alert{Subsequência}: apagar zero ou mais elementos, mantendo a ordem (não precisa ser contígua).
+  \item Entrada: $A[1..n]$. Achar a maior subsequência com elementos estritamente crescentes.
+\end{itemize}
+\vspace{4pt}
+\centering
+$A = 3\;\,1\;\,4\;\,1\;\,5\;\,9\;\,2\;\,6\;\,5\;\,3\;\,5\;\,8\;\ldots$
+\vspace{4pt}
+
+\raggedright
+Decisão: para cada $A[j]$, \alert{incluir ou não}? (mesmo padrão do SubsetSum.)
+\pause
+\begin{block}{O que lembrar do passado?}
+Só o \alert{último número escolhido} ($prev$): podemos incluir $A[j]$ sse $A[j]>prev$.
+\end{block}
+\end{frame}
+
+\begin{frame}{Recorrência e algoritmo}
+Problema generalizado: $\mathit{LISbigger}(i,j)$ = comprimento da LIS de $A[j..n]$ com todos os elementos $>A[i]$.
+\[
+\mathit{LISbigger}(i,j)=
+\begin{cases}
+0 & j>n\\
+\mathit{LISbigger}(i,j+1) & A[i]\ge A[j]\\
+\max\{\mathit{LISbigger}(i,j+1),\; 1+\mathit{LISbigger}(j,j+1)\} & \text{c.c.}
+\end{cases}
+\]
+\pause
+\begin{itemize}
+  \item Sentinela $A[0]=-\infty$: \quad $\mathit{LIS}(A)=\mathit{LISbigger}(0,1)$.
+  \item Mesma árvore binária do SubsetSum: $T(n)\le 2T(n-1)+O(1)=O(2^n)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Execução curta: $A=[3,1,4,2,5]$}
+\small
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Estado $(prev, j)$ & Decisão & Resultado\\ \hline
+$(-\infty,1)$, $A[1]=3$ & incluir / pular & máx dos dois\\
+$(3,2)$, $A[2]=1\le3$ & forçado a pular & $\to(3,3)$\\
+$(3,3)$, $A[3]=4>3$ & incluir / pular & \\
+$(4,4)$, $A[4]=2\le4$ & pular & $\to(4,5)$\\
+$(4,5)$, $A[5]=5>4$ & incluir & $1+0=1$\\ \hline
+\end{tabular}
+\end{center}
+Ramo ``$3,4,5$'': comprimento 3. Mas pular o 3 e pegar $1,2,5$ ou $1,4,5$ também dá 3. Resposta: \alert{3}.
+\end{frame}
+
+% ---------------------------------------------------------------- 8
+\section{Conclusão}
+
+\begin{frame}{Conclusão}
+\begin{itemize}
+  \item Backtracking = decisões sequenciais + tentar todas as opções consistentes.
+  \item Projete: \alert{decisão}, \alert{estado mínimo}, \alert{caso base}.
+  \item Quase sempre \alert{exponencial} no pior caso.
+  \item Podas (N Rainhas, jogos) reduzem o trabalho, mas não o pior caso.
+\end{itemize}
+\pause
+\begin{block}{Próximo passo}
+SubsetSum, Splittable e LISbigger têm \alert{poucos subproblemas distintos} (indexados por $i,T$ ou $i,j$) que são recalculados exponencialmente: \alert{memoização / programação dinâmica}.
+\end{block}
+\end{frame}
+
+\begin{frame}{Referências}
+\small
+\begin{itemize}
+  \item J. Erickson. \emph{Algorithms}, Cap.~2: Backtracking. (material usado como base desta aula; todas as figuras e exemplos aqui foram redesenhados/adaptados a partir dele.)
+  \item T. Cormen, C. Leiserson, R. Rivest, C. Stein. \emph{Introduction to Algorithms}, 3.\textsuperscript{a} ed. (Fundamentos de recorrências e análise.)
+  \item E. Zermelo (1913), definição de estados bons/ruins em jogos finitos.
+\end{itemize}
+\end{frame}
+
+\end{document}

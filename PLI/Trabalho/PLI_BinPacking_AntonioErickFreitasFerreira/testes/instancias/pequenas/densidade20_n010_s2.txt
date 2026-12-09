@@ -1,0 +1,11 @@
+# familia=densidade n=10 C=100 semente=2 d=0.20
+# n (itens), C (capacidade), k (classes de conflito)
+10 100 5
+# tamanhos s_1 ... s_n
+13 15 15 33 20 29 26 48 23 48
+# classes: m_t seguido dos itens da classe
+2 1 2
+2 3 4
+2 3 5
+2 3 7
+2 3 8

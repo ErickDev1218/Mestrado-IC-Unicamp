@@ -1,0 +1,11 @@
+# familia=pequenas n=10 C=100 semente=3
+# n (itens), C (capacidade), k (classes de conflito)
+10 100 5
+# tamanhos s_1 ... s_n
+25 47 44 18 33 48 40 50 47 14
+# classes: m_t seguido dos itens da classe
+4 1 5 8 9
+2 4 8
+4 6 7 8 9
+2 3 4
+4 1 2 7 8

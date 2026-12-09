@@ -1,0 +1,106 @@
+\documentclass{article}
+\usepackage{graphicx}
+
+\usepackage[utf8]{inputenc} % Para aceitar acentos
+\usepackage[T1]{fontenc}    % Para renderizar fontes com acentos corretamente
+\usepackage[brazil]{babel}  % Para português (hifenização, datas, etc.)
+\usepackage[a4paper, margin=2.5cm]{geometry} % Ajusta a largura da folha
+\usepackage[ruled,vlined, linesnumbered]{algorithm2e}% Escrever pseudocódigo
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{Prova 04 - Complexidade de algoritmos}
+\author{Antônio Erick Freitas Ferreira - 322980\\
+        \small Instituto de Computação - Unicamp - São Paulo - Brasil
+}
+
+\begin{document}
+\maketitle
+    
+    \textbf{Questão 1:} 
+
+    \textbf{Item A)}
+
+        \begin{algorithm}[H]
+            \caption{Algoritmo}
+            \KwIn{$(A, k)$}
+            \KwOut{$k$ menores elementos de $A$ em ordem crescente  }
+        
+            $n \leftarrow A.comprimento$
+
+            $i \leftarrow \operatorname{Select\_BFPRT}(A,1,n,k)$
+
+            $A[i] \leftrightarrow A[n]$
+
+            $j \leftarrow \operatorname{Particione(A,1,n)}$
+
+            Merge-Sort(A,1,j)
+
+            \Return $A[1,...,j]$
+        \end{algorithm}
+
+        \textbf{Análise de complexidade:}
+
+        A linha 1 tem complexidade $\Theta(1)$
+
+        A linha 2 tem complexidade $O(n)$
+
+        
+        A linha 3 tem complexidade $\Theta(1)$
+
+        A linha 4 tem complexidade $O(n)$
+
+        A linha 5 tem complexidade $O(k \log k)$
+
+        A linha 6 tem complexidade $\Theta(1)$
+
+        Portanto, temos que $T(n,k)$ pode ser expresso da seguinte forma:
+
+        $T(n,k) = \Theta(1) + O(n) + \Theta(1) + O(n) + O(k \log k) + \Theta(1) = 2O(n) + O(k \log k) = O(n + k \log k)$.
+
+        Então, temos que a complexidade do algoritmo proposto tem a complexidade exigida pelo exercício.
+
+        \textbf{Análise de corretude:}
+
+        Para resolver este problema, eu considerei resolver três subproblemas que combinados resolvem o problema original: encontrar o $k$-ésimo menor elemento, colocá-lo na sua posição correta mantendo os menores a sua esquerda e ordenar a faixa de 1 até $k$.
+
+        O algoritmo \textbf{Select\_BFPRT} encontra o $k$-ésimo menor elemento de um arranjo e devolve o seu índice $i$ no arranjo. Em seguida, o algoritmo \textbf{Particione} recebe o arranjo, o índice inicial deste arranjo e o índice do pivô. O algoritmo divide o arranjo em duas partes: os menores que o pivô e os maiores que o pivô e, por fim, retorna o índice $j$ onde o pivô foi inserido. Como queremos a faixa com os menores elementos até $k$, usamos o índice $i$ como pivô, garantindo assim que a faixa $1,...,j$ tenha os $k$ menores elementos do arranjo. Em seguida, ordenamos esta faixa usando o \textbf{Merge-Sort} e, finalmente, devolvemos os elementos $1,...,j$ do arranjo como resposta final. 
+
+        \vspace{1cm}
+        \textbf{Item B)}
+
+        Um algoritmo qualquer para resolver esse problema precisa, obrigatoriamente, garantir que os $k$ menores elementos de $A$ estejam ordenados na saída, o que induz uma árvore de decisão sobre esses elementos. O pior caso corresponde à altura da árvore. Por sua vez, a árvore precisa ter no mínimo $k!$ folhas, dado que cada uma das $k!$ permutações possíveis dos $k$ menores elementos na entrada precisa ser distinguida pelo algoritmo. Além disso, por ser uma árvore de decisão baseada em comparações, essa árvore é binária e tem, no máximo, $2^h$ folhas, onde $h$ é a altura da árvore. Neste caso, temos que
+
+        $2^h \geq k! \implies h \geq \log k!$
+
+        Desenvolvendo $\log k!$ temos
+        
+        $\log k! = \sum_{i = 1}^{k} \log i \geq \sum_{i = \lceil \frac{k}{2} \rceil}^{k} \log \frac{k}{2} \geq \frac{k}{2} \cdot \log \frac{k}{2}$
+
+        Portanto, $h \geq \frac{k}{2} \cdot \log \frac{k}{2}$, implicando que $h \in \Omega(k \log k)$
+
+        Então, qualquer algoritmo baseado em comparações para resolver esse problema precisa fazer $\Omega(k \log k)$ comparações.
+
+        \vspace{1cm}
+        \textbf{Item C)}
+
+        Um algoritmo qualquer para resolver esse problema, com $k < n$, precisa considerar todos os $n$ elementos de $A$. Caso algum elemento não participe de nenhuma comparação, não será possível determinar se ele pertence ou não aos $k$ menores elementos, pois ele poderia assumir um valor pequeno para pertencer à solução ou grande para não pertencer. Portanto, todos os $n$ elementos precisam participar de pelo menos uma comparação.
+
+        Como cada comparação envolve, no máximo, dois elementos distintos, seja $x$ o número de comparações realizadas, temos que o número de elementos que participam de comparações é, no máximo, $2x$. Logo,
+
+        $2x \geq n \implies x \geq \frac{n}{2}$
+        
+        Então, qualquer algoritmo baseado em comparações para resolver esse problema precisa fazer pelo menos $\frac{n}{2}$ comparações no pior caso.
+
+        \vspace{1cm}
+        \textbf{Item D)}
+
+    Como demonstrado no item (a), o algoritmo realiza $O(n+k\log k)$ operações no pior caso. Além disso, pelos itens (b) e (c), qualquer algoritmo baseado em comparações para resolver esse problema realiza $\Omega(k\log k)$ e $\Omega(n)$ comparações no pior caso, respectivamente. Portanto, o limite inferior é $\Omega(n+k\log k)$. Como o algoritmo do item (a) atinge esse limite assintoticamente, concluímos que ele é assintoticamente ótimo entre os algoritmos baseados em comparações.
+\end{document}

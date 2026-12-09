@@ -1,0 +1,144 @@
+\chapter{Exercícios de revisão}
+\label{cap:exercicios}
+
+Tente responder antes de ler a resposta. As perguntas seguem a ordem do relatório e incluem
+as que mais provavelmente aparecem numa arguição.
+
+\newcounter{exerc}
+\newcommand{\pergunta}[2]{%
+  \refstepcounter{exerc}%
+  \par\medskip\noindent\textbf{\theexerc.} #1\par
+  \begin{resumo}[Resposta]#2\end{resumo}}
+
+\section{Formulações e dualidade}
+
+\pergunta{Por que não usar a formulação por atribuição $x_{ib}$, que tem só $O(n^2)$
+variáveis?}
+{Porque a sua relaxação linear vale exatamente $\max\{s(I)/C,\max_t\abs{S_t},1\}$
+(\cref{prop:compacta-fraca}): ela não sabe nada além das cotas triviais. Além disso, tem
+simetria (recipientes rotulados). A formulação por conjuntos tem relaxação muito mais forte
+(no exemplo, 3{,}5 contra 3) e não tem simetria.}
+
+\pergunta{Por que as variáveis duais de (D) são livres?}
+{Porque as restrições primais são igualdades ($=1$). Com cobertura ($\ge1$) seriam $\ge0$.
+Na prática, vimos duais negativas no exemplo ($u_3=-1$).}
+
+\pergunta{Por que $x_B\le1$ não precisa ser imposto no PMR?}
+{Toda coluna é não vazia e tem coeficientes 1; se $x_B>1$, a restrição de qualquer item de
+$B$ teria soma $>1$. Logo o limite é implicado.}
+
+\pergunta{Dê um certificado de que $\zlp=3{,}5$ no exemplo, sem usar o computador.}
+{Primal: $x_{\{2,5\}}=x_{\{1,4\}}=x_{\{4,6\}}=x_{\{1,5\}}=x_{\{2,6\}}=\frac12$,
+$x_{\{3,7,8\}}=1$ (vale 3{,}5). Dual: $u=(\frac12,\dots,\frac12,0)$ (soma 3{,}5); nenhum
+recipiente válido tem três itens entre 1 e 7, então $u(B)\le1$. Dualidade fraca:
+$\zlp\ge3{,}5$.}
+
+\section{Geração de colunas}
+
+\pergunta{$\zpmr$ é limitante inferior ou superior de $\zlp$? E de $\OPT$?}
+{Superior de $\zlp$ (menos colunas, minimização). De $\OPT$, não é limitante nenhum por si
+só. Só vira limitante inferior de $\OPT$ (via $\ceil{\zlp}$) quando o pricing exato certifica
+que não falta coluna (Lema 6c) ou via Farley (Lema 6b).}
+
+\pergunta{Por que a heurística de pricing, sozinha, não prova nada?}
+{Ela não achar coluna não significa que não exista. Só um método exato pode garantir
+$u(B)\le\alpha$ para \emph{todo} $B$, que é o que os itens (b) e (c) do Lema 6 exigem.}
+
+\pergunta{Prove o limitante de Farley.}
+{Dualidade forte do PMR: $\sum_iu_i=\zpmr$. Se $u(B)\le\alpha$ para todo $B\in\B$, então
+$u/\alpha$ é viável em (D); dualidade fraca: $\zlp\ge\sum_iu_i/\alpha=\zpmr/\alpha$.}
+
+\pergunta{Por que o exato usa \codigo{ObjBound} e não \codigo{ObjVal}?}
+{\codigo{ObjBound} é um limitante superior \emph{provado} de $\alpha^*$; \codigo{ObjVal} é só
+o valor da melhor solução encontrada, que pode ser menor que $\alpha^*$ se o Gurobi parou
+antes. Farley exige $\alpha\ge\alpha^*$; com \codigo{ObjVal}, o limitante poderia ser falso.}
+
+\pergunta{Por que $\ceil{z-10^{-6}}$ e não $\ceil{z}$?}
+{Ruído numérico: 3 pode sair como $3{,}0000000001$, e $\ceil{\cdot}$ daria 4, um limitante
+falso.}
+
+\pergunta{O que é degenerescência e como ela apareceu no exemplo?}
+{Iterações em que a coluna nova entra na base com valor 0, mudando só as duais. No exemplo,
+sete iterações com $\zpmr=4$ antes de cair para 3{,}5.}
+
+\pergunta{Por que itens com $u_i\le0$ podem ser ignorados no pricing?}
+{Hereditariedade: retirá-los mantém o recipiente válido e não diminui $u(B)$
+(\cref{lema:ignorar}).}
+
+\section{Pricing}
+
+\pergunta{Por que uma restrição de clique é melhor que as restrições de aresta?}
+{Mesmas soluções inteiras, mas relaxação estritamente mais forte para classes com 3 ou mais
+elementos: $y_a=y_b=y_c=\frac12$ satisfaz as arestas e viola a clique.}
+
+\pergunta{Por que H1 é um caso particular de H2?}
+{H2 com semente igual ao primeiro elemento da ordem de Dantzig reproduz H1: o primeiro
+elemento sempre cabe, e o resto da construção é idêntico.}
+
+\pergunta{O guloso de Dantzig é ótimo para quê, e por quê?}
+{Para a mochila \emph{fracionária}, pelo argumento de troca: transferir espaço de um
+elemento menos eficiente para um mais eficiente nunca piora o valor. Para a mochila 0-1
+(e com conflitos) é só heurística.}
+
+\pergunta{Por que não usar programação dinâmica no pricing exato?}
+{É pseudopolinomial ($O(mC)$) e não trata conflitos (o estado ``capacidade usada'' não sabe
+quais elementos estão dentro).}
+
+\section{Branch-and-price}
+
+\pergunta{Por que não ramificar em $x_B$?}
+{No ramo $x_B=0$, o pricing gera $B$ de novo (não há como proibir um conjunto específico sem
+destruir a estrutura de mochila); e os ramos ficam desbalanceados.}
+
+\pergunta{Como cada ramo de Ryan--Foster modifica o pricing?}
+{``Juntos'': os dois itens (grupos) viram um só elemento. ``Separados'': o par vira um
+conflito (aresta). Nos dois casos, continua sendo uma mochila com conflitos.}
+
+\pergunta{A Proposição 7 precisa que $x^*$ seja ótima?}
+{Não: só que satisfaça as igualdades e seja não negativa. Por isso a parada antecipada
+(ramificar com o $x$ de um PMR não ótimo) seria válida.}
+
+\pergunta{O que é um grupo inválido e o que acontece com o nó?}
+{Um grupo com $s(G)>C$, ou com dois itens de uma mesma classe, ou com um par de $D$ dentro.
+Nenhuma solução respeita as decisões do nó (Lema 9a): o nó é podado sem resolver PL nenhum.}
+
+\pergunta{Como o PMR de um nó pode ser sempre viável sem variáveis artificiais?}
+{As colunas $\{G\}$ (um grupo sozinho) são admissíveis e válidas
+(\cref{prop:sem-artificiais}); $x_G=1$ para cada grupo é viável.}
+
+\pergunta{Por que as classes continuam sendo cliques sobre os grupos?}
+{Um recipiente tem no máximo um item de $S_t$ e um grupo válido tem no máximo um item de
+$S_t$; logo um recipiente contém no máximo um grupo que toca $S_t$.}
+
+\pergunta{Por que as duais continuam válidas com \codigo{UB = 0} nas colunas proibidas?}
+{A restrição $x_c\le0$ gera uma dual $w_c\le0$ multiplicada por zero no objetivo dual; assim
+$\sum_iu_i=\zpmr$ continua valendo. Colunas proibidas podem ter custo reduzido negativo, mas
+não pertencem ao nó, e o pricing só procura colunas admissíveis.}
+
+\pergunta{Por que o limitante de um filho nunca é menor que o do pai?}
+{O filho só tem menos soluções (Lema 8). No código, o filho herda $lb$ do pai, e o novo
+limitante é sempre $\max(lb_{\text{pai}}, \text{Farley})$.}
+
+\pergunta{Como é calculado o limitante global gravado?}
+{O menor limitante entre os nós abertos; igual à incumbente se a árvore se esgotou; nunca
+menor que o limitante trivial.}
+
+\pergunta{Por que, com gap 1, a ordem de exploração vira DFS?}
+{Todos os nós abertos têm o mesmo $\ceil{lb}$; o desempate por profundidade escolhe sempre o
+mais fundo.}
+
+\section{Testes}
+
+\pergunta{Por que quase nenhuma instância aleatória tem $\ceil{\zlp}<\OPT$?}
+{Propriedade IRUP: a formulação por conjuntos do bin packing é fortíssima, e quase sempre
+$\OPT=\ceil{\zlp}$.}
+
+\pergunta{Como foram obtidas instâncias com $\ceil{\zlp}<\OPT$?}
+{Com capacidade folgada, o problema vira coloração: $\OPT=\chi$ e $\zlp=\chi_f$. O grafo de
+Grötzsch ($M(C_5)$) tem $\chi=4$ e $\chi_f=29/10$. Variantes embaralhadas dele e o
+Mycielskiano do Petersen deram 22 instâncias.}
+
+\pergunta{Como você sabe que o limitante gravado é válido?}
+{O verificador independente confere $LB\le\OPT$ (com $\OPT$ da força bruta, por dois
+métodos) em todas as instâncias pequenas e de ramificação; e $\zpmr=\zlp$ foi conferido
+contra o PL completo resolvido pelo \codigo{gurobi\_cl}, sem o nosso C++.}

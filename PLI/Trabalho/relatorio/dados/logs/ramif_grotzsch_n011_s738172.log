@@ -1,0 +1,32 @@
+Instance: n = 11, C = 100, k = 20 conflict classes; lower bound 2
+[Heuristic: randomized FFD] round 1 (bias 0.133877): 4 bins
+[B&P] colunas iniciais: 14 (11 unitarias + recipientes da heuristica)
+[CG] it 1: z_PMR = 4.0000  H1 -> {2,3,8}  custo reduzido -2.0000
+[CG] it 2: z_PMR = 4.0000  H1 -> {3,6,11}  custo reduzido -2.0000
+[CG] it 3: z_PMR = 4.0000  H1 -> {3,6}  custo reduzido -1.0000
+[CG] it 4: z_PMR = 4.0000  H1 -> {2,3}  custo reduzido -1.0000
+[CG] it 5: z_PMR = 4.0000  H2 -> {1,5,9,10}  custo reduzido -3.0000
+[CG] it 6: z_PMR = 4.0000  H1 -> {3,7}  custo reduzido -1.0000
+[CG] it 7: z_PMR = 3.6667  H1 -> {3,4,6}  custo reduzido -1.0000
+[CG] it 8: z_PMR = 3.6667  H1 -> {2,3,4,11}  custo reduzido -2.0000
+[CG] it 9: z_PMR = 3.5000  H1 -> {3,7,8}  custo reduzido -1.0000
+[CG] it 10: z_PMR = 3.3333  H1 -> {3,6,7}  custo reduzido -0.6667
+[CG] it 11: z_PMR = 3.2500  H2 -> {5,6,10}  custo reduzido -1.2500
+[CG] it 12: z_PMR = 3.2500  H2 -> {6,7,9,10}  custo reduzido -0.7500
+[CG] it 13: z_PMR = 3.1818  H2 -> {3,6,7,11}  custo reduzido -0.4545
+[CG] it 14: z_PMR = 3.1250  H1 -> {1,8,10}  custo reduzido -1.3750
+[CG] it 15: z_PMR = 3.1111  H2 -> {1,2,4,5}  custo reduzido -0.7778
+[CG] it 16: z_PMR = 3.0000  H1 -> {7,8,10}  custo reduzido -0.5000
+[CG] it 17: z_PMR = 2.9000  EXATO: alpha <= 1.0000 (otimo)  Farley: z_LP >= 2.9000
+[Raiz] geracao de colunas convergiu: z_PMR = 2.900000  limitante: 2.900000 => OPT >= 3  (17 iteracoes, 30 colunas, 1 chamadas ao exato)
+[No 0] prof 0 T={} D={}: z_PMR = 2.9000, LB 3 -> ramifica no par (1,2), phi = 0.5000
+[No 1] prof 1: LB 4 >= incumbente 4 -> podado
+[No 2] prof 1 T={} D={(1,2)}: z_PMR = 3.0000, LB 3 -> ramifica no par (1,4), phi = 0.5000
+[No 3] prof 2: LB 4 >= incumbente 4 -> podado
+[No 4] prof 2: LB 4 >= incumbente 4 -> podado
+[B&P] arvore esgotada: solucao OTIMA
+[B&P] nos: processados 5, ramificados 2, podados (inviavel 0, limitante 3, inteiro 0), abertos 0, profundidade max 2
+[B&P] colunas: 45 (H1 16, H2 11, exato 2); PLs 34; chamadas ao exato 7 (0.00s)
+[B&P] nos em que a parada antecipada por Farley teria ocorrido: 0 (desligada)
+[B&P] arredondamento: 1 chamadas, 0 com nova incumbente (0.00s)
+Feasible solution with 4 bins (lower bound 4)

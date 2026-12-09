@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.4)  20 JUL 2026 23:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.4)  5 OCT 2026 15:53
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -798,24 +798,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (./EQM.aux)
 \openout1 = `EQM.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -825,12 +825,12 @@ LaTeX Font Info:    ... okay on input line 27.
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: includehead includefoot 
-* h-part:(L,W,R)=(10.95003pt, 342.2953pt, 10.95003pt)
-* v-part:(T,H,B)=(0.0pt, 273.14662pt, 0.0pt)
-* \paperwidth=364.19536pt
-* \paperheight=273.14662pt
-* \textwidth=342.2953pt
-* \textheight=244.6939pt
+* h-part:(L,W,R)=(10.95003pt, 433.34402pt, 10.95003pt)
+* v-part:(T,H,B)=(0.0pt, 256.0748pt, 0.0pt)
+* \paperwidth=455.24408pt
+* \paperheight=256.0748pt
+* \textwidth=433.34402pt
+* \textheight=227.62207pt
 * \oddsidemargin=-61.31996pt
 * \evensidemargin=-61.31996pt
 * \topmargin=-72.26999pt
@@ -870,60 +870,60 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-Package hyperref Info: Link coloring OFF on input line 27.
+Package hyperref Info: Link coloring OFF on input line 28.
  (./EQM.out) (./EQM.out)
 \@outlinefile=\write5
 \openout5 = `EQM.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 27.
+(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 28.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 27.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 28.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/cmr/m/n on input line 27.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 27.
+(Font)                  OT1/cmss/m/n --> OT1/cmr/m/n on input line 28.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 27.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 27.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 27.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 28.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/m/n on input line 27.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/m/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> OT1/cmss/m/n on input line 27.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 27.
+(Font)                  OT1/cmss/bx/n --> OT1/cmss/m/n on input line 28.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> OT1/cmss/m/it on input line 27.
+(Font)                  OT1/cmr/m/it --> OT1/cmss/m/it on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> OT1/cmss/m/it on input line 27.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 27.
+(Font)                  OT1/cmr/bx/it --> OT1/cmss/m/it on input line 28.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 27.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 27.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 28.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 27.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 28.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 27.
+(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/cmr/b/n on input line 27.
+(Font)                  OT1/cmss/b/n --> OT1/cmr/b/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/cmss/b/n on input line 27.
+(Font)                  OT1/cmss/b/n --> OT1/cmss/b/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 27.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 27.
+(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 28.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/b/n on input line 27.
-LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 27.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/b/n on input line 28.
+LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 28.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `normal'
-(Font)                  OT1/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 27.
+(Font)                  OT1/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 28.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 27.
+(Font)                  OT1/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 28.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on input line 27.
+(Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on input line 28.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/translator/translator-basic-dictionary-English.dict
 Dictionary: translator-basic-dictionary, Language: English 
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/translator/translator-bibliography-dictionary-English.dict
@@ -937,34 +937,59 @@ Dictionary: translator-numbers-dictionary, Language: English
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/translator/translator-theorem-dictionary-English.dict
 Dictionary: translator-theorem-dictionary, Language: English 
 ) (./EQM.nav)
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 27--27
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 28--28
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 28--28
  [][][][]  
  []
 
 
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 32--32
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 33--33
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 33--33
  [][][][]  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [1
 
 {/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 48--48
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 51--51
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 51--51
  [][][][]  
  []
 
 <../Texto/Secoes/Figuras/Photos/compra-venda.png, id=48, 710.655pt x 400.49625pt>
 File: ../Texto/Secoes/Figuras/Photos/compra-venda.png Graphic file (type png)
 <use ../Texto/Secoes/Figuras/Photos/compra-venda.png>
-Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda.png  used on input line 48.
-(pdftex.def)             Requested size: 239.60567pt x 135.03026pt.
+Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda.png  used on input line 51.
+(pdftex.def)             Requested size: 260.00905pt x 146.5313pt.
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
@@ -973,51 +998,76 @@ Overfull \hbox (37.58237pt too wide) has occurred while \output is active
  <../Texto/Secoes/Figuras/Photos/compra-venda.png (PNG copy)>]
 File: ../Texto/Secoes/Figuras/Photos/compra-venda.png Graphic file (type png)
 <use ../Texto/Secoes/Figuras/Photos/compra-venda.png>
-Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda.png  used on input line 48.
-(pdftex.def)             Requested size: 239.60567pt x 135.03026pt.
+Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda.png  used on input line 51.
+(pdftex.def)             Requested size: 260.00905pt x 146.5313pt.
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [3
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 67--67
- [][][][]  
+File: ../Texto/Secoes/Figuras/Photos/compra-venda.png Graphic file (type png)
+<use ../Texto/Secoes/Figuras/Photos/compra-venda.png>
+Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda.png  used on input line 51.
+(pdftex.def)             Requested size: 260.00905pt x 146.5313pt.
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
-<../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg, id=104, 642.4pt x 361.35pt>
-File: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg Graphic file (type jpg)
-<use ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg>
-Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg  used on input line 67.
-(pdftex.def)             Requested size: 205.37926pt x 115.52408pt.
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [4
 
- <../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg>]
+]
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 70--70
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 70--70
+ [][][][]  
+ []
+
+<../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg, id=131, 642.4pt x 361.35pt>
 File: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg Graphic file (type jpg)
 <use ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg>
-Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg  used on input line 67.
-(pdftex.def)             Requested size: 205.37926pt x 115.52408pt.
+Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg  used on input line 70.
+(pdftex.def)             Requested size: 216.67201pt x 121.87592pt.
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [5
 
-]
+ <../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg>]
 File: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg Graphic file (type jpg)
 <use ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg>
-Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg  used on input line 67.
-(pdftex.def)             Requested size: 205.37926pt x 115.52408pt.
+Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg  used on input line 70.
+(pdftex.def)             Requested size: 216.67201pt x 121.87592pt.
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
@@ -1026,568 +1076,896 @@ Overfull \hbox (37.58237pt too wide) has occurred while \output is active
 ]
 File: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg Graphic file (type jpg)
 <use ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg>
-Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg  used on input line 67.
-(pdftex.def)             Requested size: 205.37926pt x 115.52408pt.
+Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg  used on input line 70.
+(pdftex.def)             Requested size: 216.67201pt x 121.87592pt.
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [7
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 85--85
- [][][][]  
+File: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg Graphic file (type jpg)
+<use ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg>
+Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg  used on input line 70.
+(pdftex.def)             Requested size: 216.67201pt x 121.87592pt.
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 85.
-(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 85.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on input line 85.
- (/usr/local/texlive/2026/texmf-dist/tex/latex/sansmathaccent/ot1mathkerncmss.fd
-File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/mathkerncmss.
-)
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [8
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 97--97
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 97--97
+ [][][][]  
+ []
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 97.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 97.
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on input line 97.
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/sansmathaccent/ot1mathkerncmss.fd
+File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/mathkerncmss.
+)
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [9
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 103--103
- [][][][]  
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [10
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 126--126
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 126--126
+ [][][][]  
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [11
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 120--120
- [][][][]  
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [12
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 143--143
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 143--143
+ [][][][]  
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [13
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [14
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [15
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [16
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 130--130
- [][][][]  
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [17
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 153--153
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 153--153
+ [][][][]  
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [18
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 150--150
- [][][][]  
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [19
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 167--167
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 167--167
+ [][][][]  
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [20
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [21
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [22
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [23
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 193--193
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 193--193
+ [][][][]  
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [24
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 219--219
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 219--219
+ [][][][]  
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [25
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 174--174
- [][][][]  
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [26
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 186--186
- [][][][]  
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [27
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [28
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 230--230
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 230--230
+ [][][][]  
+ []
+
+<../Texto/Secoes/Figuras/Photos/darwin.jpg, id=780, 578.16pt x 338.76563pt>
+File: ../Texto/Secoes/Figuras/Photos/darwin.jpg Graphic file (type jpg)
+<use ../Texto/Secoes/Figuras/Photos/darwin.jpg>
+Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/darwin.jpg  used on input line 230.
+(pdftex.def)             Requested size: 216.67201pt x 126.95409pt.
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [29
 
-]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 200--200
+ <../Texto/Secoes/Figuras/Photos/darwin.jpg>]
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 240--240
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 240--240
  [][][][]  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [30
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 256--256
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 256--256
+ [][][][]  
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [31
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [32
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [33
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 212--212
- [][][][]  
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
-<../Texto/Secoes/Figuras/Photos/darwin.jpg, id=913, 511.9125pt x 337.26pt>
-File: ../Texto/Secoes/Figuras/Photos/darwin.jpg Graphic file (type jpg)
-<use ../Texto/Secoes/Figuras/Photos/darwin.jpg>
-Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/darwin.jpg  used on input line 212.
-(pdftex.def)             Requested size: 171.14764pt x 112.7525pt.
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [34
 
- <../Texto/Secoes/Figuras/Photos/darwin.jpg>]
-File: ../Texto/Secoes/Figuras/Photos/darwin.jpg Graphic file (type jpg)
-<use ../Texto/Secoes/Figuras/Photos/darwin.jpg>
-Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/darwin.jpg  used on input line 212.
-(pdftex.def)             Requested size: 171.14764pt x 112.7525pt.
+]
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [35
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 222--222
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 266--266
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 266--266
  [][][][]  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [36
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 238--238
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 278--278
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 278--278
  [][][][]  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [37
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [38
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [39
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 286--286
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 286--286
+ [][][][]  
+ []
+
+<../Texto/Secoes/Figuras/Photos/RKO_FLOW_V3.jpeg, id=1077, 799.98875pt x 427.5975pt>
+File: ../Texto/Secoes/Figuras/Photos/RKO_FLOW_V3.jpeg Graphic file (type jpg)
+<use ../Texto/Secoes/Figuras/Photos/RKO_FLOW_V3.jpeg>
+Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/RKO_FLOW_V3.jpeg  used on input line 286.
+(pdftex.def)             Requested size: 346.67653pt x 185.29875pt.
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [40
 
-]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+ <../Texto/Secoes/Figuras/Photos/RKO_FLOW_V3.jpeg>]
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 297--297
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 297--297
+ [][][][]  
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [41
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 248--248
- [][][][]  
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [42
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 260--260
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 320--320
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 320--320
  [][][][]  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Class beamer Warning: Frame text is shrunk by a factor of 0.6607 percent instead of 0 percent on input line 320.
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [43
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+
+Class beamer Warning: Frame text is shrunk by a factor of 0.6607 percent instead of 0 percent on input line 320.
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [44
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 357--357
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 357--357
+ [][][][]  
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [45
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 268--268
- [][][][]  
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
-<../Texto/Secoes/Figuras/Photos/RKO_FLOW_V3.jpeg, id=1237, 799.98875pt x 427.5975pt>
-File: ../Texto/Secoes/Figuras/Photos/RKO_FLOW_V3.jpeg Graphic file (type jpg)
-<use ../Texto/Secoes/Figuras/Photos/RKO_FLOW_V3.jpeg>
-Package pdftex.def Info: ../Texto/Secoes/Figuras/Photos/RKO_FLOW_V3.jpeg  used on input line 268.
-(pdftex.def)             Requested size: 273.83728pt x 146.36644pt.
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [46
 
- <../Texto/Secoes/Figuras/Photos/RKO_FLOW_V3.jpeg>]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 279--279
- [][][][]  
+]
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [47
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 392--392
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 392--392
+ [][][][]  
+ []
+
+
+Overfull \hbox (0.50139pt too wide) detected at line 392
+[]
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [48
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 302--302
- [][][][]  
+Overfull \hbox (0.50139pt too wide) detected at line 392
+[]
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [49
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 411--411
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 411--411
+ [][][][]  
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [50
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 319--319
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 421--421
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 421--421
  [][][][]  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [51
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 339--339
- [][][][]  
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [52
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 349--349
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 482--482
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 482--482
  [][][][]  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [53
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [54
 
 ]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 378--378
- [][][][]  
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [55
 
-{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 392--392
- [][][][]  
+]
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [56
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [57
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [58
 
 ]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
+Overfull \hbox (30.9357pt too wide) in paragraph at lines 489--489
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) in paragraph at lines 489--489
+ [][][][]  
+ []
+
+
+Overfull \hbox (30.9357pt too wide) has occurred while \output is active
+ [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (7.23326pt too wide) has occurred while \output is active
  [][][][]  
  []
 
 [59
-
-]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 410--410
- [][][][]  
- []
-
-
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
- [][][][]  
- []
-
-[60
-
-]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
- [][][][]  
- []
-
-[61
-
-]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
- [][][][]  
- []
-
-[62
-
-]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
- [][][][]  
- []
-
-[63
-
-]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
- [][][][]  
- []
-
-[64
-
-]
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
- [][][][]  
- []
-
-[65
-
-]
-Overfull \hbox (37.58237pt too wide) in paragraph at lines 417--417
- [][][][]  
- []
-
-
-Overfull \hbox (37.58237pt too wide) has occurred while \output is active
- [][][][]  
- []
-
-[66
 
 ]
 \tf@nav=\write6
@@ -1608,18 +1986,18 @@ Package rerunfilecheck Info: File `EQM.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 29990 strings out of 467525
- 608114 string characters out of 5418983
- 1016751 words of memory out of 5000000
- 58142 multiletter control sequences out of 15000+600000
- 640154 words of font info for 84 fonts, out of 8000000 for 9000
+ 29971 strings out of 467525
+ 607992 string characters out of 5418983
+ 1018405 words of memory out of 5000000
+ 58141 multiletter control sequences out of 15000+600000
+ 639475 words of font info for 82 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 128i,16n,123p,470b,1028s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsx1095.pfb>
-Output written on EQM.pdf (66 pages, 536743 bytes).
+ 128i,16n,123p,470b,1111s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on EQM.pdf (59 pages, 579256 bytes).
 PDF statistics:
- 1951 PDF objects out of 2073 (max. 8388607)
- 1784 compressed objects within 18 object streams
- 148 named destinations out of 1000 (max. 500000)
+ 1754 PDF objects out of 2073 (max. 8388607)
+ 1600 compressed objects within 16 object streams
+ 133 named destinations out of 1000 (max. 500000)
  69 words of extra memory for PDF output out of 10000 (max. 10000000)
 

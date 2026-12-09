@@ -1,0 +1,4 @@
+Instance: n = 30, C = 100, k = 2 conflict classes; lower bound 16
+[Heuristic: randomized FFD] round 1 (bias 0.133877): 16 bins
+[B&P] heuristica atingiu o limitante inferior: solucao otima
+Feasible solution with 16 bins (lower bound 16)

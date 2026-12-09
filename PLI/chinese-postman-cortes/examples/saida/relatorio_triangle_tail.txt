@@ -1,0 +1,12 @@
+=== RELATÓRIO DE VERIFICAÇÃO ===
+Instância: 4 vértices, 4 arestas.
+Conjunto T: 2 vértices ímpares.
+Separação: 4 iterações; 3 T-cuts adicionados.
+Custo adicional: 5.000000.
+Duplicações: 1 cópias em 1 arestas.
+Integralidade: OK.
+Paridade final: OK.
+T-cuts: OK (verificação exaustiva).
+Resultado: SOLUÇÃO VÁLIDA.
+Arestas adicionadas (multiplicidade > 0):
+  C D : 1.000000

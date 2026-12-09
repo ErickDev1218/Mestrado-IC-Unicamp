@@ -1,0 +1,943 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Codificação e idioma
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+
+% Matemática, figuras, diagramas e pseudocódigo
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,backgrounds}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% Código-fonte
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Aparência dos slides
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{footnote}{size=\tiny}
+
+\definecolor{codebg}{RGB}{245,247,250}
+\definecolor{codecomment}{RGB}{90,110,90}
+\lstset{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{red!60!black},
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  showstringspaces=false,
+  tabsize=2
+}
+
+\newcommand{\DesenhaLabirinto}[1]{%
+  \begin{tikzpicture}[scale=0.82]
+    \foreach \x/\y in {1/1,2/1,3/1,1/3,3/2}
+      \fill[gray!45] (\x,\y) rectangle ++(1,1);
+    \draw[step=1,gray!70,line width=0.7pt] (0,0) grid (4,4);
+    \draw[black,line width=1.2pt] (0,0) rectangle (4,4);
+    #1
+    \node[draw,circle,fill=green!25,minimum size=7mm,inner sep=0pt,
+      font=\small\bfseries] at (0.5,0.5) {S};
+    \node[draw,circle,fill=orange!30,minimum size=7mm,inner sep=0pt,
+      font=\small\bfseries] at (3.5,3.5) {F};
+  \end{tikzpicture}%
+}
+
+\newcommand{\DesenhaTabuleiroRainhas}[1]{%
+  \begin{tikzpicture}[scale=0.78]
+    \foreach \x/\y in {0/0,0/2,1/1,1/3,2/0,2/2,3/1,3/3}
+      \fill[gray!20] (\x,\y) rectangle ++(1,1);
+    \draw[step=1,gray!70,line width=0.7pt] (0,0) grid (4,4);
+    \draw[black,line width=1.2pt] (0,0) rectangle (4,4);
+    \node[font=\scriptsize] at (0.5,-0.22) {1};
+    \node[font=\scriptsize] at (1.5,-0.22) {2};
+    \node[font=\scriptsize] at (2.5,-0.22) {3};
+    \node[font=\scriptsize] at (3.5,-0.22) {4};
+    \node[font=\scriptsize] at (-0.22,3.5) {1};
+    \node[font=\scriptsize] at (-0.22,2.5) {2};
+    \node[font=\scriptsize] at (-0.22,1.5) {3};
+    \node[font=\scriptsize] at (-0.22,0.5) {4};
+    #1
+  \end{tikzpicture}%
+}
+
+% Tradução dos comandos de pseudocódigo para português
+\algrenewcommand\algorithmicfunction{\textbf{função}}
+\algrenewcommand\algorithmicif{\textbf{se}}
+\algrenewcommand\algorithmicthen{\textbf{então}}
+\algrenewcommand\algorithmicelse{\textbf{senão}}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicdo{\textbf{faça}}
+\algrenewcommand\algorithmicreturn{\textbf{devolva}}
+\algrenewcommand\algorithmiccomment[1]{\hfill$\triangleright$ #1}
+
+% Dados da apresentação
+\title[Backtracking]{Backtracking}
+\subtitle{Complexidade de Algoritmos}
+\author[Erick Freitas]{Antonio Erick Freitas Ferreira}
+\institute[IC -- Unicamp]{Instituto de Computação\\Universidade Estadual de Campinas (Unicamp)}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{O que é backtracking?}
+  \begin{block}{Ideia principal}
+    Construir uma solução \textbf{passo a passo}. Se uma escolha levar a um caminho
+    impossível, voltar atrás e tentar outra alternativa.
+  \end{block}
+
+  \pause
+
+  \begin{itemize}
+    \item Em cada etapa, escolhemos entre algumas opções.
+    \item Continuamos enquanto as escolhas ainda puderem fazer parte de uma solução.
+    \item Se chegarmos a um impasse, desfazemos a última escolha e seguimos por outro caminho.
+  \end{itemize}
+
+\pause
+
+  \begin{exampleblock}{Quando essa técnica é útil?}
+    Quando precisamos encontrar uma ou todas as soluções de um problema com
+    escolhas sujeitas a regras, como em Sudoku, N-Rainhas ou na formação de
+    combinações.
+  \end{exampleblock}
+\end{frame}
+
+
+
+\begin{frame}{Backtracking como paradigma de projeto}
+
+  \begin{block}{Um jeito de organizar a busca}
+    Backtracking é um \textbf{paradigma algorítmico}: uma estratégia geral que
+    pode ser aplicada a diferentes problemas, em vez de um algoritmo único.
+  \end{block}
+
+  \pause
+
+  \begin{enumerate}
+    \item Definimos o que representa uma solução parcial.
+    \item Escolhemos uma próxima decisão e exploramos suas alternativas.
+    \item Abandonamos um caminho quando ele viola as regras ou não pode levar a uma solução.
+  \end{enumerate}
+
+  \pause
+
+  \begin{itemize}
+    \item Em geral, a busca é escrita com recursão e percorre uma árvore de decisões em profundidade.
+    \item \textbf{Divisão e conquista} separa o problema em subproblemas; \textbf{programação dinâmica} reaproveita resultados de subproblemas repetidos.
+    \item Backtracking explora escolhas; \textbf{podas} podem evitar caminhos que já não podem dar certo.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Um pseudocódigo geral}
+  \small
+  \setlength{\abovedisplayskip}{2pt}
+  \setlength{\belowdisplayskip}{2pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \begin{block}{Busca recursiva}
+        \footnotesize
+        \begin{algorithmic}[1]
+          \Function{Backtracking}{estado}
+            \If{\text{estado é uma solução completa}}
+              \State registrar ou processar a solução
+            \Else
+              \For{$c \in \text{candidatos válidos}(estado)$}
+                \State aplicar $c$ ao estado
+                \State \Call{Backtracking}{estado}
+                \State desfazer $c$
+              \EndFor
+            \EndIf
+          \EndFunction
+        \end{algorithmic}
+      \end{block}
+      \footnotesize
+      \textbf{Adaptar ao problema:} definir o estado, os candidatos, as regras
+      e o que fazer ao encontrar uma solução.
+    \end{column}
+
+    \pause
+
+    \begin{column}{0.39\textwidth}
+      \begin{exampleblock}{Complexidade no pior caso}
+        Se cada estado tem até $b$ escolhas e a busca pode chegar à profundidade
+        $d$, a árvore pode ter
+        \[
+          1+b+b^2+\cdots+b^d = O(b^d).
+        \]
+      \end{exampleblock}
+      \small
+      \begin{itemize}
+        \item Em geral, o tempo pode ser \textbf{exponencial}.
+        \item A busca em profundidade usa tipicamente $O(d)$ espaço, além do estado.
+        \item Restrições e podas podem reduzir a busca, mas o ganho depende do problema.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplo: encontrando a saída do labirinto}
+  \begin{columns}[T,onlytextwidth]
+
+    \begin{column}{0.45\textwidth}
+      \centering
+      \DesenhaLabirinto{}
+      \smallskip
+
+      \footnotesize\textcolor{gray!70!black}{Parede}\qquad
+      \textcolor{green!50!black}{Início}\qquad
+      \textcolor{orange!80!black}{Saída}
+    \end{column}
+
+
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Começamos em \textbf{S} e queremos chegar a \textbf{F}.
+        \item Podemos andar uma casa por vez, na horizontal ou na vertical.
+        \item Casas cinzas são paredes; não podemos visitar uma casa mais de uma vez.
+        \item Para acompanhar a busca, vamos tentar primeiro ir para a direita.
+      \end{itemize}
+    \end{column}
+    
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Tentativa 1: um caminho sem saída}
+  \begin{columns}[T,onlytextwidth]
+
+    \begin{column}{0.45\textwidth}
+      \centering
+      \DesenhaLabirinto{
+        \draw[red!75!black,line width=3pt,line cap=round,line join=round]
+          (0.5,0.5) -- (1.5,0.5) -- (2.5,0.5) -- (3.5,0.5);
+        \node[red!75!black,font=\bfseries] at (3.5,0.12) {};
+      }
+      \smallskip
+
+      \footnotesize\textcolor{red!75!black}{Caminho tentado}
+    \end{column}
+
+    \begin{column}{0.52\textwidth}
+      \begin{enumerate}
+        \item A partir de S, tentamos seguir para a direita.
+        \item Continuamos até chegar ao canto inferior direito.
+        \item Não há outro movimento possível: chegamos a um \textbf{beco sem saída}.
+      \end{enumerate}
+      
+      \pause
+
+      \begin{alertblock}{Hora de voltar}
+        Desfazemos os últimos passos até encontrar uma posição com outra
+        alternativa ainda não explorada.
+      \end{alertblock}
+    \end{column}
+    
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Voltando atrás e encontrando a saída}
+  \begin{columns}[T,onlytextwidth]
+
+    \begin{column}{0.45\textwidth}
+      \centering
+      \DesenhaLabirinto{
+        \draw[red!35,line width=2.2pt,line cap=round,line join=round]
+          (0.5,0.5) -- (1.5,0.5) -- (2.5,0.5) -- (3.5,0.5);
+        \draw[blue!75!black,line width=3pt,line cap=round,line join=round]
+          (0.5,0.5) -- (0.5,1.5) -- (0.5,2.5) -- (1.5,2.5) --
+          (2.5,2.5) -- (2.5,3.5) -- (3.5,3.5);
+      }
+      \smallskip
+
+      \footnotesize\textcolor{blue!75!black}{Caminho até a saída}\qquad
+      \textcolor{red!55}{Beco sem saída}
+    \end{column}
+
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Ao voltar a S, tentamos outra opção: subir.
+        \item Exploramos cada casa livre; quando uma opção falha, voltamos à anterior.
+        \item Dessa vez, o caminho chega até F.
+      \end{itemize}
+
+      \pause 
+
+      \begin{block}{O que o exemplo mostra?}
+        Escolher, avançar, detectar um impasse, voltar e tentar outra alternativa.
+      \end{block}
+    \end{column}
+    
+    
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Labirinto: pseudocódigo e complexidade}
+  \footnotesize
+  \setlength{\abovedisplayskip}{1pt}
+  \setlength{\belowdisplayskip}{1pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.62\textwidth}
+      \begin{block}{Busca em profundidade com backtracking}
+        \footnotesize
+        \begin{algorithmic}[1]
+          \Function{Labirinto}{$v$}
+            \If{$v = \text{saída}$}
+              \State \Return verdadeiro
+            \EndIf
+            \State marcar $v$ como visitada
+            \For{$u \in \text{vizinhos livres de }v$}
+              \If{$u$ não foi visitada}
+                \State adicionar $u$ ao caminho
+                \If{\Call{Labirinto}{$u$}}
+                  \State \Return verdadeiro
+                \EndIf
+                \State remover $u$ do caminho
+              \EndIf
+            \EndFor
+            \State \Return falso
+          \EndFunction
+        \end{algorithmic}
+      \end{block}
+    \end{column}
+
+    \pause
+
+    \begin{column}{0.35\textwidth}
+      \begin{exampleblock}{Complexidade}
+        Com $V$ casas livres e $E$ conexões entre casas, cada casa e conexão
+        é examinada no máximo um número constante de vezes:
+        \[
+          \text{tempo } O(V+E).
+        \]
+        \[
+          \text{espaço } O(V)
+        \]
+        para as marcações, o caminho e a pilha recursiva.
+      \end{exampleblock}
+      \footnotesize
+      Em um tabuleiro de $R\times C$, $V\le RC$ e $E\le 4V$; portanto,
+      o tempo e o espaço são $O(RC)$.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplo: o problema das $n$ rainhas}
+  \begin{columns}[T,onlytextwidth]
+
+    \begin{column}{0.49\textwidth}
+      \centering
+      \DesenhaTabuleiroRainhas{}
+      \smallskip
+
+      \footnotesize Cada decisão coloca uma rainha na próxima linha.
+    \end{column}
+
+
+
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item Colocar quatro rainhas no tabuleiro sem que duas se ataquem.
+        \item Rainhas se atacam quando estão na mesma linha, coluna ou diagonal.
+        \item Vamos preencher uma linha por vez: em cada linha, escolhemos uma coluna.
+        \item Assim, não precisamos verificar conflitos entre rainhas na mesma linha.
+      \end{itemize}
+
+      \pause
+
+      \begin{block}{Interpretação}
+        $Q[i]$ indica a coluna da rainha na linha $i$.
+      \end{block}
+    \end{column}
+
+    
+
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Uma escolha que leva a um impasse}
+  \begin{columns}[T,onlytextwidth]
+
+    \begin{column}{0.45\textwidth}
+      \centering
+      \DesenhaTabuleiroRainhas{
+        \node[draw,circle,fill=blue!20,minimum size=6mm,inner sep=0pt] at (0.5,3.5) {$Q$};
+        \node[draw,circle,fill=blue!20,minimum size=6mm,inner sep=0pt] at (2.5,2.5) {$Q$};
+        \node[red!75!black,font=\Large\bfseries] at (0.5,1.5) {$\times$};
+        \node[red!75!black,font=\Large\bfseries] at (1.5,1.5) {$\times$};
+        \node[red!75!black,font=\Large\bfseries] at (2.5,1.5) {$\times$};
+        \node[red!75!black,font=\Large\bfseries] at (3.5,1.5) {$\times$};
+      }
+      \smallskip
+
+      \footnotesize\textcolor{red!75!black}{Todas as casas da linha 3 são atacadas.}
+    \end{column}
+
+
+    \begin{column}{0.52\textwidth}
+      \begin{enumerate}
+        \item Colocamos a primeira rainha na coluna 1.
+        \item Na segunda linha, tentamos a coluna 3.
+        \item Na terceira linha, todas as colunas estão bloqueadas por uma rainha anterior.
+      \end{enumerate}
+
+      \pause
+
+      \begin{alertblock}{Beco sem saída}
+        Não existe uma posição segura para a terceira rainha. Desfazemos a
+        última escolha e tentamos outra coluna.
+      \end{alertblock}
+    \end{column}
+    
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Voltando atrás e encontrando uma solução}
+  \begin{columns}[T,onlytextwidth]
+
+    \begin{column}{0.45\textwidth}
+      \centering
+      \DesenhaTabuleiroRainhas{
+        \node[draw,circle,fill=green!25,minimum size=6mm,inner sep=0pt] at (1.5,3.5) {$Q$};
+        \node[draw,circle,fill=green!25,minimum size=6mm,inner sep=0pt] at (3.5,2.5) {$Q$};
+        \node[draw,circle,fill=green!25,minimum size=6mm,inner sep=0pt] at (0.5,1.5) {$Q$};
+        \node[draw,circle,fill=green!25,minimum size=6mm,inner sep=0pt] at (2.5,0.5) {$Q$};
+      }
+      \smallskip
+
+      \footnotesize Uma solução para o problema das 4 rainhas.
+    \end{column}
+
+    \pause
+
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item A busca desfaz escolhas e continua testando outras colunas.
+        \item Depois de esgotar as opções que começam na coluna 1, tenta a coluna 2.
+        \item Encontra uma configuração válida: $Q=[2,4,1,3]$.
+      \end{itemize}
+      
+    \end{column}
+
+  \end{columns}
+\end{frame}
+
+\begin{frame}{N-Rainhas: pseudocódigo e complexidade}
+  \footnotesize
+  \setlength{\abovedisplayskip}{1pt}
+  \setlength{\belowdisplayskip}{1pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.62\textwidth}
+      \begin{block}{Colocando uma rainha por linha}
+        \begin{algorithmic}[1]
+          \Function{ColocarRainhas}{$r$}
+            \If{$r>n$}
+              \State \Return verdadeiro
+            \EndIf
+            \For{$c=1,\ldots,n$}
+              \If{$(r,c)$ não ataca rainhas anteriores}
+                \State $Q[r]\gets c$
+                \If{\Call{ColocarRainhas}{$r+1$}}
+                  \State \Return verdadeiro
+                \EndIf
+              \EndIf
+            \EndFor
+            \State \Return falso
+          \EndFunction
+        \end{algorithmic}
+      \end{block}
+      \scriptsize
+      A chamada inicial é \texttt{ColocarRainhas(1)}; ao retornar falso,
+      não há solução no ramo atual.
+    \end{column}
+
+    \pause
+
+    \begin{column}{0.35\textwidth}
+      \begin{exampleblock}{Complexidade no pior caso}
+        Há no máximo $n!$ maneiras de distribuir as colunas (uma por linha).
+        Verificar se uma posição é segura custa até $O(n)$:
+        \[
+          \text{tempo } O(n\cdot n!).
+        \]
+        O vetor de posições e a pilha recursiva usam
+        \[
+          \text{espaço } O(n).
+        \]
+      \end{exampleblock}
+      \scriptsize
+      Na prática, a poda por ataques reduz a busca na prática; o custo depende de quantos
+      ramos são descartados.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{N-Rainhas: a árvore de busca em profundidade}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.70\textwidth}
+      \centering
+      \begin{tikzpicture}[
+        x=0.88cm,y=0.88cm,
+        estado/.style={
+          draw,rounded corners=2pt,minimum height=5mm,inner sep=2pt,
+          font=\tiny
+        },
+        morto/.style={estado,fill=red!12,draw=red!55!black},
+        solucao/.style={estado,fill=green!18,draw=green!45!black},
+        caminho/.style={draw=blue!75!black,line width=1.4pt},
+        ramo/.style={draw=gray!70,line width=0.65pt}
+      ]
+        \node[estado] (raiz) at (4,0) {$\emptyset$};
+        \node[estado] (q1) at (0.5,-1) {$[1]$};
+        \node[estado] (q2) at (3,-1) {$[2]$};
+        \node[estado] (q3) at (5.4,-1) {$[3]$};
+        \node[estado] (q4) at (7.8,-1) {$[4]$};
+
+        \node[morto] (q13) at (-0.1,-2) {$[1,3]$};
+        \node[estado] (q14) at (1.1,-2) {$[1,4]$};
+        \node[estado] (q24) at (3,-2) {$[2,4]$};
+        \node[estado] (q31) at (5.4,-2) {$[3,1]$};
+        \node[estado] (q41) at (7,-2) {$[4,1]$};
+        \node[morto] (q42) at (8.3,-2) {$[4,2]$};
+
+        \node[morto] (q142) at (1.1,-3) {$[1,4,2]$};
+        \node[estado] (q241) at (3,-3) {$[2,4,1]$};
+        \node[estado] (q314) at (5.4,-3) {$[3,1,4]$};
+        \node[morto] (q413) at (7,-3) {$[4,1,3]$};
+
+        \node[solucao] (q2413) at (3,-4) {$[2,4,1,3]$};
+        \node[solucao] (q3142) at (5.4,-4) {$[3,1,4,2]$};
+
+        \begin{scope}[on background layer]
+          % Arestas da árvore: cada nó representa as colunas escolhidas até agora.
+          \draw[ramo] (raiz) -- (q1);
+          \draw[ramo] (raiz) -- (q2);
+          \draw[ramo] (raiz) -- (q3);
+          \draw[ramo] (raiz) -- (q4);
+          \draw[ramo] (q1) -- (q13);
+          \draw[ramo] (q1) -- (q14);
+          \draw[ramo] (q2) -- (q24);
+          \draw[ramo] (q3) -- (q31);
+          \draw[ramo] (q4) -- (q41);
+          \draw[ramo] (q4) -- (q42);
+          \draw[ramo] (q14) -- (q142);
+          \draw[ramo] (q24) -- (q241);
+          \draw[ramo] (q31) -- (q314);
+          \draw[ramo] (q41) -- (q413);
+          \draw[ramo] (q241) -- (q2413);
+          \draw[ramo] (q314) -- (q3142);
+
+          % Caminho percorrido até a primeira solução encontrada.
+          \draw[caminho] (raiz) -- (q2) -- (q24) -- (q241) -- (q2413);
+        \end{scope}
+      \end{tikzpicture}
+      \par\smallskip
+      \scriptsize Cada nó guarda as colunas das rainhas já colocadas;
+      só aparecem filhos que respeitam as regras.
+    \end{column}
+
+    \begin{column}{0.28\textwidth}
+      \scriptsize
+      \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item DFS explora $[1]$: chega a $[1,3]$ (impasse), volta e tenta $[1,4,2]$ (impasse).
+        \item De volta à raiz, segue $[2]\to[2,4]\to[2,4,1]\to[2,4,1,3]$.
+        \item Para encontrar todas as soluções, continua a busca e chega também a $[3,1,4,2]$.
+      \end{itemize}
+
+      \textbf{Busca em profundidade:} desce por um ramo até a solução ou o
+      impasse; então retrocede ao último nó com alternativas.
+      
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+\begin{frame}{N-Rainhas: configuração no tabuleiro}
+
+    \begin{columns}
+        
+        \begin{column}{0.60\textwidth}
+
+            \begin{figure}
+                % \centering
+                \includegraphics[width=0.8\textwidth]{images/queen-tree.jpeg}
+                \caption{Jeff Erickson (2019, Cap. 2).}
+            \end{figure}
+            
+        \end{column}
+
+        \begin{column}{0.35\textwidth}
+            Soluções válidas:
+            \begin{itemize}
+                \item Q = [2, 4, 1, 3]
+                \item Q = [3, 1, 4, 2]
+            \end{itemize}
+            
+        \end{column}
+    \end{columns}
+
+\end{frame}
+
+\begin{frame}{Exemplo: soma de subconjuntos}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{O problema}
+        Dado um conjunto de números positivos $A$ e um valor $T$, existe um subconjunto cuja soma é exatamente esse alvo?
+      \end{block}
+      \begin{itemize}
+        \item Exemplo: $A=\{2,3,4\}$ e valor $T=6$.
+        \item Para cada número, decidimos: \textbf{incluí-lo ou não?}
+        \item A solução neste exemplo é o subconjunto $\{2,4\}$.
+      \end{itemize}
+    \end{column}
+
+    \pause
+
+    \begin{column}{0.47\textwidth}
+      \begin{exampleblock}{Construindo a solução}
+        Processamos os números um por vez e mantemos a soma dos elementos
+        escolhidos.
+        \[
+          2 \;\longrightarrow\; 2+4=6
+        \]
+      \end{exampleblock}
+      \footnotesize
+      Se a soma ultrapassa $T$, incluir mais números não poderá corrigir o excesso (\textbf{poda}).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Uma escolha que ultrapassa o alvo}
+  \begin{columns}[T,onlytextwidth]
+
+    \begin{column}{0.47\textwidth}
+      \centering
+      \begin{tikzpicture}[
+        x=1.35cm,y=1cm,
+        estado/.style={draw,circle,minimum size=9mm,inner sep=1pt,font=\small},
+        morto/.style={estado,fill=red!15,draw=red!60!black},
+        ramo/.style={draw=gray!70,line width=0.8pt},
+        tentado/.style={draw=blue!75!black,line width=1.6pt}
+      ]
+        \node[estado] (raiz) at (0,0) {$0$};
+        \node[estado] (s2) at (0,-1.2) {$2$};
+        \node[estado] (s5) at (0,-2.4) {$5$};
+        \node[morto] (s9) at (0,-3.6) {$9$};
+        \draw[ramo] (raiz) -- node[right,font=\scriptsize] {inclui $2$} (s2);
+        \draw[ramo] (s2) -- node[right,font=\scriptsize] {inclui $3$} (s5);
+        \draw[tentado] (s5) -- node[right,font=\scriptsize] {inclui $4$} (s9);
+        \node[red!70!black,font=\small\bfseries] at (1.45,-3.6) {$9>6$: poda};
+      \end{tikzpicture}
+      \par\smallskip
+      \footnotesize O número dentro de cada nó é a soma escolhida até ali.
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
+      \begin{enumerate}
+        \item Primeiro, tentamos incluir o $2$: soma atual $2$.
+        \item Incluímos o $3$: soma atual $5$.
+        \item Se incluirmos também o $4$, a soma será $9$.
+      \end{enumerate}
+
+        
+      \pause
+
+      \begin{alertblock}{Podemos podar este ramo}
+        Como $9>6$ e todos os números são positivos, não há como chegar ao
+        alvo neste ramo. Voltamos atrás e tentamos outra decisão.
+      \end{alertblock}
+    \end{column}
+
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Voltando atrás e encontrando um subconjunto}
+  \begin{columns}[T,onlytextwidth]
+
+    \begin{column}{0.45\textwidth}
+      \centering
+      \begin{tikzpicture}[
+        x=1.35cm,y=0.9cm,
+        estado/.style={draw,circle,minimum size=8mm,inner sep=1pt,font=\small},
+        sucesso/.style={estado,fill=green!20,draw=green!45!black},
+        ramo/.style={draw=gray!70,line width=0.8pt},
+        caminho/.style={draw=blue!75!black,line width=1.8pt}
+      ]
+        \node[estado] (raiz) at (0,0) {$0$};
+        \node[estado] (s2) at (0,-1) {$2$};
+        \node[estado] (s5) at (-1,-2) {$5$};
+        \node[estado] (s5sem4) at (-1,-3) {$5$};
+        \node[estado] (s2sem3) at (1,-2) {$2$};
+        \node[sucesso] (s6) at (1,-3) {$6$};
+
+        \draw[caminho] (raiz) -- node[right,font=\scriptsize] {$+2$} (s2);
+        \draw[caminho] (s2) -- node[left,font=\scriptsize] {$+3$} (s5);
+        \draw[ramo] (s5) -- node[left,font=\scriptsize] {$-4$} (s5sem4);
+        \draw[caminho] (s2) -- node[right,font=\scriptsize] {$-3$} (s2sem3);
+        \draw[caminho] (s2sem3) -- node[right,font=\scriptsize] {$+4$} (s6);
+
+        \node[font=\scriptsize,align=left] at (-1,-3.75) {fim do ramo:\\soma $5$};
+        \node[green!45!black,font=\scriptsize] at (1,-3.75) {alvo atingido};
+      \end{tikzpicture}
+      \par\smallskip
+      \footnotesize $+x$: inclui o número; $-x$: não inclui.
+    \end{column}
+
+
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Depois de descartar o ramo com soma $9$, voltamos à soma $2$.
+        \item Agora não incluímos o $3$ e tentamos incluir o $4$.
+        \item A soma chega a $2+4=6$: encontramos $T$!
+      \end{itemize}
+
+      \pause
+      
+      \begin{block}{Solução}
+        O subconjunto escolhido é $\{2,4\}$, cuja soma é $T=6$.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Soma de subconjuntos: árvore de decisões}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.70\textwidth}
+      \centering
+      \begin{tikzpicture}[
+        x=0.88cm,y=0.88cm,
+        estado/.style={
+          draw,circle,minimum size=6mm,inner sep=1pt,font=\scriptsize
+        },
+        morto/.style={estado,fill=red!15,draw=red!55!black},
+        sucesso/.style={estado,fill=green!20,draw=green!45!black},
+        ramo/.style={draw=gray!70,line width=0.65pt},
+        visitado/.style={draw=blue!75!black,line width=1.3pt}
+      ]
+        \node[estado] (r) at (4,0) {$0$};
+        \node[estado] (a) at (2,-1) {$2$};
+        \node[estado] (b) at (6,-1) {$0$};
+        \node[estado] (aa) at (1,-2) {$5$};
+        \node[estado] (ab) at (3,-2) {$2$};
+        \node[estado] (ba) at (5,-2) {$3$};
+        \node[estado] (bb) at (7,-2) {$0$};
+
+        \node[morto] (aaa) at (0.5,-3) {$9$};
+        \node[estado] (aab) at (1.5,-3) {$5$};
+        \node[sucesso] (aba) at (2.5,-3) {$6$};
+        \node[estado] (abb) at (3.5,-3) {$2$};
+        \node[morto] (baa) at (4.5,-3) {$7$};
+        \node[estado] (bab) at (5.5,-3) {$3$};
+        \node[estado] (bba) at (6.5,-3) {$4$};
+        \node[estado] (bbb) at (7.5,-3) {$0$};
+
+        \begin{scope}[on background layer]
+          \draw[ramo] (r) -- (a);
+          \draw[ramo] (r) -- (b);
+          \draw[ramo] (a) -- (aa);
+          \draw[ramo] (a) -- (ab);
+          \draw[ramo] (b) -- (ba);
+          \draw[ramo] (b) -- (bb);
+          \draw[ramo] (aa) -- (aaa);
+          \draw[ramo] (aa) -- (aab);
+          \draw[ramo] (ab) -- (aba);
+          \draw[ramo] (ab) -- (abb);
+          \draw[ramo] (ba) -- (baa);
+          \draw[ramo] (ba) -- (bab);
+          \draw[ramo] (bb) -- (bba);
+          \draw[ramo] (bb) -- (bbb);
+
+          % Busca em profundidade, incluindo o ramo podado e o retorno.
+          \draw[visitado] (r) -- (a) -- (aa) -- (aaa);
+          \draw[visitado] (aa) -- (aab);
+          \draw[visitado] (a) -- (ab) -- (aba);
+        \end{scope}
+
+        \node[font=\scriptsize] at (2,-0.48) {$+2$};
+        \node[font=\scriptsize] at (6,-0.48) {$-2$};
+        \node[font=\scriptsize] at (1,-1.48) {$+3$};
+        \node[font=\scriptsize] at (3,-1.48) {$-3$};
+        \node[font=\scriptsize] at (5,-1.48) {$+3$};
+        \node[font=\scriptsize] at (7,-1.48) {$-3$};
+        \node[font=\scriptsize] at (0.55,-2.48) {$+4$};
+        \node[font=\scriptsize] at (1.48,-2.48) {$-4$};
+        \node[font=\scriptsize] at (2.52,-2.48) {$+4$};
+        \node[font=\scriptsize] at (3.48,-2.48) {$-4$};
+        \node[font=\scriptsize] at (4.52,-2.48) {$+4$};
+        \node[font=\scriptsize] at (5.48,-2.48) {$-4$};
+        \node[font=\scriptsize] at (6.52,-2.48) {$+4$};
+        \node[font=\scriptsize] at (7.48,-2.48) {$-4$};
+
+        \node[font=\scriptsize] at (4,-3.55) {soma após as decisões};
+      \end{tikzpicture}
+      \par\smallskip
+      \scriptsize Cada nível decide incluir ($+x$) ou não incluir ($-x$)
+      o próximo número: primeiro $2$, depois $3$ e por fim $4$.
+    \end{column}
+
+    \begin{column}{0.28\textwidth}
+      \scriptsize
+    %   \begin{itemize}
+    %     \setlength{\itemsep}{2pt}
+    %     \item A DFS segue primeiro o ramo que inclui cada número: $0\to2\to5\to9$.
+    %     \item Como $9>6$, poda esse ramo e retrocede.
+    %     \item Não incluindo $3$, chega a $2$; incluindo $4$, encontra a soma $6$.
+    %   \end{itemize}
+      \textbf{Cada nó} representa a soma parcial; as folhas vermelhas excedem
+      o alvo e a verde encontrou uma solução.
+      \par\smallskip
+      A árvore mostra as decisões para $A=\{2,3,4\}$; ao encontrar a primeira
+      solução, o algoritmo pode parar ou continuar para buscar outras.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Soma de subconjuntos: pseudocódigo e complexidade}
+  \footnotesize
+  \setlength{\abovedisplayskip}{0.5pt}
+  \setlength{\belowdisplayskip}{0.5pt}
+  \vspace{-2pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.62\textwidth}
+      \begin{block}{Buscando o subconjunto}
+        \begin{algorithmic}[1]
+          \Function{SomaSubconjuntos}{$i,soma$}
+            \If{$soma=T$}
+              \State \Return verdadeiro
+            \EndIf
+            \If{$i>n$ ou $soma>T$}
+              \State \Return falso
+            \EndIf
+            \State incluir $A[i]$ na solução parcial
+            \If{\Call{SomaSubconjuntos}{$i+1,soma+A[i]$}}
+              \State \Return verdadeiro
+            \EndIf
+            \State remover $A[i]$ da solução parcial
+            \State \Return \Call{SomaSubconjuntos}{$i+1,soma$}
+          \EndFunction
+        \end{algorithmic}
+      \end{block}
+      \scriptsize
+      Iniciar com \texttt{SomaSubconjuntos(1,0)}. A poda $soma>T$ pressupõe que todos os elementos são não negativos.
+    \end{column}
+
+    \pause
+
+    \begin{column}{0.35\textwidth}
+      \begin{exampleblock}{Complexidade no pior caso}
+        Para cada um dos $n$ elementos, há duas decisões: incluir ou não.
+        Assim, podem ser explorados até $2^n$ subconjuntos:
+        \[
+          \text{tempo } O(2^n).
+        \]
+        A profundidade da recursão e a solução parcial usam
+        \[
+          \text{espaço } O(n).
+        \]
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{O padrão por trás dos exemplos}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Labirinto}
+        \textbf{Estado:} posição atual e caminho percorrido.\\
+        \textbf{Escolhas:} casas vizinhas livres.\\
+        \textbf{Impasse:} não há movimento novo possível.
+      \end{block}
+    \end{column}
+    \pause
+    \begin{column}{0.31\textwidth}
+      \begin{block}{N-Rainhas}
+        \textbf{Estado:} posições das rainhas já colocadas.\\
+        \textbf{Escolhas:} coluna para a próxima linha.\\
+        \textbf{Impasse:} nenhuma posição segura na linha.
+      \end{block}
+    \end{column}
+    \pause
+    \begin{column}{0.34\textwidth}
+      \begin{block}{Soma de subconjuntos}
+        \textbf{Estado:} próximo elemento e soma parcial.\\
+        \textbf{Escolhas:} incluir ou não incluir.\\
+        \textbf{Impasse:} alvo impossível de alcançar.
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \pause
+
+  \begin{exampleblock}{As perguntas que guiam um algoritmo de backtracking}
+    \centering
+    Qual é o \textbf{estado parcial}? \quad
+    Quais são as \textbf{próximas escolhas}?
+    Quando posso \textbf{descartar um ramo}?
+  \end{exampleblock}
+
+  \centering
+  \small Escolher $\longrightarrow$ avançar $\longrightarrow$
+  testar $\longrightarrow$ retroceder, se necessário.
+\end{frame}
+
+\begin{frame}{Resumão}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{É uma boa estratégia quando...}
+        \begin{itemize}
+          \item precisamos encontrar uma ou todas as soluções;
+          \item a solução pode ser construída por decisões sucessivas;
+          \item as regras permitem detectar cedo quando um caminho não dará certo.
+        \end{itemize}
+      \end{block}
+      \pause
+      \begin{alertblock}{Cuidado com o custo}
+        No pior caso, muitos ramos podem precisar ser explorados. O tempo pode
+        ser exponencial; uma poda ajuda, mas não garante por si só um algoritmo rápido.
+      \end{alertblock}
+    \end{column}
+    \pause
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Pergunta para a turma}
+        Dados os números $\{1,2,3,4,5\}$, queremos formar uma sequência de
+        \textbf{3 números distintos} cuja soma seja \textbf{9}. A ordem importa:
+        $[1,3,5]$ e $[5,3,1]$ são sequências diferentes.
+        \begin{enumerate}
+          \item Como representar uma sequência parcial?
+          \item Que número podemos escolher em seguida?
+          \item Quando sabemos que um ramo não chegará a uma solução?
+        \end{enumerate}
+      \end{exampleblock}
+      \centering
+      \small Lembre-se: uma poda só é correta quando o ramo descartado
+      \textbf{não pode levar a uma solução}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \vfill
+  {\Huge Obrigado!}
+
+  \vspace{0.5cm}
+  {\large Perguntas?}
+  \vfill
+\end{frame}
+
+\end{document}

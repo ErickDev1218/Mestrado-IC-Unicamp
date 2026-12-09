@@ -1,0 +1,236 @@
+\chapter{Formulações}
+\label{cap:formulacoes}
+
+Este capítulo responde a uma pergunta que o enunciado deixa implícita: \emph{por que}
+usar uma formulação com uma variável por recipiente (exponencialmente muitas variáveis),
+em vez de uma formulação ``natural'' com poucas variáveis? A resposta está na força da
+relaxação linear.
+
+\section{A formulação por atribuição (compacta)}
+\label{sec:compacta}
+
+Fixe um número máximo $m$ de recipientes (por exemplo $m=n$, pelo Fato~1a). Variáveis:
+\begin{itemize}
+  \item $y_b\in\{0,1\}$: o recipiente $b$ é usado ($b=1,\dots,m$);
+  \item $x_{ib}\in\{0,1\}$: o item $i$ está no recipiente $b$.
+\end{itemize}
+\begin{align}
+\text{(A)}\qquad \min\ & \sum_{b=1}^m y_b \notag\\
+\text{s.a.}\ & \sum_{b=1}^m x_{ib}=1 && \forall i\in I \label{eq:a-atrib}\\
+ & \sum_{i\in I} s_i\,x_{ib}\le C\,y_b && \forall b \label{eq:a-cap}\\
+ & \sum_{i\in S_t} x_{ib}\le y_b && \forall t,\ \forall b \label{eq:a-conf}\\
+ & x_{ib}\le y_b && \forall i,\ \forall b \label{eq:a-lig}\\
+ & x_{ib},\,y_b\in\{0,1\}. \notag
+\end{align}
+A restrição \eqref{eq:a-conf} já é a versão ``forte'' (uma clique por classe, multiplicada
+por $y_b$). Esta formulação tem $nm+m$ variáveis e é polinomial. Por que não usá-la?
+
+\subsection{Defeito 1: a relaxação linear é fraca}
+
+\begin{proposicao}
+\label[proposicao]{prop:compacta-fraca}
+Seja $L=\max\{s(I)/C,\ \max_t\abs{S_t},\ 1\}$ e suponha $m\ge L$. O valor ótimo da
+relaxação linear de (A) é exatamente $L$.
+\end{proposicao}
+\begin{proof}
+\emph{($\ge$)} Somando \eqref{eq:a-cap} em $b$ e usando \eqref{eq:a-atrib}:
+$s(I)=\sum_i s_i\sum_b x_{ib}\le C\sum_b y_b$. Somando \eqref{eq:a-conf} em $b$:
+$\abs{S_t}=\sum_{i\in S_t}\sum_b x_{ib}\le\sum_b y_b$. Somando \eqref{eq:a-lig} em $b$
+para um item qualquer: $1\le\sum_b y_b$.
+
+\emph{($\le$)} Tome $x_{ib}=1/m$ e $y_b=L/m$ para todos $i,b$. Então
+$\sum_b x_{ib}=1$; $\sum_i s_i x_{ib}=s(I)/m\le CL/m=Cy_b$;
+$\sum_{i\in S_t}x_{ib}=\abs{S_t}/m\le L/m=y_b$; $x_{ib}=1/m\le L/m=y_b$; e
+$0\le y_b=L/m\le1$. O valor é $\sum_b y_b=L$.
+\end{proof}
+
+\begin{intuicao}
+A relaxação de (A) ``espalha'' cada item igualmente por todos os recipientes. Cada
+recipiente recebe uma fração minúscula de cada item, e nenhuma restrição de capacidade ou
+conflito ``morde''. O resultado: o PL de (A) \textbf{não sabe nada além das cotas
+triviais} do Fato~1. No exemplo do enunciado, ele dá $L=3$, enquanto $\OPT=4$. Veremos que a
+formulação por conjuntos dá $\zlp=3{,}5$, o que basta para provar $\OPT\ge\ceil{3{,}5}=4$.
+\end{intuicao}
+
+\subsection{Defeito 2: simetria}
+
+Os recipientes de (A) são \emph{rotulados}: trocar os rótulos de dois recipientes de uma
+solução gera outra solução, diferente para o modelo, com o mesmo valor. Uma solução com $m'$
+recipientes usados tem $m!/(m-m')!$ cópias. Um branch-and-bound sobre (A) explora cópias
+equivalentes da mesma solução, o que é um desperdício enorme.
+
+\section{A formulação por conjuntos (M)}
+\label{sec:M}
+
+Para cada recipiente válido $B\in\B$ cria-se uma variável binária $x_B$, com $x_B=1$ se e
+somente se $B$ é um dos recipientes da solução:
+\begin{align}
+\text{(M)}\qquad \min\ & \sum_{B\in\B} x_B \notag\\
+\text{s.a.}\ & \sum_{B\in\B:\ i\in B} x_B = 1 && \forall i\in I \label{eq:M-part}\\
+ & x_B\in\{0,1\} && \forall B\in\B. \notag
+\end{align}
+Em forma matricial: a matriz $A$ tem uma linha por item e uma coluna por recipiente; a
+coluna de $B$ é o vetor característico de $B$ (1 nas linhas dos itens de $B$, 0 nas demais).
+É um problema de \textbf{particionamento de conjuntos} (\emph{set partitioning}). Esta é a
+formulação que o enunciado exige (Seção 10.1, requisito 1).
+
+\begin{fato}[Fato 4 do enunciado]
+As soluções inteiras de (M) correspondem exatamente às soluções viáveis do problema, com o
+mesmo valor.
+\end{fato}
+\begin{proof}
+Se $x$ é inteira, $\mathcal{S}=\{B: x_B=1\}$: cada item pertence a exatamente um $B\in
+\mathcal{S}$ (restrição \eqref{eq:M-part}), logo $\mathcal{S}$ é uma partição de $I$ em
+recipientes válidos, e o valor $\sum_B x_B=\abs{\mathcal{S}}$. Reciprocamente, uma solução
+viável $\mathcal{S}$ define $x_B=1$ para $B\in\mathcal{S}$ e $0$ nos demais.
+\end{proof}
+
+\paragraph{Sem simetria.} Uma coluna é um \emph{conjunto} de itens, não um recipiente
+rotulado. Duas soluções que diferem só pela ordem dos recipientes são a \emph{mesma}
+solução de (M).
+
+\paragraph{O preço: tamanho exponencial.} $\abs{\B}$ pode ser exponencial em $n$. Contamos
+$\abs{\B}$ em algumas das nossas instâncias (enumerando todos os conjuntos independentes
+com carga $\le C$):
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+instância & $n$ & $\abs{\B}$ \\
+\midrule
+exemplo do enunciado & 8 & 37 \\
+\arq{semconf_n012_s1} & 12 & 347 \\
+\arq{pequenas_n030_s1} & 30 & 9\,958 \\
+\arq{semconf_n030_s1} & 30 & 32\,941 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Com $n=200$, escrever (M) por inteiro é impossível. Note também que os conflitos
+\emph{reduzem} $\abs{\B}$ (9\,958 contra 32\,941 para o mesmo $n$ e os mesmos tamanhos).
+
+\paragraph{O limite $x_B\le1$ é implicado.} Toda coluna é não vazia e tem coeficientes 1.
+Se $x_B>1$, a restrição \eqref{eq:M-part} de qualquer $i\in B$ teria soma maior que 1.
+Por isso, na relaxação linear basta exigir $x_B\ge0$: o limite superior pode ser infinito.
+
+\begin{nocodigo}
+\arq{mestre.cpp}, \codigo{Mestre::AdicionarColuna}: cada coluna entra com
+\codigo{addVar(0.0, GRB\_INFINITY, 1.0, GRB\_CONTINUOUS, col)}, isto é,
+$0\le x_B\le\infty$, custo 1, contínua (é a relaxação).
+\end{nocodigo}
+
+\section{A relaxação linear e o seu dual}
+\label{sec:dual}
+
+Seja $\zlp$ o valor ótimo da relaxação linear de (M), com $x_B\ge0$ e \textbf{todas} as
+colunas de $\B$:
+\[
+  (\mathrm{LP})\qquad \zlp=\min\Big\{\sum_{B\in\B}x_B\ :\ \sum_{B\ni i}x_B=1\ \forall i,\
+  x\ge0\Big\}.
+\]
+
+\subsection{Derivação do dual, passo a passo}
+
+Associe uma variável dual $u_i$ à restrição do item $i$. Pela regra da Lagrangiana:
+\begin{align*}
+  \mathcal{L}(x,u) &= \sum_B x_B + \sum_{i\in I}u_i\Big(1-\sum_{B\ni i}x_B\Big)
+   = \sum_{i\in I}u_i + \sum_{B\in\B}x_B\Big(1-\sum_{i\in B}u_i\Big)\\
+  &= \sum_i u_i + \sum_B x_B\,\big(1-u(B)\big).
+\end{align*}
+(Na segunda igualdade trocamos a ordem da soma dupla $\sum_i\sum_{B\ni i}=\sum_B\sum_{i\in
+B}$.) Para cada $u$ fixo, o mínimo de $\mathcal{L}$ sobre $x\ge0$ é:
+\begin{itemize}
+  \item $-\infty$ se existe $B$ com $1-u(B)<0$ (basta fazer $x_B\to\infty$);
+  \item $\sum_i u_i$ se $1-u(B)\ge0$ para todo $B$ (o melhor é $x=0$).
+\end{itemize}
+O dual é maximizar esse mínimo:
+\[
+  (\mathrm{D})\qquad \max\ \sum_{i\in I}u_i\quad\text{s.a.}\quad u(B)=\sum_{i\in B}u_i\le1\
+  \ \forall B\in\B,\qquad u_i\in\R\ \text{(livres)}.
+\]
+As variáveis duais são \textbf{livres} (sem sinal) porque as restrições primais são
+\textbf{igualdades}. Se tivéssemos usado cobertura ($\ge1$), teríamos $u\ge0$.
+
+\subsection{As três propriedades que usaremos o tempo todo}
+
+\begin{enumerate}
+  \item \textbf{Dualidade fraca.} Para qualquer $x$ primal viável e $u$ dual viável,
+    $\sum_i u_i\le\sum_B x_B$. Em particular, \emph{todo dual viável dá um limitante inferior
+    de $\zlp$}. (Prova: $\sum_B x_B\ge\sum_B x_B u(B)=\sum_i u_i\sum_{B\ni i}x_B=\sum_i
+    u_i$.)
+  \item \textbf{Dualidade forte.} Nos ótimos, $\sum_i u_i^*=\zlp$.
+  \item \textbf{Folgas complementares.} Se $x^*$ e $u^*$ são ótimos, então
+    $x^*_B>0\Rightarrow u^*(B)=1$. Toda coluna usada pela solução ótima tem ``valor dual''
+    exatamente 1.
+\end{enumerate}
+
+\subsection{O que as duais significam}
+
+\begin{intuicao}
+$u_i$ é o \textbf{preço} que a solução atual paga para cobrir o item $i$. Cada recipiente
+custa 1, e esse custo é ``rateado'' entre os itens que ele contém: num recipiente usado,
+$u(B)=1$. Um item grande, ou difícil de combinar com os outros, recebe uma fatia maior.
+
+A restrição dual $u(B)\le1$ diz: ``nenhum recipiente pode valer mais do que custa''. Se
+existir $B$ com $u(B)>1$, esse recipiente seria uma pechincha: cobriria itens que, pelos
+preços atuais, valem mais que 1. Essa é exatamente a pergunta da geração de colunas.
+
+Como as duais são livres, preços \emph{negativos} são possíveis: um item com $u_i<0$ é um
+item que a solução atual ``gostaria de não ter que cobrir'' tantas vezes. Veremos um
+exemplo concreto ($u_4=-1$) no \cref{cap:cg}.
+\end{intuicao}
+
+\subsection{O PL é pelo menos tão forte quanto as cotas triviais}
+
+\begin{fato}[Fato 5 do enunciado]
+\label[fato]{fato:zlp}
+$\ceil{\zlp}\le\OPT$ e $\zlp\ge\max\{s(I)/C,\ \max_t\abs{S_t}\}$.
+\end{fato}
+\begin{proof}
+A relaxação tem valor ótimo $\le$ o de (M), que é $\OPT$ (Fato~4); como $\OPT$ é inteiro,
+$\ceil{\zlp}\le\OPT$. Seja $x$ viável na relaxação. Volume:
+$C\sum_B x_B\ge\sum_B x_B\,s(B)=\sum_i s_i\sum_{B\ni i}x_B=s(I)$. Classe: como
+$\abs{B\cap S_t}\le1$ para todo $B$,
+$\sum_B x_B\ge\sum_B x_B\abs{B\cap S_t}=\sum_{i\in S_t}\sum_{B\ni i}x_B=\abs{S_t}$.
+\end{proof}
+
+Comparando com a \cref{prop:compacta-fraca}: o PL de (A) vale \emph{exatamente} as cotas
+triviais; o PL de (M) vale \emph{pelo menos} isso, e em geral mais. No exemplo, $3$ contra
+$3{,}5$. Em todas as instâncias aleatórias que testamos, $\ceil{\zlp}$ coincidiu com $\OPT$
+(\cref{sec:irup}), o que mostra quão forte é (M).
+
+\begin{intuicao}
+Por que (M) é tão mais forte? Porque cada coluna \emph{já é} um recipiente válido. O PL de
+(M) pode combinar recipientes fracionariamente, mas nunca ``quebra'' um item em pedaços
+espalhados por recipientes que, inteiros, violariam a capacidade ou os conflitos. Toda a
+estrutura difícil do problema (capacidade e conflitos) foi ``empurrada para dentro'' das
+colunas. Sobra para o PL só a parte ``fácil'': escolher uma combinação de recipientes que
+cubra os itens.
+\end{intuicao}
+
+\section{Partição ou cobertura?}
+\label{sec:part-cob}
+
+Uma alternativa comum na literatura é trocar \eqref{eq:M-part} por $\sum_{B\ni i}x_B\ge1$
+(\emph{set covering}). Pela hereditariedade (\cref{obs:hereditaria}), com \textbf{todas} as
+colunas as duas relaxações têm o mesmo valor: um item coberto duas vezes pode ser retirado
+de um dos recipientes. Diferenças práticas:
+
+\begin{center}
+\begin{tabular}{@{}p{3.2cm}p{5.4cm}p{5.4cm}@{}}
+\toprule
+& partição ($=1$) & cobertura ($\ge1$) \\
+\midrule
+duais & livres & $\ge0$ (mais estáveis) \\
+solução inteira & já é uma partição & pode repetir itens (exige reparo) \\
+provas do enunciado & valem como escritas (Prop.~7 usa a igualdade) & precisariam ser
+readaptadas \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{nocodigo}
+Escolhemos \textbf{partição} no PMR (fidelidade ao enunciado e às provas do
+\cref{cap:bp}) e \textbf{cobertura} na heurística de arredondamento (\cref{cap:arred}),
+onde a flexibilidade compensa e o reparo é trivial.
+\end{nocodigo}

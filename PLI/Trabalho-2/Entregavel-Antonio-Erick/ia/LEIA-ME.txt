@@ -1,0 +1,13 @@
+Conversas com ferramentas de IA, completas e em ordem cronologica
+(prompts do aluno e respostas da IA, incluindo os comandos executados e os
+arquivos escritos pela IA, com seus resultados).
+
+01-claude-code-conversa.md
+    Conversa com o Claude (Anthropic), no Claude Code (app desktop), em
+    10/11/2026: leitura do enunciado, implementacao do branch-and-price,
+    testes e montagem desta entrega.
+
+converter_transcricao.py
+    Script usado para converter a transcricao exportada pelo Claude Code
+    (transcript.jsonl) neste arquivo Markdown:
+      python3 converter_transcricao.py transcript.jsonl > 01-claude-code-conversa.md

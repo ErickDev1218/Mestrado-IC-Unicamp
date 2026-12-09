@@ -1,0 +1,41 @@
+Start testing: Sep 23 19:03 -03
+----------------------------------------------------------
+1/1 Testing: check_all_instances
+1/1 Test: check_all_instances
+Command: "/opt/homebrew/bin/cmake" "-DEXECUTABLE=/Users/erickfreitas/Desktop/Mesa - Erick’s MacBook Air/Mestrado-IC-Unicamp/PLI/chinese-postman-cortes/build/bin/ex_chinese_postman_cuts" "-DINSTANCE_DIR=/Users/erickfreitas/Desktop/Mesa - Erick’s MacBook Air/Mestrado-IC-Unicamp/PLI/chinese-postman-cortes/instances" "-P" "/Users/erickfreitas/Desktop/Mesa - Erick’s MacBook Air/Mestrado-IC-Unicamp/PLI/chinese-postman-cortes/scripts/check_all_instances.cmake"
+Directory: /Users/erickfreitas/Desktop/Mesa - Erick’s MacBook Air/Mestrado-IC-Unicamp/PLI/chinese-postman-cortes/build
+"check_all_instances" start time: Sep 23 19:03 -03
+Output:
+----------------------------------------------------------
+-- [OK] cpp_city_blocks.gr | n=9, m=14, cortes=10, custo=9.000000.
+-- [OK] cpp_flower_routes.gr | n=7, m=9, cortes=0, custo=0.000000.
+-- [OK] cpp_parallel_routes.gr | n=5, m=8, cortes=4, custo=4.000000.
+-- [OK] cpp_triangle_tail.gr | n=4, m=4, cortes=3, custo=5.000000.
+-- [OK] progress_08_n22.gr | n=22, m=39, cortes=28, custo=112.000000.
+-- [OK] progress_09_n26.gr | n=26, m=51, cortes=26, custo=126.000000.
+-- [OK] progress_10_n30.gr | n=30, m=67, cortes=26, custo=132.000000.
+-- [OK] progress_11_n35.gr | n=35, m=86, cortes=51, custo=167.000000.
+-- [OK] progress_12_n40.gr | n=40, m=109, cortes=35, custo=140.000000.
+-- [OK] progress_13_n50.gr | n=50, m=149, cortes=43, custo=208.000000.
+-- [OK] progress_15_n75.gr | n=75, m=234, cortes=88, custo=370.000000.
+-- [OK] progress_16_n90.gr | n=90, m=299, cortes=107, custo=465.000000.
+-- [OK] progress_18_n160.gr | n=160, m=549, cortes=176, custo=1100.000000.
+-- [OK] progress_19_n200.gr | n=200, m=719, cortes=215, custo=1302.000000.
+-- [OK] random_n10_s17.gr | n=10, m=14, cortes=13, custo=22.000000.
+-- [OK] random_n120_s20260902.gr | n=120, m=379, cortes=263, custo=970.000000.
+-- [OK] random_n14_s42.gr | n=14, m=21, cortes=15, custo=35.000000.
+-- [OK] random_n18_s2026.gr | n=18, m=28, cortes=21, custo=60.000000.
+-- [OK] random_n250_s20260903.gr | n=250, m=899, cortes=286, custo=2037.000000.
+-- [OK] random_n60_s20260901.gr | n=60, m=159, cortes=167, custo=210.000000.
+<end of output>
+Test time =   1.98 sec
+----------------------------------------------------------
+Test Passed.
+"check_all_instances" end time: Sep 23 19:03 -03
+"check_all_instances" time elapsed: 00:00:01
+----------------------------------------------------------
+
+End testing: Sep 23 19:03 -03
+
+chinese-postman =   1.98 sec*proc
+

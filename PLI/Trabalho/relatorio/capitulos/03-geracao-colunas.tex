@@ -1,0 +1,286 @@
+\chapter{Geração de colunas}
+\label{cap:cg}
+
+\section{A observação que torna o método possível}
+
+O PL de (M) tem $\abs{\B}$ variáveis (exponencial) mas só $n$ restrições. Um resultado
+básico de programação linear diz que, se o PL tem ótimo, ele tem um ótimo \textbf{básico},
+e uma solução básica tem no máximo tantas variáveis não nulas quanto restrições. Logo:
+
+\begin{center}
+\emph{das possivelmente milhões de colunas, no máximo $n$ aparecem com valor positivo no
+ótimo.}
+\end{center}
+
+A dificuldade, então, não é \emph{usar} muitas colunas: é \emph{descobrir quais} importam.
+A geração de colunas faz exatamente isso: trabalha com poucas colunas e pergunta, a cada
+passo, se falta alguma que melhoraria a solução.
+
+\section{O problema mestre restrito (PMR)}
+
+Seja $\Bp\subseteq\B$ o conjunto de colunas conhecidas. O PMR é o PL de (M) restrito a
+$\Bp$:
+\[
+  (\mathrm{PMR})\qquad \zpmr=\min\Big\{\sum_{B\in\Bp}x_B\ :\ \sum_{B\in\Bp,\,B\ni i}x_B=1\
+  \forall i\in I,\ \ x\ge0\Big\}.
+\]
+
+\paragraph{Colunas iniciais (Seção 10.4 do enunciado).}
+\begin{itemize}
+  \item As $n$ colunas $\{i\}$: garantem que o PMR é \textbf{viável} desde o início
+    ($x_{\{i\}}=1$ para todo $i$ satisfaz todas as igualdades).
+  \item Os recipientes da solução da heurística fornecida (FFD aleatorizado): dão um ponto
+    de partida bom, com $\zpmr\le$ valor da heurística. A própria solução é a primeira
+    \emph{incumbente} (melhor solução conhecida).
+\end{itemize}
+
+\begin{atencao}
+$\zpmr$ é um limitante \textbf{superior} de $\zlp$, não inferior! O PMR tem menos colunas
+que o PL completo e estamos minimizando: menos opções só podem piorar (aumentar) o valor.
+Usar $\zpmr$ como limitante inferior de $\OPT$ sem certificação é um erro grave, e é
+exatamente o tipo de erro que o verificador independente (\cref{sec:verificador}) foi
+construído para detectar.
+\end{atencao}
+
+\section{Custo reduzido}
+
+Resolvido o PMR, obtemos uma solução primal $x$ e uma solução dual ótima $u$ (as duais das
+$n$ restrições). O \textbf{custo reduzido} de uma coluna $B\in\B$ (esteja ela no PMR ou não)
+é
+\[
+  \boxed{\ \cred_B = 1 - u(B) = 1-\sum_{i\in B}u_i\ }
+\]
+\paragraph{De onde vem essa fórmula.} No método simplex, o custo reduzido de uma variável
+$x_j$ é $c_j-u^\top a_j$, em que $c_j$ é o seu custo e $a_j$ a sua coluna. Aqui $c_B=1$ e
+$a_B$ é o vetor característico de $B$, logo $u^\top a_B=u(B)$. Pela Lagrangiana da
+\cref{sec:dual}, $\mathcal{L}(x,u)=\sum_iu_i+\sum_Bx_B\,\cred_B$: aumentar $x_B$ de $0$
+para $\varepsilon$ muda o objetivo, em primeira ordem, de $\varepsilon\,\cred_B$.
+
+\begin{itemize}
+  \item $\cred_B\ge0$ para \emph{todas} as colunas $\iff$ $u$ é viável em (D) $\iff$ o PMR
+    já resolve o PL completo.
+  \item $\cred_B<0$: a coluna $B$ ``é barata demais para ficar de fora''; deve entrar no
+    PMR.
+  \item Colunas da base do PMR têm $\cred_B=0$ (folgas complementares).
+\end{itemize}
+
+\section{O problema de pricing}
+
+Queremos saber se existe coluna de custo reduzido negativo. Isso equivale a:
+\[
+  (\mathrm{Pricing})\qquad \alpha^*=\max_{B\in\B}u(B),
+  \qquad \text{existe } B \text{ com } \cred_B<0 \iff \alpha^*>1.
+\]
+Explicitamente, é uma \textbf{mochila com conflitos}: escolher itens de valor $u_i$, com
+peso total $\le C$, sem dois itens de uma mesma classe, maximizando o valor total. É
+NP-difícil (com $k=0$ é a mochila). Ele é estudado em detalhe no \cref{cap:pricing}.
+
+\subsection{Itens de dual não positivo podem ser ignorados}
+\label{sec:ignorar-negativos}
+
+\begin{lema}
+\label[lema]{lema:ignorar}
+Se $B\in\B$ contém um item $i$ com $u_i\le0$, então $B\setminus\{i\}$ é válido e
+$u(B\setminus\{i\})\ge u(B)$. Logo existe uma coluna ótima do pricing sem itens de dual
+$\le0$ (ou a coluna vazia, de valor 0, se todos os $u_i\le0$).
+\end{lema}
+\begin{proof}
+Validade pela hereditariedade (\cref{obs:hereditaria}); e
+$u(B\setminus\{i\})=u(B)-u_i\ge u(B)$.
+\end{proof}
+Isso encolhe a instância do pricing: no exemplo, a primeira iteração tem só 5 itens com
+dual positivo.
+
+\section{Limitantes: o Lema 6}
+
+\begin{lema}[Lema 6 do enunciado]
+\label[lema]{lema:6}
+Seja $u$ uma solução dual ótima do PMR.
+\begin{enumerate}[label=(\alph*)]
+  \item $\zpmr\ge\zlp$.
+  \item (\emph{Limitante de Farley} \cite{farley}.) Se $\alpha\ge1$ é tal que $u(B)\le\alpha$
+    para todo $B\in\B$ (por exemplo, $\alpha=\max\{1,\alpha^*\}$), então
+    $\zlp\ge\zpmr/\alpha$.
+  \item Se nenhuma coluna tem custo reduzido negativo ($\alpha^*\le1$), então
+    $\zpmr=\zlp$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) O PMR é o PL de (M) restrito a um subconjunto das colunas (toda solução do PMR é
+solução do PL completo, com as colunas fora de $\Bp$ em zero), e minimizamos.
+
+(b) Pela dualidade forte \emph{do PMR}, $\sum_iu_i=\zpmr$. O vetor $u/\alpha$ satisfaz
+$u(B)/\alpha\le1$ para todo $B\in\B$, isto é, é viável em (D) (o dual do PL
+\emph{completo}). Pela dualidade fraca, $\zlp\ge\sum_iu_i/\alpha=\zpmr/\alpha$.
+
+(c) Com $\alpha=1$, (b) dá $\zlp\ge\zpmr$; com (a), a igualdade.
+\end{proof}
+
+\begin{intuicao}
+O Lema 6 diz que, a cada iteração em que o pricing exato roda, temos um \textbf{intervalo}
+para $\zlp$:
+\[
+  \frac{\zpmr}{\alpha}\ \le\ \zlp\ \le\ \zpmr .
+\]
+O lado direito vem de graça (é o próprio PMR). O lado esquerdo exige conhecer um $\alpha$
+que limite \emph{todos} os $u(B)$, e só um método \textbf{exato} pode garantir isso: a
+heurística, ao não achar coluna, não prova nada. Quando o exato prova $\alpha^*\le1$, o
+intervalo se fecha num ponto.
+
+A ideia de Farley: as duais do PMR quase nunca são viáveis no dual completo (se fossem,
+teríamos terminado), mas \emph{encolhidas} pelo fator $1/\alpha$ elas passam a ser. E todo
+dual viável é um limitante inferior.
+\end{intuicao}
+
+\begin{exemplo}[Farley em ação]
+Na instância \arq{densidade20_n010_s1} (das nossas instâncias pequenas), o log mostra três
+chamadas ao exato na raiz:
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+iteração & $\zpmr$ & $\alpha$ (exato) & intervalo para $\zlp$ \\
+\midrule
+15 & 3{,}2500 & 1{,}25 & $[2{,}600;\ 3{,}250]$ \\
+17 & 3{,}2000 & 1{,}20 & $[2{,}667;\ 3{,}200]$ \\
+21 & 3{,}0909 & 1{,}00 & $[3{,}091;\ 3{,}091]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Ao final, $\zlp=3{,}0909$ e $\OPT\ge\ceil{3{,}0909}=4$, igual ao valor da heurística: o
+ótimo foi provado sem ramificar.
+\end{exemplo}
+
+\subsection{Arredondamento com tolerância}
+
+Como $\OPT$ é inteiro, todo limitante real $z$ vira o limitante inteiro $\ceil{z}$. Mas o
+Gurobi trabalha em ponto flutuante: um valor verdadeiro de 3 pode sair como
+$3{,}0000000001$, e $\ceil{\cdot}$ daria 4, um limitante \textbf{falso}. Por isso usamos
+$\ceil{z-10^{-6}}$.
+
+\begin{nocodigo}
+\codigo{ArredondaLimitante(z)} em \arq{bnp.cpp}: \codigo{(int)ceil(z - 1e-6)}.
+\end{nocodigo}
+
+\section{O laço de geração de colunas}
+
+\begin{algorithm}[H]
+\caption{Geração de colunas de um nó (\codigo{GeracaoDeColunas}, \arq{bnp.cpp})}
+\label{alg:cg}
+\KwIn{PMR com colunas iniciais; incumbente $UB$}
+\KwOut{status e o melhor limitante real $lb$ provado para $\zlp$ do nó}
+$lb\gets-\infty$\;
+\While{há tempo}{
+  resolver o PL do PMR; obter $\zpmr$ e as duais $u$\;
+  \Com{nível 1 e 2: heurísticas (baratas)}
+  $B\gets$ H1$(u)$; \lIf{$u(B)\le1+\varepsilon$}{$B\gets$ H2$(u)$}
+  \eIf{$u(B)>1+\varepsilon$}{
+    adicionar $B$ ao PMR\;
+  }{
+    \Com{nível 3: exato, só porque a heurística falhou}
+    $(B,\alpha)\gets$ Exato$(u)$ \Com*{$\alpha=$ ObjBound $\ge\alpha^*$}
+    $lb\gets\max\{lb,\ \zpmr/\max(1,\alpha)\}$ \Com*{Farley}
+    \If{$\alpha\le1+\varepsilon$}{\Return CONVERGIU \Com*{$\zpmr=\zlp$}}
+    adicionar $B$ ao PMR\;
+    \If{$\ceil{lb-10^{-6}}\ge UB$}{\Return PODA \Com*{o nó não pode melhorar}}
+  }
+}
+\Return TEMPO\;
+\end{algorithm}
+
+Aqui $\varepsilon=10^{-6}$ (\codigo{EPS\_CR}): uma coluna só é aceita se $u(B)>1+10^{-6}$.
+Sem essa tolerância, o laço poderia ``adicionar'' colunas com $\cred_B=-10^{-12}$, que são
+puro ruído numérico, e nunca terminar.
+
+\section{Degenerescência e \emph{tailing-off}}
+
+Dois fenômenos clássicos da geração de colunas aparecem nos nossos logs:
+\begin{description}
+  \item[Degenerescência.] Muitas iterações seguidas com $\zpmr$ \emph{parado}. A coluna
+    nova entra na base com valor 0 e só ``gira'' as duais. Problemas de particionamento são
+    altamente degenerados (muitas variáveis básicas valem 0), e as duais \textbf{não são
+    únicas}: com outra base ótima, outras duais.
+  \item[\emph{Tailing-off} (cauda longa).] Perto do fim, o valor melhora em quantidades
+    minúsculas a cada iteração, sem mudar $\ceil{\zpmr}$. A parada antecipada por Farley
+    (\cref{sec:farley-usos}) foi pensada para cortar essa cauda.
+\end{description}
+
+\section{O exemplo do enunciado, iteração por iteração}
+\label{sec:exemplo-cg}
+
+\paragraph{PMR inicial.} Com a semente padrão, a heurística encontra
+$\{7\},\{2,5\},\{1,4\},\{3,6,8\}$ (4 recipientes). O PMR inicial tem 11 colunas: as 8
+unitárias e essas 4 (a coluna $\{7\}$ coincide com uma unitária e não é duplicada). O
+Gurobi devolve $\zpmr=4$ e
+\[
+  u=(0,\ 0,\ -1,\ 1,\ 1,\ 1,\ 1,\ 1).
+\]
+Confira: $\sum_iu_i=4=\zpmr$ (dualidade forte); a coluna $\{3,6,8\}$ da base tem
+$u(B)=-1+1+1=1$, isto é, $\cred=0$ (folgas complementares). Note a dual \textbf{negativa}
+$u_3=-1$, permitida porque as duais são livres.
+
+\paragraph{Iteração 1 (pricing H1).} Candidatos (dual $>0$): itens 4 a 8. Razões
+$u_i/s_i$: item 4: $1/4$; itens 5 a 8: $1/3$. Ordem: 5, 6, 7, 8, 4. O guloso coloca o 5
+(carga 3), recusa 6 e 7 (conflito com 5 em $S_3$), coloca o 8 (carga 6) e o 4 (carga 10).
+Resultado: $B=\{4,5,8\}$, $u(B)=3$, $\cred_B=-2<0$. Entra no PMR.
+
+\paragraph{As iterações seguintes} (log real do programa):
+
+\begin{center}
+\begin{tabular}{@{}rclr@{}}
+\toprule
+it. & $\zpmr$ & coluna gerada & $\cred_B$ \\
+\midrule
+1 & 4{,}0 & H1: $\{4,5,8\}$ & $-2{,}0$ \\
+2 & 4{,}0 & H1: $\{3,5\}$ & $-1{,}0$ \\
+3 & 4{,}0 & H1: $\{4,6\}$ & $-1{,}0$ \\
+4 & 4{,}0 & H1: $\{3,7,8\}$ & $-2{,}0$ \\
+5 & 4{,}0 & H1: $\{1,5\}$ & $-1{,}0$ \\
+6 & 4{,}0 & H1: $\{6,8\}$ & $-1{,}0$ \\
+7 & 4{,}0 & H1: $\{1,6\}$ & $-1{,}0$ \\
+8 & 3{,}5 & H1: $\{2,6\}$ & $-0{,}5$ \\
+9 & 3{,}5 & \emph{H1 e H2 falham}; exato: $\alpha^*\le1$ & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Sete iterações com $\zpmr$ parado em 4: degenerescência pura. Na oitava, o valor cai para
+3{,}5. Na nona, as heurísticas não acham coluna; o exato prova $\alpha^*\le1$; a geração de
+colunas termina com $\zpmr=\zlp=3{,}5$, logo $\OPT\ge\ceil{3{,}5}=4$. Como a heurística já
+tinha uma solução com 4, \textbf{o ótimo está provado no nó raiz}.
+
+\paragraph{A solução fracionária final.}
+\[
+  x_{\{2,5\}}=x_{\{1,4\}}=x_{\{4,6\}}=x_{\{1,5\}}=x_{\{2,6\}}=\tfrac12,\qquad
+  x_{\{3,7,8\}}=1 .
+\]
+Cada item é coberto exatamente uma vez (por exemplo, o item 1 por
+$x_{\{1,4\}}+x_{\{1,5\}}=1$), e o valor é $5\cdot\tfrac12+1=3{,}5$. Os itens 1 e 2, os
+``difíceis'' (tamanho 5 e em conflito entre si), aparecem ``divididos ao meio''.
+
+\subsection{Verificando $\zlp=3{,}5$ à mão}
+
+Não precisamos confiar no Gurobi: dá para \textbf{certificar} o valor com um par
+primal--dual.
+\begin{itemize}
+  \item \emph{Primal:} a solução acima é viável e vale 3{,}5, logo $\zlp\le3{,}5$.
+  \item \emph{Dual:} tome $u=(\tfrac12,\tfrac12,\tfrac12,\tfrac12,\tfrac12,\tfrac12,
+    \tfrac12,0)$, com $\sum_iu_i=3{,}5$. Afirmamos que $u(B)\le1$ para \emph{todo}
+    recipiente válido. Os itens 1 a 7 têm dual $\tfrac12$; basta mostrar que nenhum
+    recipiente válido contém \textbf{três} deles. Um recipiente com o item 1 ou o 2
+    (tamanho 5) e mais dois itens teria carga $\ge5+3+3=11>10$. Sem 1 e 2, os candidatos
+    são $\{3,4\}$ (tamanho 4, mas em conflito: no máximo um) e $\{5,6,7\}$ (tamanho 3,
+    todos em $S_3$: no máximo um). Logo no máximo dois itens de dual $\tfrac12$, e
+    $u(B)\le1$. Pela dualidade fraca, $\zlp\ge3{,}5$.
+\end{itemize}
+Logo $\zlp=3{,}5$ exatamente. E as folgas complementares conferem: todas as colunas usadas
+têm $u(B)=1$ (por exemplo $u(\{3,7,8\})=\tfrac12+\tfrac12+0=1$).
+
+\begin{observacao}
+O enunciado prova $\OPT>3$ por um argumento combinatório (\cref{prop:opt4}). O certificado
+dual acima prova algo mais forte: até a \emph{relaxação fracionária} precisa de 3{,}5
+recipientes. Uma versão mais fraca, mas instrutiva, do mesmo raciocínio: numa solução
+fracionária, $\sum_Bx_Bs(B)=s(I)=30$; todo recipiente com o item 1 tem carga $\le9$, o mesmo
+vale para o item 2, e nenhum recipiente contém os dois. Assim
+$30\le9\cdot1+9\cdot1+10(\zlp-2)$, isto é, $\zlp\ge3{,}2$, o que já basta para
+$\ceil{\zlp}=4$.
+\end{observacao}

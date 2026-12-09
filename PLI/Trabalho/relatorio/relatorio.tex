@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper,oneside]{report}
+
+%------------------------------------------------------------------ idioma e fontes
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+%------------------------------------------------------------------ pagina
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+%------------------------------------------------------------------ matematica
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\Bp}{\mathcal{B}'}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\zlp}{z_{\mathrm{LP}}}
+\newcommand{\zpmr}{z_{\mathrm{PMR}}}
+\newcommand{\cred}{\bar c}
+\newcommand{\IN}{I_N}
+
+%------------------------------------------------------------------ tabelas, figuras
+\usepackage{booktabs,longtable,array,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,fit,calc,backgrounds,trees}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+%------------------------------------------------------------------ caixas
+\usepackage[most]{tcolorbox}
+\newtcolorbox{intuicao}{colback=blue!4,colframe=blue!45!black,boxrule=0.6pt,
+  arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,
+  title={Intuição}}
+\newtcolorbox{nocodigo}[1][]{colback=green!4,colframe=green!40!black,boxrule=0.6pt,
+  arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,
+  title={No código#1}}
+\newtcolorbox{atencao}{colback=orange!6,colframe=orange!70!black,boxrule=0.6pt,
+  arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,
+  title={Atenção}}
+\newtcolorbox{resumo}[1][Resumo]{colback=gray!6,colframe=gray!55!black,boxrule=0.6pt,
+  arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title={#1}}
+
+%------------------------------------------------------------------ codigo
+\usepackage{xcolor}
+\usepackage{listings}
+\lstdefinestyle{cpp}{language=C++,basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{blue!70!black}\bfseries,commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{red!60!black},numbers=left,numberstyle=\tiny\color{gray},
+  numbersep=6pt,frame=single,rulecolor=\color{gray!50},backgroundcolor=\color{gray!3},
+  breaklines=true,breakatwhitespace=false,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,tabsize=2,xleftmargin=14pt,framexleftmargin=14pt}
+\lstdefinestyle{texto}{basicstyle=\ttfamily\scriptsize,frame=single,
+  rulecolor=\color{gray!50},backgroundcolor=\color{gray!3},breaklines=true,
+  columns=fullflexible,keepspaces=true,showstringspaces=false}
+\lstset{style=cpp}
+\newcommand{\codigo}[1]{\texttt{#1}}
+\newcommand{\arq}[1]{\texttt{\detokenize{#1}}}
+
+%------------------------------------------------------------------ algoritmos
+\usepackage[portuguese,ruled,vlined,linesnumbered]{algorithm2e}
+\SetKwComment{Com}{$\triangleright$\ }{}
+\SetAlFnt{\small}
+
+%------------------------------------------------------------------ referencias
+\usepackage[hidelinks]{hyperref}
+\usepackage[brazilian,nameinlink,noabbrev]{cleveref}
+\crefname{lema}{Lema}{Lemas}
+\crefname{fato}{Fato}{Fatos}
+\crefname{proposicao}{Proposição}{Proposições}
+\crefname{teorema}{Teorema}{Teoremas}
+\crefname{definicao}{Definição}{Definições}
+\crefname{exemplo}{Exemplo}{Exemplos}
+\crefname{corolario}{Corolário}{Corolários}
+\crefname{observacao}{Observação}{Observações}
+
+% teoremas declarados DEPOIS do cleveref, para que cada tipo tenha o seu nome
+\newtheoremstyle{relatorio}{0.8em}{0.8em}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\theoremstyle{relatorio}
+\newtheorem{teorema}{Teorema}[chapter]
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{proposicao}[teorema]{Proposição}
+\newtheorem{fato}[teorema]{Fato}
+\newtheorem{corolario}[teorema]{Corolário}
+\theoremstyle{definition}
+\newtheorem{definicao}[teorema]{Definição}
+\newtheorem{exemplo}[teorema]{Exemplo}
+\newtheorem{observacao}[teorema]{Observação}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+\hypersetup{pdftitle={Bin Packing com Classes de Conflito: Branch-and-Price -- Relatorio de estudo},
+  pdfauthor={Antonio Erick Freitas Ferreira}}
+
+%==================================================================
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\large Universidade Estadual de Campinas · Instituto de Computação\par}
+\vspace{0.4cm}
+{\large Programação Linear Inteira · 2º semestre de 2026\par}
+\vspace{2.2cm}
+{\Huge\bfseries Bin Packing com Classes de Conflito\par}
+\vspace{0.5cm}
+{\LARGE Um algoritmo de \emph{Branch-and-Price}\par}
+\vspace{0.8cm}
+{\Large Relatório de estudo: da matemática ao código\par}
+\vspace{2.5cm}
+{\large Antonio Erick Freitas Ferreira\par}
+{\normalsize RA 322980\par}
+\vfill
+{\small Material de estudo complementar ao Projeto 2. Este documento \textbf{não} faz parte
+da entrega: ele explica, em detalhe, a teoria, as decisões e a implementação do algoritmo
+entregue em \arq{entrega-final/}, e reúne os resultados obtidos.\par}
+\vspace{0.5cm}
+{\small \today\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+
+\input{capitulos/00-guia}
+
+\clearpage
+\pagenumbering{arabic}
+\input{capitulos/01-problema}
+\input{capitulos/02-formulacoes}
+\input{capitulos/03-geracao-colunas}
+\input{capitulos/04-pricing}
+\input{capitulos/05-branch-and-price}
+\input{capitulos/06-arredondamento-tempo}
+\input{capitulos/07-implementacao}
+\input{capitulos/08-testes}
+\input{capitulos/09-resultados}
+\input{capitulos/10-decisoes}
+\input{capitulos/11-exercicios}
+
+\appendix
+\input{capitulos/a-glossario}
+\input{capitulos/b-referencias}
+
+\end{document}

@@ -1,0 +1,134 @@
+\chapter{Heurística de arredondamento e controle de tempo}
+\label{cap:arred}
+
+\section{O problema que a heurística resolve}
+
+A árvore só encontra uma solução inteira quando o PL de algum nó \emph{por acaso} sai
+inteiro, o que pode exigir dezenas de nós em sequência, cada um com a sua geração de
+colunas. Mas, depois da raiz, o banco já tem centenas ou milhares de recipientes bons
+(gerados justamente por terem custo reduzido baixo). É provável que uma boa solução inteira
+esteja ``escondida'' no banco, só que nenhum PL a escolhe sozinho. A Seção 10.6 do enunciado
+sugere, opcionalmente, pedir ao Gurobi a melhor solução inteira de (M) restrito às colunas
+já geradas.
+
+\section{O modelo: cobertura sobre todo o banco}
+
+\[
+  \min\ \sum_{c\in\text{banco}}x_c\quad\text{s.a.}\quad\sum_{c:\ i\in B_c}x_c\ \ge\ 1\ \
+  \forall i\in I,\qquad x_c\in\{0,1\}.
+\]
+Três propriedades tornam a heurística segura:
+\begin{enumerate}
+  \item \textbf{Todas as colunas do banco servem, em qualquer nó.} Toda coluna do banco é um
+    recipiente válido do problema \emph{original}. As proibições do branching (\codigo{UB =
+    0}) valem só para o PL do nó corrente.
+  \item \textbf{O modelo é sempre viável}: as colunas $\{i\}$ estão no banco desde o início.
+  \item \textbf{O resultado nunca é usado como limitante.} O ótimo desse modelo restrito pode
+    ser \emph{pior} que $\OPT$ (faltam colunas). Ele só serve como incumbente, e passa por
+    \codigo{CheckSolution} antes de ser aceito.
+\end{enumerate}
+
+\subsection{Por que cobertura e não partição}
+\label{sec:reparo}
+
+Com ``$=1$'', o Gurobi precisa achar recipientes do banco que particionem \emph{exatamente}
+os itens; dois recipientes bons que se sobrepõem num item não podem ser usados juntos. Com
+``$\ge1$'', o modelo é mais flexível, e uma solução com itens repetidos se conserta
+facilmente.
+
+\begin{lema}[Reparo]
+\label[lema]{lema:reparo}
+Seja $\{B_1,\dots,B_r\}$ uma cobertura de $I$ por recipientes válidos. Percorrendo-os em
+qualquer ordem e mantendo em cada $B_j$ apenas os itens ainda não atribuídos, obtém-se uma
+partição de $I$ em no máximo $r$ recipientes válidos.
+\end{lema}
+\begin{proof}
+Cada item é atribuído ao primeiro recipiente (na ordem) que o contém; como a coleção cobre
+$I$, todo item é atribuído exatamente uma vez. Cada recipiente resultante é um subconjunto
+de algum $B_j$, logo válido (\cref{obs:hereditaria}). Recipientes que ficarem vazios são
+descartados; os demais são no máximo $r$.
+\end{proof}
+
+Toda partição é também uma cobertura, então o ótimo da cobertura é sempre $\le$ o da
+partição: ganhamos qualidade, e o reparo é trivial.
+
+\begin{nocodigo}[: \arq{arredondamento.cpp}]
+As colunas escolhidas são percorridas \textbf{das maiores para as menores} (em número de
+itens), o que tende a manter intactos os recipientes ``cheios''. Um vetor
+\codigo{atribuido[i]} implementa o \cref{lema:reparo}.
+\end{nocodigo}
+
+\section{Parâmetros que tornam a heurística barata}
+
+\begin{description}
+  \item[\codigo{Cutoff = incumbente} $-\,0{,}5$.] ``Só me interessam soluções com valor
+    $\le$ incumbente $-1$.'' O Gurobi descarta tudo o que não melhora a incumbente.
+  \item[\codigo{BestObjStop = LB global}.] ``Se encontrar uma solução com valor igual ao
+    limitante, pare'': ela é ótima, não adianta procurar mais.
+\end{description}
+
+\begin{atencao}
+O \codigo{Cutoff} tem um efeito colateral, medido no \cref{cap:resultados}: quando o banco
+\textbf{não} contém nenhuma solução melhor que a incumbente, o Gurobi precisa
+\emph{provar} isso (um problema de cobertura com milhares de colunas), e costuma consumir o
+tempo inteiro da chamada. Como o tempo por chamada é proporcional a $T$, com $T$ grande a
+heurística pode gastar mais tempo do que economiza.
+\end{atencao}
+
+\section{Quando e com quanto tempo}
+
+\begin{center}
+\begin{tabular}{@{}p{2.6cm}p{5.4cm}p{5.6cm}@{}}
+\toprule
+parâmetro & valor & constante em \arq{bnp.cpp} \\
+\midrule
+quando & na raiz e a cada 50 nós processados & \codigo{ARRED\_INTERVALO} \\
+tempo por chamada & 5\% de $T$, entre 0{,}2 s e 10 s & \codigo{ARRED\_FRACAO\_CHAMADA},
+\codigo{ARRED\_MIN\_CHAMADA}, \codigo{ARRED\_MAX\_CHAMADA} \\
+tempo total & no máximo 20\% de $T$ & \codigo{ARRED\_FRACAO\_TOTAL} \\
+condição & só enquanto houver gap (LB global $<$ incumbente) & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+Rodar de novo durante a árvore faz sentido porque o banco cresce: uma solução que não
+existia no banco da raiz pode aparecer depois. O tempo é contado em \textbf{tempo real}
+(incluindo a montagem do modelo), coerente com o $T$ do enunciado.
+
+\section{Controle do limite de tempo}
+\label{sec:tempo}
+
+O enunciado exige que o programa termine em no máximo $T$ segundos (mais o tempo de gravar a
+saída), devolvendo a melhor solução viável e o melhor limitante \emph{provado}. Os pontos
+de controle são:
+
+\begin{center}
+\begin{tabular}{@{}p{5.2cm}p{8.6cm}@{}}
+\toprule
+ponto do programa & proteção \\
+\midrule
+relógio & \codigo{std::chrono::steady\_clock} (tempo real), iniciado em
+\codigo{SolveBinPacking} \\
+heurística FFD (fornecida) & checa o tempo a cada rodada; sempre roda ao menos uma \\
+início do branch-and-price & se o tempo já acabou, nem inicia o Gurobi \\
+PL do PMR & \codigo{TimeLimit} = tempo restante \\
+pricing exato & \codigo{TimeLimit} = tempo restante \\
+arredondamento & \codigo{TimeLimit} $\le$ tempo restante e $\le$ orçamento \\
+laço da árvore e da geração de colunas & checam o relógio a cada nó e a cada iteração \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Validade do limitante quando o tempo acaba.}
+\begin{itemize}
+  \item No meio da geração de colunas de um nó: o nó volta à fila de abertos com limitante
+    $\max(\text{limitante do pai},\ \text{melhor Farley})$ (uso (i) do Farley).
+  \item Antes de o exato rodar na raiz: o limitante é o trivial (Fato 1).
+  \item O limitante gravado é o menor entre os nós abertos.
+  \item Em nenhum caso $\zpmr$ ``puro'' é usado como limitante.
+\end{itemize}
+
+\paragraph{Medição.} Com \arq{testar_tempo.py}, para $T$ de 0 a 3 s, o programa terminou em
+no máximo $T+0{,}05$ s (início do processo e gravação da saída), sem nenhum limitante
+inválido. No macOS, a primeira execução logo após compilar pode levar cerca de 0{,}3 s a
+mais, antes de o \codigo{main} começar (verificação do executável e carga da biblioteca do
+Gurobi), fora do controle do programa.

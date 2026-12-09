@@ -1,0 +1,4699 @@
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:40 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m1.lp
+Reading time = 0.00 seconds
+: 43 rows, 132 columns, 317 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 43 rows, 132 columns and 317 nonzeros (Min)
+Model fingerprint: 0xcf724f12
+Model has 11 linear objective coefficients
+Variable types: 0 continuous, 132 integer (132 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 9.0000000
+Presolve removed 8 rows and 26 columns
+Presolve time: 0.01s
+Presolved: 35 rows, 106 columns, 287 nonzeros
+Variable types: 0 continuous, 106 integer (106 binary)
+
+Root relaxation: objective 7.000000e+00, 86 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       7.0000000    7.00000  0.00%     -    0s
+     0     0    7.00000    0   27    7.00000    7.00000  0.00%     -    0s
+
+Explored 1 nodes (86 simplex iterations) in 0.02 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 7 9 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 7.000000000000e+00, best bound 7.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m1.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:40 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m2.lp
+Reading time = 0.00 seconds
+: 59 rows, 156 columns, 442 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 59 rows, 156 columns and 442 nonzeros (Min)
+Model fingerprint: 0x0b8af71f
+Model has 12 linear objective coefficients
+Variable types: 0 continuous, 156 integer (156 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 12.0000000
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 57 rows, 154 columns, 432 nonzeros
+Variable types: 0 continuous, 154 integer (154 binary)
+
+Root relaxation: objective 5.029412e+00, 70 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    5.02941    0   20   12.00000    5.02941  58.1%     -    0s
+     0     0    6.00000    0    2   12.00000    6.00000  50.0%     -    0s
+H    0     0                       6.0000000    6.00000  0.00%     -    0s
+     0     0    6.00000    0    2    6.00000    6.00000  0.00%     -    0s
+
+Explored 1 nodes (127 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 6 12 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 6.000000000000e+00, best bound 6.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m2.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:40 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m3.lp
+Reading time = 0.00 seconds
+: 77 rows, 182 columns, 596 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 77 rows, 182 columns and 596 nonzeros (Min)
+Model fingerprint: 0xf17b2f26
+Model has 13 linear objective coefficients
+Variable types: 0 continuous, 182 integer (182 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 12.0000000
+Presolve removed 19 rows and 16 columns
+Presolve time: 0.00s
+Presolved: 58 rows, 166 columns, 552 nonzeros
+Variable types: 0 continuous, 166 integer (166 binary)
+
+Root relaxation: objective 8.609756e+00, 91 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    8.60976    0   25   12.00000    8.60976  28.3%     -    0s
+     0     0    9.00000    0   13   12.00000    9.00000  25.0%     -    0s
+H    0     0                       9.0000000    9.00000  0.00%     -    0s
+     0     0    9.00000    0   13    9.00000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (171 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 9 12 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m3.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:40 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m4.lp
+Reading time = 0.00 seconds
+: 97 rows, 210 columns, 684 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 97 rows, 210 columns and 684 nonzeros (Min)
+Model fingerprint: 0xa700b16c
+Model has 14 linear objective coefficients
+Variable types: 0 continuous, 210 integer (210 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 5e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 14.0000000
+Presolve removed 16 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 81 rows, 208 columns, 672 nonzeros
+Variable types: 0 continuous, 208 integer (208 binary)
+
+Root relaxation: objective 6.000000e+00, 132 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.00000    0   23   14.00000    6.00000  57.1%     -    0s
+     0     0    6.00000    0    4   14.00000    6.00000  57.1%     -    0s
+H    0     0                       6.0000000    6.00000  0.00%     -    0s
+     0     0    6.00000    0    4    6.00000    6.00000  0.00%     -    0s
+
+Explored 1 nodes (179 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 6 14 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 6.000000000000e+00, best bound 6.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m4.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:40 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m5.lp
+Reading time = 0.00 seconds
+: 119 rows, 240 columns, 718 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 119 rows, 240 columns and 718 nonzeros (Min)
+Model fingerprint: 0x820d51c1
+Model has 15 linear objective coefficients
+Variable types: 0 continuous, 240 integer (240 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 15.0000000
+Presolve removed 32 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 87 rows, 238 columns, 856 nonzeros
+Variable types: 0 continuous, 238 integer (238 binary)
+
+Root relaxation: objective 1.000000e+01, 154 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0   10.00000    0    7   15.00000   10.00000  33.3%     -    0s
+H    0     0                      10.0000000   10.00000  0.00%     -    0s
+     0     0   10.00000    0    7   10.00000   10.00000  0.00%     -    0s
+
+Explored 1 nodes (154 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 10 15 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.000000000000e+01, best bound 1.000000000000e+01, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m5.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:40 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m6.lp
+Reading time = 0.00 seconds
+: 47 rows, 272 columns, 558 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 47 rows, 272 columns and 558 nonzeros (Min)
+Model fingerprint: 0x1d8a4f36
+Model has 16 linear objective coefficients
+Variable types: 0 continuous, 272 integer (272 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 10.0000000
+Presolve removed 14 rows and 104 columns
+Presolve time: 0.00s
+Presolved: 33 rows, 168 columns, 342 nonzeros
+Variable types: 0 continuous, 168 integer (168 binary)
+
+Root relaxation: objective 8.031250e+00, 50 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    8.03125    0   17   10.00000    8.03125  19.7%     -    0s
+     0     0    9.00000    0    5   10.00000    9.00000  10.0%     -    0s
+H    0     0                       9.0000000    9.00000  0.00%     -    0s
+     0     0    9.00000    0    5    9.00000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (141 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 9 10 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m6.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:40 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m7.lp
+Reading time = 0.00 seconds
+: 67 rows, 306 columns, 678 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 67 rows, 306 columns and 678 nonzeros (Min)
+Model fingerprint: 0x8d9a7bcd
+Model has 17 linear objective coefficients
+Variable types: 0 continuous, 306 integer (306 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 15.0000000
+Presolve removed 8 rows and 38 columns
+Presolve time: 0.00s
+Presolved: 59 rows, 268 columns, 620 nonzeros
+Variable types: 0 continuous, 268 integer (268 binary)
+
+Root relaxation: objective 7.461538e+00, 103 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.46154    0   17   15.00000    7.46154  50.3%     -    0s
+     0     0    8.00000    0    2   15.00000    8.00000  46.7%     -    0s
+H    0     0                       8.0000000    8.00000  0.00%     -    0s
+     0     0    8.00000    0    2    8.00000    8.00000  0.00%     -    0s
+
+Explored 1 nodes (226 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 8 15 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m7.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:40 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m8.lp
+Reading time = 0.00 seconds
+: 89 rows, 342 columns, 880 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 89 rows, 342 columns and 880 nonzeros (Min)
+Model fingerprint: 0xb2fad6b5
+Model has 18 linear objective coefficients
+Variable types: 0 continuous, 342 integer (342 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 5e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 18.0000000
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 87 rows, 340 columns, 906 nonzeros
+Variable types: 0 continuous, 340 integer (340 binary)
+
+Root relaxation: objective 8.173913e+00, 99 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    8.17391    0   15   18.00000    8.17391  54.6%     -    0s
+     0     0    9.00000    0    9   18.00000    9.00000  50.0%     -    0s
+H    0     0                      16.0000000    9.00000  43.8%     -    0s
+H    0     0                       9.0000000    9.00000  0.00%     -    0s
+     0     0    9.00000    0    9    9.00000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (203 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 9 16 18 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m8.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:40 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m9.lp
+Reading time = 0.00 seconds
+: 59 rows, 110 columns, 378 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 59 rows, 110 columns and 378 nonzeros (Min)
+Model fingerprint: 0xed09a965
+Model has 10 linear objective coefficients
+Variable types: 0 continuous, 110 integer (110 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 10.0000000
+Presolve removed 12 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 47 rows, 108 columns, 348 nonzeros
+Variable types: 0 continuous, 108 integer (108 binary)
+
+Root relaxation: objective 6.000000e+00, 68 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.00000    0    3   10.00000    6.00000  40.0%     -    0s
+H    0     0                       6.0000000    6.00000  0.00%     -    0s
+     0     0    6.00000    0    3    6.00000    6.00000  0.00%     -    0s
+
+Explored 1 nodes (68 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 6 10 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 6.000000000000e+00, best bound 6.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m9.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m10.lp
+Reading time = 0.00 seconds
+: 76 rows, 132 columns, 405 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 76 rows, 132 columns and 405 nonzeros (Min)
+Model fingerprint: 0xba3dbd82
+Model has 11 linear objective coefficients
+Variable types: 0 continuous, 132 integer (132 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 11.0000000
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 74 rows, 130 columns, 501 nonzeros
+Variable types: 0 continuous, 130 integer (130 binary)
+
+Root relaxation: objective 7.000000e+00, 75 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       7.0000000    7.00000  0.00%     -    0s
+     0     0    7.00000    0   30    7.00000    7.00000  0.00%     -    0s
+
+Explored 1 nodes (75 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 7 11 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 7.000000000000e+00, best bound 7.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m10.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m11.lp
+Reading time = 0.00 seconds
+: 95 rows, 156 columns, 526 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 95 rows, 156 columns and 526 nonzeros (Min)
+Model fingerprint: 0x9bc0d48a
+Model has 12 linear objective coefficients
+Variable types: 0 continuous, 156 integer (156 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 38 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 57 rows, 154 columns, 516 nonzeros
+Variable types: 0 continuous, 154 integer (154 binary)
+Found heuristic solution: objective 12.0000000
+Found heuristic solution: objective 11.0000000
+Found heuristic solution: objective 10.0000000
+
+Root relaxation: cutoff, 86 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0        10.00000   10.00000  0.00%     -    0s
+
+Explored 1 nodes (86 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 10 11 12 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.000000000000e+01, best bound 1.000000000000e+01, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m11.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m12.lp
+Reading time = 0.00 seconds
+: 38 rows, 182 columns, 375 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 38 rows, 182 columns and 375 nonzeros (Min)
+Model fingerprint: 0x390a813f
+Model has 13 linear objective coefficients
+Variable types: 0 continuous, 182 integer (182 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 13.0000000
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 36 rows, 180 columns, 369 nonzeros
+Variable types: 0 continuous, 180 integer (180 binary)
+
+Root relaxation: objective 7.977273e+00, 58 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.97727    0   21   13.00000    7.97727  38.6%     -    0s
+     0     0    8.00000    0   12   13.00000    8.00000  38.5%     -    0s
+H    0     0                      12.0000000    8.00000  33.3%     -    0s
+H    0     0                      10.0000000    8.00000  20.0%     -    0s
+H    0     0                       9.0000000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   21    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    9    9.00000    8.00000  11.1%     -    0s
+     0     0 infeasible    0         9.00000    9.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 9
+  Cover: 7
+  Clique: 1
+  MIR: 8
+  Knapsack: 2
+  StrongCG: 8
+  Zero half: 3
+
+Explored 1 nodes (320 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 9 10 12 13 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m12.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m13.lp
+Reading time = 0.00 seconds
+: 55 rows, 210 columns, 474 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 55 rows, 210 columns and 474 nonzeros (Min)
+Model fingerprint: 0xd205c3f1
+Model has 14 linear objective coefficients
+Variable types: 0 continuous, 210 integer (210 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 8.0000000
+Presolve removed 20 rows and 92 columns
+Presolve time: 0.00s
+Presolved: 35 rows, 118 columns, 286 nonzeros
+Variable types: 0 continuous, 118 integer (118 binary)
+
+Root relaxation: objective 6.523810e+00, 48 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.52381    0   10    8.00000    6.52381  18.5%     -    0s
+     0     0    7.00000    0    2    8.00000    7.00000  12.5%     -    0s
+H    0     0                       7.0000000    7.00000  0.00%     -    0s
+     0     0    7.00000    0    2    7.00000    7.00000  0.00%     -    0s
+
+Explored 1 nodes (88 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 7 8 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 7.000000000000e+00, best bound 7.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m13.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m14.lp
+Reading time = 0.00 seconds
+: 74 rows, 240 columns, 613 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 74 rows, 240 columns and 613 nonzeros (Min)
+Model fingerprint: 0xe533688a
+Model has 15 linear objective coefficients
+Variable types: 0 continuous, 240 integer (240 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 72 rows, 238 columns, 708 nonzeros
+Variable types: 0 continuous, 238 integer (238 binary)
+Found heuristic solution: objective 15.0000000
+Found heuristic solution: objective 14.0000000
+Found heuristic solution: objective 10.0000000
+
+Root relaxation: objective 9.000000e+00, 123 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    9.00000    0   23   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0    2   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0    5   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0    7   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0    5   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0    5   10.00000    9.00000  10.0%     -    0s
+
+Cutting planes:
+  Gomory: 6
+  Cover: 7
+  Knapsack: 1
+
+Explored 1 nodes (335 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 10 14 15 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.000000000000e+01, best bound 1.000000000000e+01, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m14.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m15.lp
+Reading time = 0.00 seconds
+: 95 rows, 272 columns, 702 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 95 rows, 272 columns and 702 nonzeros (Min)
+Model fingerprint: 0x71878f7e
+Model has 16 linear objective coefficients
+Variable types: 0 continuous, 272 integer (272 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 93 rows, 270 columns, 754 nonzeros
+Variable types: 0 continuous, 270 integer (270 binary)
+Found heuristic solution: objective 16.0000000
+Found heuristic solution: objective 15.0000000
+Found heuristic solution: objective 8.0000000
+
+Root relaxation: objective 6.742857e+00, 81 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.74286    0   13    8.00000    6.74286  15.7%     -    0s
+     0     0    7.00000    0   10    8.00000    7.00000  12.5%     -    0s
+H    0     0                       7.0000000    7.00000  0.00%     -    0s
+     0     0    7.00000    0   10    7.00000    7.00000  0.00%     -    0s
+
+Explored 1 nodes (173 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 7 8 15 16 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 7.000000000000e+00, best bound 7.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m15.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m16.lp
+Reading time = 0.00 seconds
+: 118 rows, 306 columns, 848 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 118 rows, 306 columns and 848 nonzeros (Min)
+Model fingerprint: 0x06e8fded
+Model has 17 linear objective coefficients
+Variable types: 0 continuous, 306 integer (306 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 13.0000000
+Presolve removed 39 rows and 74 columns
+Presolve time: 0.00s
+Presolved: 79 rows, 232 columns, 753 nonzeros
+Variable types: 0 continuous, 232 integer (232 binary)
+
+Root relaxation: objective 9.142857e+00, 93 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    9.14286    0   16   13.00000    9.14286  29.7%     -    0s
+*    0     0               0      10.0000000   10.00000  0.00%     -    0s
+
+Explored 1 nodes (209 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 10 13 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.000000000000e+01, best bound 1.000000000000e+01, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m16.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m17.lp
+Reading time = 0.00 seconds
+: 143 rows, 342 columns, 1042 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 143 rows, 342 columns and 1042 nonzeros (Min)
+Model fingerprint: 0xd39efda7
+Model has 18 linear objective coefficients
+Variable types: 0 continuous, 342 integer (342 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 5e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 15.0000000
+Presolve removed 38 rows and 59 columns
+Presolve time: 0.00s
+Presolved: 105 rows, 283 columns, 1079 nonzeros
+Variable types: 0 continuous, 283 integer (283 binary)
+
+Root relaxation: objective 9.693878e+00, 246 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    9.69388    0   34   15.00000    9.69388  35.4%     -    0s
+     0     0   10.00000    0   11   15.00000   10.00000  33.3%     -    0s
+H    0     0                      12.0000000   10.00000  16.7%     -    0s
+H    0     0                      11.0000000   10.00000  9.09%     -    0s
+     0     0   10.00000    0   19   11.00000   10.00000  9.09%     -    0s
+     0     0   10.00000    0    6   11.00000   10.00000  9.09%     -    0s
+     0     0   10.00000    0    7   11.00000   10.00000  9.09%     -    0s
+     0     0 infeasible    0        11.00000   11.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 4
+  Cover: 6
+  MIR: 4
+  Knapsack: 1
+  StrongCG: 5
+  RLT: 2
+
+Explored 1 nodes (637 simplex iterations) in 0.01 seconds (0.02 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 11 12 15 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.100000000000e+01, best bound 1.100000000000e+01, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m17.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m18.lp
+Reading time = 0.00 seconds
+: 29 rows, 110 columns, 228 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 29 rows, 110 columns and 228 nonzeros (Min)
+Model fingerprint: 0xfc0f42a3
+Model has 10 linear objective coefficients
+Variable types: 0 continuous, 110 integer (110 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 10.0000000
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 27 rows, 108 columns, 222 nonzeros
+Variable types: 0 continuous, 108 integer (108 binary)
+
+Root relaxation: objective 4.884615e+00, 40 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    4.88462    0   12   10.00000    4.88462  51.2%     -    0s
+     0     0    5.00000    0    3   10.00000    5.00000  50.0%     -    0s
+H    0     0                       9.0000000    5.00000  44.4%     -    0s
+H    0     0                       6.0000000    5.00000  16.7%     -    0s
+     0     0    5.00000    0    6    6.00000    5.00000  16.7%     -    0s
+     0     0    5.00000    0    5    6.00000    5.00000  16.7%     -    0s
+     0     0    5.00000    0    8    6.00000    5.00000  16.7%     -    0s
+     0     0 infeasible    0         6.00000    6.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 3
+  Cover: 4
+  MIR: 2
+  Knapsack: 1
+  StrongCG: 3
+
+Explored 1 nodes (125 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 6 9 10 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 6.000000000000e+00, best bound 6.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m18.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m19.lp
+Reading time = 0.00 seconds
+: 43 rows, 132 columns, 339 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 43 rows, 132 columns and 339 nonzeros (Min)
+Model fingerprint: 0xce86be81
+Model has 11 linear objective coefficients
+Variable types: 0 continuous, 132 integer (132 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 11.0000000
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 41 rows, 130 columns, 331 nonzeros
+Variable types: 0 continuous, 130 integer (130 binary)
+
+Root relaxation: objective 5.393939e+00, 52 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    5.39394    0   11   11.00000    5.39394  51.0%     -    0s
+*    0     0               0       6.0000000    6.00000  0.00%     -    0s
+
+Explored 1 nodes (80 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 6 11 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 6.000000000000e+00, best bound 6.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m19.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m20.lp
+Reading time = 0.00 seconds
+: 59 rows, 156 columns, 394 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 59 rows, 156 columns and 394 nonzeros (Min)
+Model fingerprint: 0x8ec48d7a
+Model has 12 linear objective coefficients
+Variable types: 0 continuous, 156 integer (156 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 9.0000000
+Presolve removed 14 rows and 41 columns
+Presolve time: 0.00s
+Presolved: 45 rows, 115 columns, 294 nonzeros
+Variable types: 0 continuous, 115 integer (115 binary)
+
+Root relaxation: objective 4.525000e+00, 49 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    4.52500    0   15    9.00000    4.52500  49.7%     -    0s
+     0     0    5.00000    0    6    9.00000    5.00000  44.4%     -    0s
+H    0     0                       5.0000000    5.00000  0.00%     -    0s
+     0     0    5.00000    0    6    5.00000    5.00000  0.00%     -    0s
+
+Explored 1 nodes (118 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 5 9 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 5.000000000000e+00, best bound 5.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m20.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m21.lp
+Reading time = 0.00 seconds
+: 77 rows, 182 columns, 505 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 77 rows, 182 columns and 505 nonzeros (Min)
+Model fingerprint: 0xfae11590
+Model has 13 linear objective coefficients
+Variable types: 0 continuous, 182 integer (182 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 5e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 13.0000000
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 75 rows, 180 columns, 675 nonzeros
+Variable types: 0 continuous, 180 integer (180 binary)
+
+Root relaxation: objective 9.000000e+00, 156 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    9.00000    0   10   13.00000    9.00000  30.8%     -    0s
+*    0     0               0       9.0000000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (225 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 9 13 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m21.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:41 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m22.lp
+Reading time = 0.00 seconds
+: 97 rows, 210 columns, 628 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 97 rows, 210 columns and 628 nonzeros (Min)
+Model fingerprint: 0x14444141
+Model has 14 linear objective coefficients
+Variable types: 0 continuous, 210 integer (210 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 14.0000000
+Presolve removed 16 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 81 rows, 208 columns, 686 nonzeros
+Variable types: 0 continuous, 208 integer (208 binary)
+
+Root relaxation: objective 6.625000e+00, 105 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.62500    0   28   14.00000    6.62500  52.7%     -    0s
+     0     0    7.00000    0   14   14.00000    7.00000  50.0%     -    0s
+H    0     0                       7.0000000    7.00000  0.00%     -    0s
+     0     0    7.00000    0   14    7.00000    7.00000  0.00%     -    0s
+
+Explored 1 nodes (205 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 7 14 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 7.000000000000e+00, best bound 7.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m22.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m23.lp
+Reading time = 0.00 seconds
+: 119 rows, 240 columns, 823 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 119 rows, 240 columns and 823 nonzeros (Min)
+Model fingerprint: 0xc874cf47
+Model has 15 linear objective coefficients
+Variable types: 0 continuous, 240 integer (240 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 15.0000000
+Presolve removed 17 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 102 rows, 238 columns, 944 nonzeros
+Variable types: 0 continuous, 238 integer (238 binary)
+
+Root relaxation: objective 8.000000e+00, 255 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    8.00000    0   40   15.00000    8.00000  46.7%     -    0s
+     0     0    8.00000    0   13   15.00000    8.00000  46.7%     -    0s
+H    0     0                      12.0000000    8.00000  33.3%     -    0s
+H    0     0                       9.0000000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   31    9.00000    8.00000  11.1%     -    0s
+     0     0 infeasible    0         9.00000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (575 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 9 12 15 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m23.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m24.lp
+Reading time = 0.00 seconds
+: 47 rows, 272 columns, 558 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 47 rows, 272 columns and 558 nonzeros (Min)
+Model fingerprint: 0xd8228e2e
+Model has 16 linear objective coefficients
+Variable types: 0 continuous, 272 integer (272 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 16.0000000
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 45 rows, 270 columns, 552 nonzeros
+Variable types: 0 continuous, 270 integer (270 binary)
+
+Root relaxation: objective 6.947368e+00, 82 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.94737    0    6   16.00000    6.94737  56.6%     -    0s
+     0     0    7.00000    0    2   16.00000    7.00000  56.2%     -    0s
+H    0     0                      11.0000000    7.00000  36.4%     -    0s
+H    0     0                       8.0000000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    6    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    8    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    7    8.00000    7.00000  12.5%     -    0s
+     0     0 infeasible    0         8.00000    8.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 3
+  Cover: 6
+  Clique: 1
+  MIR: 4
+  Knapsack: 1
+  StrongCG: 4
+  RLT: 3
+
+Explored 1 nodes (285 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 8 11 16 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m24.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m25.lp
+Reading time = 0.00 seconds
+: 67 rows, 306 columns, 678 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 67 rows, 306 columns and 678 nonzeros (Min)
+Model fingerprint: 0x1615b63b
+Model has 17 linear objective coefficients
+Variable types: 0 continuous, 306 integer (306 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 12.0000000
+Presolve removed 17 rows and 92 columns
+Presolve time: 0.00s
+Presolved: 50 rows, 214 columns, 542 nonzeros
+Variable types: 0 continuous, 214 integer (214 binary)
+
+Root relaxation: objective 8.311111e+00, 87 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    8.31111    0   12   12.00000    8.31111  30.7%     -    0s
+     0     0    9.00000    0    6   12.00000    9.00000  25.0%     -    0s
+H    0     0                       9.0000000    9.00000  0.00%     -    0s
+     0     0    9.00000    0    6    9.00000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (155 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 9 12 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m25.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m26.lp
+Reading time = 0.00 seconds
+: 89 rows, 342 columns, 808 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 89 rows, 342 columns and 808 nonzeros (Min)
+Model fingerprint: 0xa39fc893
+Model has 18 linear objective coefficients
+Variable types: 0 continuous, 342 integer (342 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 16.0000000
+Presolve removed 10 rows and 40 columns
+Presolve time: 0.00s
+Presolved: 79 rows, 302 columns, 852 nonzeros
+Variable types: 0 continuous, 302 integer (302 binary)
+
+Root relaxation: objective 1.072727e+01, 108 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0   10.72727    0   19   16.00000   10.72727  33.0%     -    0s
+     0     0   11.00000    0    9   16.00000   11.00000  31.2%     -    0s
+H    0     0                      13.0000000   11.00000  15.4%     -    0s
+H    0     0                      12.0000000   11.00000  8.33%     -    0s
+H    0     0                      11.0000000   11.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 4
+  Cover: 3
+  Clique: 2
+  MIR: 3
+  StrongCG: 2
+  GUB cover: 1
+  Zero half: 1
+  RLT: 1
+
+Explored 1 nodes (224 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 11 12 13 16 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.100000000000e+01, best bound 1.100000000000e+01, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m26.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m27.lp
+Reading time = 0.00 seconds
+: 59 rows, 110 columns, 358 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 59 rows, 110 columns and 358 nonzeros (Min)
+Model fingerprint: 0x3fa8a36b
+Model has 10 linear objective coefficients
+Variable types: 0 continuous, 110 integer (110 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 6.0000000
+Presolve removed 22 rows and 46 columns
+Presolve time: 0.00s
+Presolved: 37 rows, 64 columns, 214 nonzeros
+Variable types: 0 continuous, 64 integer (64 binary)
+
+Root relaxation: objective 5.000000e+00, 45 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       5.0000000    5.00000  0.00%     -    0s
+     0     0    5.00000    0   23    5.00000    5.00000  0.00%     -    0s
+
+Explored 1 nodes (45 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 5 6 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 5.000000000000e+00, best bound 5.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m27.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m28.lp
+Reading time = 0.00 seconds
+: 76 rows, 132 columns, 504 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 76 rows, 132 columns and 504 nonzeros (Min)
+Model fingerprint: 0x433cd628
+Model has 11 linear objective coefficients
+Variable types: 0 continuous, 132 integer (132 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 11.0000000
+Presolve removed 13 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 63 rows, 130 columns, 481 nonzeros
+Variable types: 0 continuous, 130 integer (130 binary)
+
+Root relaxation: objective 6.000000e+00, 102 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+H    0     0                       6.0000000    6.00000  0.00%     -    0s
+     0     0    6.00000    0   18    6.00000    6.00000  0.00%     -    0s
+
+Explored 1 nodes (102 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 6 11 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 6.000000000000e+00, best bound 6.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m28.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m29.lp
+Reading time = 0.00 seconds
+: 95 rows, 156 columns, 622 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 95 rows, 156 columns and 622 nonzeros (Min)
+Model fingerprint: 0xc28c6c11
+Model has 12 linear objective coefficients
+Variable types: 0 continuous, 156 integer (156 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 12.0000000
+Presolve removed 26 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 69 rows, 154 columns, 562 nonzeros
+Variable types: 0 continuous, 154 integer (154 binary)
+
+Root relaxation: objective 7.000000e+00, 75 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.00000    0    3   12.00000    7.00000  41.7%     -    0s
+H    0     0                       9.0000000    7.00000  22.2%     -    0s
+H    0     0                       8.0000000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   38    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   19    8.00000    7.00000  12.5%     -    0s
+     0     0 infeasible    0         8.00000    8.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 11
+  Cover: 9
+  Clique: 5
+  MIR: 8
+  Knapsack: 1
+  StrongCG: 8
+  GUB cover: 2
+  Zero half: 1
+
+Explored 1 nodes (210 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 8 9 12 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m29.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m30.lp
+Reading time = 0.00 seconds
+: 38 rows, 182 columns, 375 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 38 rows, 182 columns and 375 nonzeros (Min)
+Model fingerprint: 0xa0a35eb8
+Model has 13 linear objective coefficients
+Variable types: 0 continuous, 182 integer (182 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 10.0000000
+Presolve removed 8 rows and 44 columns
+Presolve time: 0.00s
+Presolved: 30 rows, 138 columns, 282 nonzeros
+Variable types: 0 continuous, 138 integer (138 binary)
+
+Root relaxation: objective 6.800000e+00, 45 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.80000    0   17   10.00000    6.80000  32.0%     -    0s
+     0     0    7.00000    0    4   10.00000    7.00000  30.0%     -    0s
+H    0     0                       8.0000000    7.00000  12.5%     -    0s
+H    0     0                       7.0000000    7.00000  0.00%     -    0s
+     0     0    7.00000    0    4    7.00000    7.00000  0.00%     -    0s
+
+Explored 1 nodes (95 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 7 8 10 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 7.000000000000e+00, best bound 7.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m30.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m31.lp
+Reading time = 0.00 seconds
+: 55 rows, 210 columns, 474 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 55 rows, 210 columns and 474 nonzeros (Min)
+Model fingerprint: 0xafc52ee7
+Model has 14 linear objective coefficients
+Variable types: 0 continuous, 210 integer (210 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 9.0000000
+Presolve removed 17 rows and 77 columns
+Presolve time: 0.00s
+Presolved: 38 rows, 133 columns, 314 nonzeros
+Variable types: 0 continuous, 133 integer (133 binary)
+
+Root relaxation: objective 6.333333e+00, 50 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.33333    0    4    9.00000    6.33333  29.6%     -    0s
+     0     0    7.00000    0    3    9.00000    7.00000  22.2%     -    0s
+H    0     0                       7.0000000    7.00000  0.00%     -    0s
+     0     0    7.00000    0    3    7.00000    7.00000  0.00%     -    0s
+
+Explored 1 nodes (93 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 7 9 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 7.000000000000e+00, best bound 7.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m31.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m32.lp
+Reading time = 0.00 seconds
+: 74 rows, 240 columns, 598 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 74 rows, 240 columns and 598 nonzeros (Min)
+Model fingerprint: 0x2b2f6a8c
+Model has 15 linear objective coefficients
+Variable types: 0 continuous, 240 integer (240 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 13.0000000
+Presolve removed 23 rows and 34 columns
+Presolve time: 0.00s
+Presolved: 51 rows, 206 columns, 523 nonzeros
+Variable types: 0 continuous, 206 integer (206 binary)
+
+Root relaxation: objective 7.500000e+00, 75 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.50000    0   15   13.00000    7.50000  42.3%     -    0s
+     0     0    8.00000    0    5   13.00000    8.00000  38.5%     -    0s
+H    0     0                       9.0000000    8.00000  11.1%     -    0s
+H    0     0                       8.0000000    8.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 4
+  Cover: 4
+  MIR: 2
+  StrongCG: 3
+  Zero half: 2
+
+Explored 1 nodes (155 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 8 9 13 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m32.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m33.lp
+Reading time = 0.00 seconds
+: 95 rows, 272 columns, 782 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 95 rows, 272 columns and 782 nonzeros (Min)
+Model fingerprint: 0x524fd51b
+Model has 16 linear objective coefficients
+Variable types: 0 continuous, 272 integer (272 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 16.0000000
+Presolve removed 18 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 77 rows, 270 columns, 964 nonzeros
+Variable types: 0 continuous, 270 integer (270 binary)
+
+Root relaxation: objective 1.214634e+01, 97 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0   12.14634    0   18   16.00000   12.14634  24.1%     -    0s
+     0     0   13.00000    0    4   16.00000   13.00000  18.8%     -    0s
+H    0     0                      13.0000000   13.00000  0.00%     -    0s
+     0     0   13.00000    0    4   13.00000   13.00000  0.00%     -    0s
+
+Explored 1 nodes (200 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 13 16 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.300000000000e+01, best bound 1.300000000000e+01, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m33.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:42 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m34.lp
+Reading time = 0.00 seconds
+: 118 rows, 306 columns, 1001 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 118 rows, 306 columns and 1001 nonzeros (Min)
+Model fingerprint: 0xa5760806
+Model has 17 linear objective coefficients
+Variable types: 0 continuous, 306 integer (306 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 5e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 15.0000000
+Presolve removed 29 rows and 38 columns
+Presolve time: 0.00s
+Presolved: 89 rows, 268 columns, 841 nonzeros
+Variable types: 0 continuous, 268 integer (268 binary)
+
+Root relaxation: objective 6.937500e+00, 116 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.93750    0   37   15.00000    6.93750  53.8%     -    0s
+     0     0    7.00000    0   16   15.00000    7.00000  53.3%     -    0s
+H    0     0                      12.0000000    7.00000  41.7%     -    0s
+H    0     0                       9.0000000    7.00000  22.2%     -    0s
+     0     0    7.00000    0   26    9.00000    7.00000  22.2%     -    0s
+H    0     0                       8.0000000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    9    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   32    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   15    8.00000    7.00000  12.5%     -    0s
+
+Cutting planes:
+  Cover: 2
+  MIR: 2
+  Knapsack: 1
+  StrongCG: 1
+  Zero half: 1
+
+Explored 1 nodes (540 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 8 9 12 15 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m34.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:43 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m35.lp
+Reading time = 0.00 seconds
+: 143 rows, 342 columns, 970 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 143 rows, 342 columns and 970 nonzeros (Min)
+Model fingerprint: 0x89d6b9b1
+Model has 18 linear objective coefficients
+Variable types: 0 continuous, 342 integer (342 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 17.0000000
+Presolve removed 26 rows and 21 columns
+Presolve time: 0.00s
+Presolved: 117 rows, 321 columns, 1242 nonzeros
+Variable types: 0 continuous, 321 integer (321 binary)
+
+Root relaxation: objective 1.072000e+01, 171 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0   10.72000    0   39   17.00000   10.72000  36.9%     -    0s
+     0     0   11.00000    0    7   17.00000   11.00000  35.3%     -    0s
+H    0     0                      12.0000000   11.00000  8.33%     -    0s
+     0     0   11.00000    0   17   12.00000   11.00000  8.33%     -    0s
+     0     0   11.00000    0    2   12.00000   11.00000  8.33%     -    0s
+     0     0   11.00000    0    4   12.00000   11.00000  8.33%     -    0s
+     0     0 infeasible    0        12.00000   12.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 2
+  Cover: 2
+  MIR: 2
+  Knapsack: 2
+  StrongCG: 2
+
+Explored 1 nodes (482 simplex iterations) in 0.01 seconds (0.02 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 12 17 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.200000000000e+01, best bound 1.200000000000e+01, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m35.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:43 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m36.lp
+Reading time = 0.00 seconds
+: 29 rows, 110 columns, 228 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 29 rows, 110 columns and 228 nonzeros (Min)
+Model fingerprint: 0x676bc661
+Model has 10 linear objective coefficients
+Variable types: 0 continuous, 110 integer (110 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 9.0000000
+Presolve removed 4 rows and 13 columns
+Presolve time: 0.00s
+Presolved: 25 rows, 97 columns, 199 nonzeros
+Variable types: 0 continuous, 97 integer (97 binary)
+
+Root relaxation: objective 4.000000e+00, 45 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    4.00000    0    4    9.00000    4.00000  55.6%     -    0s
+H    0     0                       5.0000000    4.00000  20.0%     -    0s
+     0     0    4.00000    0   10    5.00000    4.00000  20.0%     -    0s
+
+Cutting planes:
+  Cover: 3
+  Mod-K: 1
+
+Explored 1 nodes (77 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 5 9 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 5.000000000000e+00, best bound 5.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m36.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:43 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m37.lp
+Reading time = 0.00 seconds
+: 43 rows, 132 columns, 317 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 43 rows, 132 columns and 317 nonzeros (Min)
+Model fingerprint: 0x17bb16f7
+Model has 11 linear objective coefficients
+Variable types: 0 continuous, 132 integer (132 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 4e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 11.0000000
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 41 rows, 130 columns, 331 nonzeros
+Variable types: 0 continuous, 130 integer (130 binary)
+
+Root relaxation: objective 6.948718e+00, 56 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.94872    0   13   11.00000    6.94872  36.8%     -    0s
+     0     0    7.00000    0    6   11.00000    7.00000  36.4%     -    0s
+H    0     0                       8.0000000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   10    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    9    8.00000    7.00000  12.5%     -    0s
+     0     0 infeasible    0         8.00000    8.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 7
+  Cover: 7
+  Clique: 1
+  MIR: 4
+  StrongCG: 4
+  Zero half: 1
+
+Explored 1 nodes (187 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 8 11 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m37.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:43 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m38.lp
+Reading time = 0.00 seconds
+: 59 rows, 156 columns, 430 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 59 rows, 156 columns and 430 nonzeros (Min)
+Model fingerprint: 0x93db4c44
+Model has 12 linear objective coefficients
+Variable types: 0 continuous, 156 integer (156 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 5e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 12.0000000
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 57 rows, 154 columns, 456 nonzeros
+Variable types: 0 continuous, 154 integer (154 binary)
+
+Root relaxation: objective 7.369565e+00, 59 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.36957    0   22   12.00000    7.36957  38.6%     -    0s
+     0     0    8.00000    0    4   12.00000    8.00000  33.3%     -    0s
+H    0     0                       9.0000000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    7    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    5    9.00000    8.00000  11.1%     -    0s
+     0     0 infeasible    0         9.00000    9.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 4
+  Cover: 8
+  MIR: 1
+  StrongCG: 2
+  Zero half: 1
+
+Explored 1 nodes (250 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 9 12 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m38.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:43 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m39.lp
+Reading time = 0.00 seconds
+: 77 rows, 182 columns, 505 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 77 rows, 182 columns and 505 nonzeros (Min)
+Model fingerprint: 0x389eb319
+Model has 13 linear objective coefficients
+Variable types: 0 continuous, 182 integer (182 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 12.0000000
+Presolve removed 7 rows and 16 columns
+Presolve time: 0.00s
+Presolved: 70 rows, 166 columns, 562 nonzeros
+Variable types: 0 continuous, 166 integer (166 binary)
+
+Root relaxation: objective 6.260870e+00, 86 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.26087    0    7   12.00000    6.26087  47.8%     -    0s
+     0     0    7.00000    0    2   12.00000    7.00000  41.7%     -    0s
+H    0     0                       7.0000000    7.00000  0.00%     -    0s
+     0     0    7.00000    0    2    7.00000    7.00000  0.00%     -    0s
+
+Explored 1 nodes (179 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 7 12 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 7.000000000000e+00, best bound 7.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m39.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:55:43 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 60
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m40.lp
+Reading time = 0.00 seconds
+: 97 rows, 210 columns, 600 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  60
+Threads  4
+
+Optimize a model with 97 rows, 210 columns and 600 nonzeros (Min)
+Model fingerprint: 0xd8a9011a
+Model has 14 linear objective coefficients
+Variable types: 0 continuous, 210 integer (210 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 30 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 67 rows, 208 columns, 576 nonzeros
+Variable types: 0 continuous, 208 integer (208 binary)
+Found heuristic solution: objective 14.0000000
+Found heuristic solution: objective 13.0000000
+Found heuristic solution: objective 9.0000000
+Found heuristic solution: objective 8.0000000
+
+Root relaxation: cutoff, 69 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0         8.00000    8.00000  0.00%     -    0s
+
+Explored 1 nodes (69 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 8 9 13 14 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Wrote result file '/private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val/m40.sol'
+
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:00 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m1.lp
+Reading time = 0.00 seconds
+: 113 rows, 380 columns, 986 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 113 rows, 380 columns and 986 nonzeros (Min)
+Model fingerprint: 0xba00063a
+Model has 19 linear objective coefficients
+Variable types: 0 continuous, 380 integer (380 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 15.0000000
+Presolve removed 22 rows and 82 columns
+Presolve time: 0.00s
+Presolved: 91 rows, 298 columns, 766 nonzeros
+Variable types: 0 continuous, 298 integer (298 binary)
+
+Root relaxation: objective 6.410000e+00, 95 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.41000    0   21   15.00000    6.41000  57.3%     -    0s
+     0     0    7.00000    0    2   15.00000    7.00000  53.3%     -    0s
+H    0     0                       7.0000000    7.00000  0.00%     -    0s
+     0     0    7.00000    0    2    7.00000    7.00000  0.00%     -    0s
+
+Explored 1 nodes (192 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 2: 7 15 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 7.000000000000e+00, best bound 7.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:00 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m2.lp
+Reading time = 0.00 seconds
+: 139 rows, 420 columns, 1198 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 139 rows, 420 columns and 1198 nonzeros (Min)
+Model fingerprint: 0x7312c7a9
+Model has 20 linear objective coefficients
+Variable types: 0 continuous, 420 integer (420 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 137 rows, 418 columns, 1184 nonzeros
+Variable types: 0 continuous, 418 integer (418 binary)
+Found heuristic solution: objective 20.0000000
+Found heuristic solution: objective 19.0000000
+Found heuristic solution: objective 9.0000000
+Found heuristic solution: objective 8.0000000
+
+Root relaxation: cutoff, 150 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0         8.00000    8.00000  0.00%     -    0s
+
+Explored 1 nodes (150 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 8 9 19 20 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:00 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m3.lp
+Reading time = 0.00 seconds
+: 167 rows, 462 columns, 1405 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 167 rows, 462 columns and 1405 nonzeros (Min)
+Model fingerprint: 0xd1106c03
+Model has 21 linear objective coefficients
+Variable types: 0 continuous, 462 integer (462 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 165 rows, 460 columns, 1389 nonzeros
+Variable types: 0 continuous, 460 integer (460 binary)
+Found heuristic solution: objective 21.0000000
+Found heuristic solution: objective 20.0000000
+Found heuristic solution: objective 9.0000000
+
+Root relaxation: objective 7.290000e+00, 146 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.29000    0   24    9.00000    7.29000  19.0%     -    0s
+     0     0    8.00000    0    9    9.00000    8.00000  11.1%     -    0s
+H    0     0                       8.0000000    8.00000  0.00%     -    0s
+     0     0    8.00000    0    9    8.00000    8.00000  0.00%     -    0s
+
+Explored 1 nodes (333 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 8 9 20 21 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:00 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m4.lp
+Reading time = 0.00 seconds
+: 197 rows, 506 columns, 1516 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 197 rows, 506 columns and 1516 nonzeros (Min)
+Model fingerprint: 0x5ba20ebb
+Model has 22 linear objective coefficients
+Variable types: 0 continuous, 506 integer (506 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 195 rows, 504 columns, 1498 nonzeros
+Variable types: 0 continuous, 504 integer (504 binary)
+Found heuristic solution: objective 22.0000000
+Found heuristic solution: objective 21.0000000
+Found heuristic solution: objective 8.0000000
+
+Root relaxation: objective 6.930000e+00, 197 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.93000    0    9    8.00000    6.93000  13.4%     -    0s
+     0     0    7.00000    0    4    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   10    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    8    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   15    8.00000    7.00000  12.5%     -    0s
+H    0     0                       7.0000000    7.00000  0.00%     -    0s
+     0     0    7.00000    0   18    7.00000    7.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 5
+  Cover: 6
+  MIR: 3
+  Knapsack: 1
+  StrongCG: 4
+  RLT: 3
+
+Explored 1 nodes (561 simplex iterations) in 0.01 seconds (0.02 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 7 8 21 22 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 7.000000000000e+00, best bound 7.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:00 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m5.lp
+Reading time = 0.00 seconds
+: 229 rows, 552 columns, 1792 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 229 rows, 552 columns and 1792 nonzeros (Min)
+Model fingerprint: 0x95f4bb5c
+Model has 23 linear objective coefficients
+Variable types: 0 continuous, 552 integer (552 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 25 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 204 rows, 550 columns, 1705 nonzeros
+Variable types: 0 continuous, 550 integer (550 binary)
+Found heuristic solution: objective 23.0000000
+Found heuristic solution: objective 22.0000000
+Found heuristic solution: objective 10.0000000
+
+Root relaxation: objective 8.700000e+00, 233 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    8.70000    0   70   10.00000    8.70000  13.0%     -    0s
+     0     0    9.00000    0    7   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0    7   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0    5   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   16   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   12   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   15   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   13   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0    8   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   14   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0    9   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0    9   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0    8   10.00000    9.00000  10.0%     -    0s
+H    0     0                       9.0000000    9.00000  0.00%     -    0s
+     0     0    9.00000    0    8    9.00000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (1112 simplex iterations) in 0.04 seconds (0.04 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 9 10 22 23 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:00 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m6.lp
+Reading time = 0.00 seconds
+: 263 rows, 600 columns, 2014 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 263 rows, 600 columns and 2014 nonzeros (Min)
+Model fingerprint: 0xc6715df3
+Model has 24 linear objective coefficients
+Variable types: 0 continuous, 600 integer (600 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 261 rows, 598 columns, 2016 nonzeros
+Variable types: 0 continuous, 598 integer (598 binary)
+Found heuristic solution: objective 24.0000000
+Found heuristic solution: objective 23.0000000
+Found heuristic solution: objective 10.0000000
+Found heuristic solution: objective 9.0000000
+
+Root relaxation: cutoff, 238 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0         9.00000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (238 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 9 10 23 24 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:00 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m7.lp
+Reading time = 0.00 seconds
+: 299 rows, 650 columns, 2198 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 299 rows, 650 columns and 2198 nonzeros (Min)
+Model fingerprint: 0xd3b2734f
+Model has 25 linear objective coefficients
+Variable types: 0 continuous, 650 integer (650 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 24.0000000
+Presolve removed 37 rows and 28 columns
+Presolve time: 0.01s
+Presolved: 262 rows, 622 columns, 2040 nonzeros
+Variable types: 0 continuous, 622 integer (622 binary)
+
+Root relaxation: objective 7.760000e+00, 237 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.76000    0   82   24.00000    7.76000  67.7%     -    0s
+     0     0    8.00000    0    9   24.00000    8.00000  66.7%     -    0s
+H    0     0                      20.0000000    8.00000  60.0%     -    0s
+H    0     0                       9.0000000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   12    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    7    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    9    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   16    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    5    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   14    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   13    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   13    9.00000    8.00000  11.1%     -    0s
+H    0     0                       8.0000000    8.00000  0.00%     -    0s
+     0     0    8.00000    0   24    8.00000    8.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 1
+  Cover: 6
+  MIR: 8
+  Knapsack: 3
+  StrongCG: 5
+  GUB cover: 1
+  RLT: 3
+
+Explored 1 nodes (1203 simplex iterations) in 0.03 seconds (0.04 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 8 9 20 24 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:01 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m8.lp
+Reading time = 0.00 seconds
+: 129 rows, 702 columns, 1610 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 129 rows, 702 columns and 1610 nonzeros (Min)
+Model fingerprint: 0x9ff5eaee
+Model has 26 linear objective coefficients
+Variable types: 0 continuous, 702 integer (702 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.01s
+Presolved: 127 rows, 700 columns, 1600 nonzeros
+Variable types: 0 continuous, 700 integer (700 binary)
+Found heuristic solution: objective 26.0000000
+Found heuristic solution: objective 25.0000000
+Found heuristic solution: objective 10.0000000
+
+Root relaxation: objective 8.530000e+00, 168 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    8.53000    0   35   10.00000    8.53000  14.7%     -    0s
+     0     0    9.00000    0    3   10.00000    9.00000  10.0%     -    0s
+H    0     0                       9.0000000    9.00000  0.00%     -    0s
+     0     0    9.00000    0    3    9.00000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (537 simplex iterations) in 0.02 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 9 10 25 26 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:01 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m9.lp
+Reading time = 0.00 seconds
+: 161 rows, 756 columns, 1888 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 161 rows, 756 columns and 1888 nonzeros (Min)
+Model fingerprint: 0x30bb44f2
+Model has 27 linear objective coefficients
+Variable types: 0 continuous, 756 integer (756 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 159 rows, 754 columns, 1876 nonzeros
+Variable types: 0 continuous, 754 integer (754 binary)
+Found heuristic solution: objective 27.0000000
+Found heuristic solution: objective 26.0000000
+Found heuristic solution: objective 11.0000000
+
+Root relaxation: objective 9.420000e+00, 214 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    9.42000    0   74   11.00000    9.42000  14.4%     -    0s
+     0     0   10.00000    0    8   11.00000   10.00000  9.09%     -    0s
+H    0     0                      10.0000000   10.00000  0.00%     -    0s
+     0     0   10.00000    0    8   10.00000   10.00000  0.00%     -    0s
+
+Explored 1 nodes (525 simplex iterations) in 0.01 seconds (0.02 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 10 11 26 27 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.000000000000e+01, best bound 1.000000000000e+01, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:01 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m10.lp
+Reading time = 0.00 seconds
+: 125 rows, 342 columns, 1006 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 125 rows, 342 columns and 1006 nonzeros (Min)
+Model fingerprint: 0xd6700742
+Model has 18 linear objective coefficients
+Variable types: 0 continuous, 342 integer (342 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 20 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 105 rows, 340 columns, 940 nonzeros
+Variable types: 0 continuous, 340 integer (340 binary)
+Found heuristic solution: objective 18.0000000
+Found heuristic solution: objective 17.0000000
+Found heuristic solution: objective 7.0000000
+
+Root relaxation: cutoff, 131 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0         7.00000    7.00000  0.00%     -    0s
+
+Explored 1 nodes (131 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 7 17 18 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 7.000000000000e+00, best bound 7.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:01 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m11.lp
+Reading time = 0.00 seconds
+: 151 rows, 380 columns, 1157 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 151 rows, 380 columns and 1157 nonzeros (Min)
+Model fingerprint: 0x7e6ff434
+Model has 19 linear objective coefficients
+Variable types: 0 continuous, 380 integer (380 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 14.0000000
+Presolve removed 51 rows and 102 columns
+Presolve time: 0.00s
+Presolved: 100 rows, 278 columns, 796 nonzeros
+Variable types: 0 continuous, 278 integer (278 binary)
+
+Root relaxation: objective 7.570000e+00, 110 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.57000    0   19   14.00000    7.57000  45.9%     -    0s
+     0     0    8.00000    0    8   14.00000    8.00000  42.9%     -    0s
+H    0     0                      10.0000000    8.00000  20.0%     -    0s
+H    0     0                       9.0000000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   14    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    9    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    7    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   17    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   13    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   13    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   13    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    7    9.00000    8.00000  11.1%     -    0s
+     0     0 infeasible    0         9.00000    9.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 3
+  Cover: 5
+  MIR: 2
+  Knapsack: 4
+  StrongCG: 2
+  Zero half: 1
+  RLT: 4
+
+Explored 1 nodes (612 simplex iterations) in 0.02 seconds (0.02 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 9 10 14 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:01 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m12.lp
+Reading time = 0.00 seconds
+: 179 rows, 420 columns, 1278 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 179 rows, 420 columns and 1278 nonzeros (Min)
+Model fingerprint: 0x1562f262
+Model has 20 linear objective coefficients
+Variable types: 0 continuous, 420 integer (420 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 177 rows, 418 columns, 1260 nonzeros
+Variable types: 0 continuous, 418 integer (418 binary)
+Found heuristic solution: objective 20.0000000
+Found heuristic solution: objective 19.0000000
+Found heuristic solution: objective 8.0000000
+
+Root relaxation: objective 6.940000e+00, 169 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.94000    0   17    8.00000    6.94000  13.3%     -    0s
+     0     0    7.00000    0    6    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   17    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    4    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    8    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   12    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   20    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    9    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   17    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   19    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   12    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   12    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    5    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   17    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    4    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   17    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   18    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    4    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   18    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   18    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   11    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   11    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   11    8.00000    7.00000  12.5%     -    0s
+     0     2    7.00000    0   11    8.00000    7.00000  12.5%     -    0s
+
+Cutting planes:
+  Gomory: 1
+  Cover: 35
+  MIR: 17
+  Knapsack: 11
+  StrongCG: 14
+  GUB cover: 4
+  Inf proof: 1
+  Zero half: 1
+  RLT: 3
+
+Explored 127 nodes (4096 simplex iterations) in 0.06 seconds (0.06 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 8 19 20 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:01 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m13.lp
+Reading time = 0.00 seconds
+: 209 rows, 462 columns, 1552 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 209 rows, 462 columns and 1552 nonzeros (Min)
+Model fingerprint: 0x691db4c3
+Model has 21 linear objective coefficients
+Variable types: 0 continuous, 462 integer (462 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.01s
+Presolved: 207 rows, 460 columns, 1532 nonzeros
+Variable types: 0 continuous, 460 integer (460 binary)
+Found heuristic solution: objective 21.0000000
+Found heuristic solution: objective 20.0000000
+Found heuristic solution: objective 9.0000000
+Found heuristic solution: objective 8.0000000
+
+Root relaxation: cutoff, 181 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0         8.00000    8.00000  0.00%     -    0s
+
+Explored 1 nodes (181 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 8 9 20 21 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:02 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m14.lp
+Reading time = 0.00 seconds
+: 241 rows, 506 columns, 1736 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 241 rows, 506 columns and 1736 nonzeros (Min)
+Model fingerprint: 0xf858f011
+Model has 22 linear objective coefficients
+Variable types: 0 continuous, 506 integer (506 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 239 rows, 504 columns, 1714 nonzeros
+Variable types: 0 continuous, 504 integer (504 binary)
+Found heuristic solution: objective 22.0000000
+Found heuristic solution: objective 21.0000000
+Found heuristic solution: objective 10.0000000
+Found heuristic solution: objective 9.0000000
+
+Root relaxation: objective 7.850000e+00, 158 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.85000    0   28    9.00000    7.85000  12.8%     -    0s
+     0     0    8.00000    0   14    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    7    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    7    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   14    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   24    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   12    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   25    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   25    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    8    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    8    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   14    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   23    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   20    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   18    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   15    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   19    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+     0     2    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+
+Cutting planes:
+  Gomory: 2
+  Cover: 71
+  Clique: 1
+  MIR: 20
+  Knapsack: 8
+  StrongCG: 17
+  GUB cover: 14
+  Inf proof: 1
+  Zero half: 1
+  RLT: 2
+
+Explored 450 nodes (14839 simplex iterations) in 0.12 seconds (0.16 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 9 10 21 22 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:02 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m15.lp
+Reading time = 0.00 seconds
+: 275 rows, 552 columns, 1999 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 275 rows, 552 columns and 1999 nonzeros (Min)
+Model fingerprint: 0xffb5ec0b
+Model has 23 linear objective coefficients
+Variable types: 0 continuous, 552 integer (552 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.01s
+Presolved: 273 rows, 550 columns, 1975 nonzeros
+Variable types: 0 continuous, 550 integer (550 binary)
+Found heuristic solution: objective 23.0000000
+Found heuristic solution: objective 22.0000000
+Found heuristic solution: objective 9.0000000
+Found heuristic solution: objective 8.0000000
+
+Root relaxation: cutoff, 241 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0         8.00000    8.00000  0.00%     -    0s
+
+Explored 1 nodes (241 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 8 9 22 23 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:02 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m16.lp
+Reading time = 0.00 seconds
+: 119 rows, 600 columns, 1462 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 119 rows, 600 columns and 1462 nonzeros (Min)
+Model fingerprint: 0xa195c04f
+Model has 24 linear objective coefficients
+Variable types: 0 continuous, 600 integer (600 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 117 rows, 598 columns, 1452 nonzeros
+Variable types: 0 continuous, 598 integer (598 binary)
+Found heuristic solution: objective 24.0000000
+Found heuristic solution: objective 23.0000000
+Found heuristic solution: objective 9.0000000
+
+Root relaxation: objective 7.980000e+00, 205 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.98000    0   59    9.00000    7.98000  11.3%     -    0s
+     0     0    8.00000    0   12    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   23    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    9    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   18    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   17    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   22    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   10    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   10    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   10    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   18    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   22    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   17    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   15    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   26    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   14    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   14    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   13    9.00000    8.00000  11.1%     -    0s
+     0     2    8.00000    0   12    9.00000    8.00000  11.1%     -    0s
+H   79    51                       8.0000000    8.00000  0.00%  17.4    0s
+
+Cutting planes:
+  Gomory: 9
+  Lift-and-project: 1
+  Cover: 56
+  Clique: 2
+  MIR: 20
+  Knapsack: 5
+  StrongCG: 15
+  GUB cover: 5
+  Zero half: 4
+  RLT: 3
+
+Explored 215 nodes (4104 simplex iterations) in 0.07 seconds (0.07 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 8 9 23 24 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:02 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m17.lp
+Reading time = 0.00 seconds
+: 149 rows, 650 columns, 1598 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 149 rows, 650 columns and 1598 nonzeros (Min)
+Model fingerprint: 0xe2e49c7d
+Model has 25 linear objective coefficients
+Variable types: 0 continuous, 650 integer (650 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 147 rows, 648 columns, 1586 nonzeros
+Variable types: 0 continuous, 648 integer (648 binary)
+Found heuristic solution: objective 25.0000000
+Found heuristic solution: objective 24.0000000
+Found heuristic solution: objective 11.0000000
+Found heuristic solution: objective 10.0000000
+
+Root relaxation: objective 8.960000e+00, 178 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    8.96000    0   22   10.00000    8.96000  10.4%     -    0s
+     0     0    9.00000    0   16   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   16   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   12   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   16   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   26   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   26   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   14   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   14   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   14   10.00000    9.00000  10.0%     -    0s
+     0     2    9.00000    0   14   10.00000    9.00000  10.0%     -    0s
+
+Cutting planes:
+  Gomory: 1
+  Cover: 14
+  MIR: 8
+  Knapsack: 2
+  StrongCG: 5
+  Flow cover: 3
+  GUB cover: 2
+  Inf proof: 9
+  Zero half: 1
+  RLT: 1
+  Relax-and-lift: 1
+
+Explored 39883 nodes (539579 simplex iterations) in 4.02 seconds (8.31 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 10 11 24 25 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.000000000000e+01, best bound 1.000000000000e+01, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:06 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m18.lp
+Reading time = 0.00 seconds
+: 181 rows, 702 columns, 1844 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 181 rows, 702 columns and 1844 nonzeros (Min)
+Model fingerprint: 0xc8124b46
+Model has 26 linear objective coefficients
+Variable types: 0 continuous, 702 integer (702 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 179 rows, 700 columns, 1830 nonzeros
+Variable types: 0 continuous, 700 integer (700 binary)
+Found heuristic solution: objective 26.0000000
+Found heuristic solution: objective 25.0000000
+Found heuristic solution: objective 10.0000000
+
+Root relaxation: objective 8.830000e+00, 243 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    8.83000    0   79   10.00000    8.83000  11.7%     -    0s
+     0     0    9.00000    0    9   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   17   10.00000    9.00000  10.0%     -    0s
+H    0     0                       9.0000000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (654 simplex iterations) in 0.02 seconds (0.03 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 9 10 25 26 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:06 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m19.lp
+Reading time = 0.00 seconds
+: 215 rows, 756 columns, 1996 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 215 rows, 756 columns and 1996 nonzeros (Min)
+Model fingerprint: 0x5082ce21
+Model has 27 linear objective coefficients
+Variable types: 0 continuous, 756 integer (756 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 213 rows, 754 columns, 1980 nonzeros
+Variable types: 0 continuous, 754 integer (754 binary)
+Found heuristic solution: objective 27.0000000
+Found heuristic solution: objective 26.0000000
+Found heuristic solution: objective 10.0000000
+
+Root relaxation: cutoff, 196 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0        10.00000   10.00000  0.00%     -    0s
+
+Explored 1 nodes (196 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 10 26 27 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.000000000000e+01, best bound 1.000000000000e+01, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:06 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m20.lp
+Reading time = 0.00 seconds
+: 161 rows, 342 columns, 1132 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 161 rows, 342 columns and 1132 nonzeros (Min)
+Model fingerprint: 0xd861f847
+Model has 18 linear objective coefficients
+Variable types: 0 continuous, 342 integer (342 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 159 rows, 340 columns, 1114 nonzeros
+Variable types: 0 continuous, 340 integer (340 binary)
+Found heuristic solution: objective 18.0000000
+Found heuristic solution: objective 17.0000000
+Found heuristic solution: objective 9.0000000
+
+Root relaxation: objective 7.450000e+00, 153 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.45000    0   11    9.00000    7.45000  17.2%     -    0s
+     0     0    8.00000    0    4    9.00000    8.00000  11.1%     -    0s
+H    0     0                       8.0000000    8.00000  0.00%     -    0s
+     0     0    8.00000    0    4    8.00000    8.00000  0.00%     -    0s
+
+Explored 1 nodes (377 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 8 9 17 18 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:07 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m21.lp
+Reading time = 0.00 seconds
+: 189 rows, 380 columns, 1290 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 189 rows, 380 columns and 1290 nonzeros (Min)
+Model fingerprint: 0xd5f1ab0e
+Model has 19 linear objective coefficients
+Variable types: 0 continuous, 380 integer (380 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 40 rows and 2 columns
+Presolve time: 0.01s
+Presolved: 149 rows, 378 columns, 1160 nonzeros
+Variable types: 0 continuous, 378 integer (378 binary)
+Found heuristic solution: objective 19.0000000
+Found heuristic solution: objective 18.0000000
+Found heuristic solution: objective 8.0000000
+
+Root relaxation: objective 6.890000e+00, 138 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    6.89000    0   31    8.00000    6.89000  13.9%     -    0s
+     0     0    7.00000    0   10    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   15    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    6    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   11    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   11    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   20    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   13    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   19    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   24    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   13    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   13    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   11    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0    8    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   18    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   27    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   28    8.00000    7.00000  12.5%     -    0s
+     0     0    7.00000    0   25    8.00000    7.00000  12.5%     -    0s
+     0     0 infeasible    0         8.00000    8.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 3
+  Cover: 3
+  MIR: 2
+  Knapsack: 2
+  StrongCG: 4
+  GUB cover: 2
+  RLT: 2
+  Relax-and-lift: 1
+
+Explored 1 nodes (1020 simplex iterations) in 0.11 seconds (0.03 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 8 18 19 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:07 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m22.lp
+Reading time = 0.00 seconds
+: 219 rows, 420 columns, 1538 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 219 rows, 420 columns and 1538 nonzeros (Min)
+Model fingerprint: 0xa2068892
+Model has 20 linear objective coefficients
+Variable types: 0 continuous, 420 integer (420 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 22 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 197 rows, 418 columns, 1478 nonzeros
+Variable types: 0 continuous, 418 integer (418 binary)
+Found heuristic solution: objective 20.0000000
+Found heuristic solution: objective 19.0000000
+Found heuristic solution: objective 9.0000000
+
+Root relaxation: objective 7.160000e+00, 134 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.16000    0   35    9.00000    7.16000  20.4%     -    0s
+     0     0    8.00000    0    9    9.00000    8.00000  11.1%     -    0s
+H    0     0                       8.0000000    8.00000  0.00%     -    0s
+     0     0    8.00000    0    9    8.00000    8.00000  0.00%     -    0s
+
+Explored 1 nodes (300 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 8 9 19 20 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:07 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m23.lp
+Reading time = 0.00 seconds
+: 251 rows, 462 columns, 1846 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 251 rows, 462 columns and 1846 nonzeros (Min)
+Model fingerprint: 0x1de7ae89
+Model has 21 linear objective coefficients
+Variable types: 0 continuous, 462 integer (462 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 23 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 228 rows, 460 columns, 1761 nonzeros
+Variable types: 0 continuous, 460 integer (460 binary)
+Found heuristic solution: objective 21.0000000
+Found heuristic solution: objective 20.0000000
+Found heuristic solution: objective 9.0000000
+Found heuristic solution: objective 8.0000000
+
+Root relaxation: cutoff, 210 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0         8.00000    8.00000  0.00%     -    0s
+
+Explored 1 nodes (210 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 8 9 20 21 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 8.000000000000e+00, best bound 8.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:07 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m24.lp
+Reading time = 0.00 seconds
+: 109 rows, 506 columns, 1186 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 109 rows, 506 columns and 1186 nonzeros (Min)
+Model fingerprint: 0x4c893632
+Model has 22 linear objective coefficients
+Variable types: 0 continuous, 506 integer (506 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 107 rows, 504 columns, 1176 nonzeros
+Variable types: 0 continuous, 504 integer (504 binary)
+Found heuristic solution: objective 22.0000000
+Found heuristic solution: objective 21.0000000
+Found heuristic solution: objective 9.0000000
+
+Root relaxation: objective 7.730000e+00, 148 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    7.73000    0   45    9.00000    7.73000  14.1%     -    0s
+     0     0    8.00000    0   10    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0    7    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   11    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   14    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   19    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   15    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   10    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   10    9.00000    8.00000  11.1%     -    0s
+     0     0    8.00000    0   10    9.00000    8.00000  11.1%     -    0s
+     0     2    8.00000    0    7    9.00000    8.00000  11.1%     -    0s
+
+Cutting planes:
+  Gomory: 4
+  Cover: 10
+  Clique: 1
+  MIR: 10
+  Knapsack: 4
+  StrongCG: 7
+  GUB cover: 1
+  RLT: 4
+
+Explored 7 nodes (982 simplex iterations) in 0.04 seconds (0.03 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 9 21 22 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:07 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m25.lp
+Reading time = 0.00 seconds
+: 137 rows, 552 columns, 1378 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 137 rows, 552 columns and 1378 nonzeros (Min)
+Model fingerprint: 0x5f1c3c60
+Model has 23 linear objective coefficients
+Variable types: 0 continuous, 552 integer (552 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 135 rows, 550 columns, 1366 nonzeros
+Variable types: 0 continuous, 550 integer (550 binary)
+Found heuristic solution: objective 23.0000000
+Found heuristic solution: objective 22.0000000
+Found heuristic solution: objective 10.0000000
+Found heuristic solution: objective 9.0000000
+
+Root relaxation: cutoff, 174 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0         9.00000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (174 simplex iterations) in 0.00 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 9 10 22 23 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:07 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m26.lp
+Reading time = 0.00 seconds
+: 167 rows, 600 columns, 1678 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 167 rows, 600 columns and 1678 nonzeros (Min)
+Model fingerprint: 0x3ebdaa92
+Model has 24 linear objective coefficients
+Variable types: 0 continuous, 600 integer (600 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 165 rows, 598 columns, 1664 nonzeros
+Variable types: 0 continuous, 598 integer (598 binary)
+Found heuristic solution: objective 24.0000000
+Found heuristic solution: objective 23.0000000
+Found heuristic solution: objective 10.0000000
+
+Root relaxation: objective 8.670000e+00, 167 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    8.67000    0   42   10.00000    8.67000  13.3%     -    0s
+     0     0    9.00000    0   10   10.00000    9.00000  10.0%     -    0s
+     0     0    9.00000    0   22   10.00000    9.00000  10.0%     -    0s
+H    0     0                       9.0000000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (464 simplex iterations) in 0.02 seconds (0.02 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 9 10 23 24 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:07 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m27.lp
+Reading time = 0.00 seconds
+: 199 rows, 650 columns, 1823 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 199 rows, 650 columns and 1823 nonzeros (Min)
+Model fingerprint: 0xf7fb3eef
+Model has 25 linear objective coefficients
+Variable types: 0 continuous, 650 integer (650 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 197 rows, 648 columns, 1807 nonzeros
+Variable types: 0 continuous, 648 integer (648 binary)
+Found heuristic solution: objective 25.0000000
+Found heuristic solution: objective 24.0000000
+Found heuristic solution: objective 10.0000000
+Found heuristic solution: objective 9.0000000
+
+Root relaxation: cutoff, 214 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0         9.00000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (214 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 9 10 24 25 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:08 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m28.lp
+Reading time = 0.00 seconds
+: 233 rows, 702 columns, 1974 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 233 rows, 702 columns and 1974 nonzeros (Min)
+Model fingerprint: 0x8aa27928
+Model has 26 linear objective coefficients
+Variable types: 0 continuous, 702 integer (702 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2 rows and 2 columns
+Presolve time: 0.01s
+Presolved: 231 rows, 700 columns, 1956 nonzeros
+Variable types: 0 continuous, 700 integer (700 binary)
+Found heuristic solution: objective 26.0000000
+Found heuristic solution: objective 25.0000000
+Found heuristic solution: objective 10.0000000
+Found heuristic solution: objective 9.0000000
+
+Root relaxation: cutoff, 223 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0         9.00000    9.00000  0.00%     -    0s
+
+Explored 1 nodes (223 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 9 10 25 26 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 9.000000000000e+00, best bound 9.000000000000e+00, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:08 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m29.lp
+Reading time = 0.00 seconds
+: 269 rows, 756 columns, 2320 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 269 rows, 756 columns and 2320 nonzeros (Min)
+Model fingerprint: 0xbd36e74b
+Model has 27 linear objective coefficients
+Variable types: 0 continuous, 756 integer (756 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 29 rows and 2 columns
+Presolve time: 0.00s
+Presolved: 240 rows, 754 columns, 2221 nonzeros
+Variable types: 0 continuous, 754 integer (754 binary)
+Found heuristic solution: objective 27.0000000
+Found heuristic solution: objective 26.0000000
+Found heuristic solution: objective 11.0000000
+
+Root relaxation: objective 9.100000e+00, 257 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    9.10000    0   78   11.00000    9.10000  17.3%     -    0s
+     0     0   10.00000    0    8   11.00000   10.00000  9.09%     -    0s
+H    0     0                      10.0000000   10.00000  0.00%     -    0s
+     0     0   10.00000    0    8   10.00000   10.00000  0.00%     -    0s
+
+Explored 1 nodes (663 simplex iterations) in 0.01 seconds (0.02 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 4: 10 11 26 27 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 1.000000000000e+01, best bound 1.000000000000e+01, gap 0.0000%
+
+Gurobi 13.0.3 (mac64[arm], gurobi_cl) logging started Tue Nov 10 16:56:08 2026
+
+Set parameter Username
+Set parameter LicenseID to value 2865620
+Set parameter TimeLimit to value 120
+Set parameter LogFile to value "gurobi.log"
+Set parameter Threads to value 4
+Using license file /Users/erickfreitas/gurobi.lic
+Academic license - for non-commercial use only - expires 2027-09-18
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (mac64[arm] - Darwin 27.0.0 26A434)
+Copyright (c) 2026, Gurobi Optimization, LLC
+
+Read LP format model from file /private/tmp/claude-501/-Users-erickfreitas--claude-spares-spare-nFJ3HL/6d65d3fd-cc9d-43db-91fc-5657ce84e4fd/scratchpad/val2/m30.lp
+Reading time = 0.00 seconds
+: 197 rows, 342 columns, 1276 nonzeros
+
+Using Gurobi shared library /Library/gurobi1303/macos_universal2/lib/libgurobi130.dylib
+
+CPU model: Apple M4
+Thread count: 10 physical cores, 10 logical processors, using up to 4 threads
+
+Non-default parameters:
+TimeLimit  120
+Threads  4
+
+Optimize a model with 197 rows, 342 columns and 1276 nonzeros (Min)
+Model fingerprint: 0x2f82755e
+Model has 18 linear objective coefficients
+Variable types: 0 continuous, 342 integer (342 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 1e+02]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Found heuristic solution: objective 16.0000000
+Presolve removed 22 rows and 40 columns
+Presolve time: 0.00s
+Presolved: 175 rows, 302 columns, 1112 nonzeros
+Variable types: 0 continuous, 302 integer (302 binary)
+
+Root relaxation: objective 5.740000e+00, 161 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0    5.74000    0   13   16.00000    5.74000  64.1%     -    0s
+     0     0    6.00000    0    6   16.00000    6.00000  62.5%     -    0s
+H    0     0                       7.0000000    6.00000  14.3%     -    0s
+H    0     0                       6.0000000    6.00000  0.00%     -    0s
+
+Cutting planes:
+  Gomory: 2
+  Cover: 4
+  MIR: 1
+  Knapsack: 1
+  StrongCG: 1
+  GUB cover: 2
+  RLT: 4
+  Relax-and-lift: 2
+
+Explored 1 nodes (310 simplex iterations) in 0.01 seconds (0.01 work units)
+Thread count was 4 (of 10 available processors)
+
+Solution count 3: 6 7 16 
+
+Optimal solution found (tolerance 1.00e-04)
+Best objective 6.000000000000e+00, best bound 6.000000000000e+00, gap 0.0000%

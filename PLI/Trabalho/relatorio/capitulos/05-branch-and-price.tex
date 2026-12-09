@@ -1,0 +1,337 @@
+\chapter{Branch-and-price com Ryan--Foster}
+\label{cap:bp}
+
+\section{Por que ramificar}
+
+A geração de colunas resolve a \emph{relaxação} de (M). Quando $\ceil{\zlp}$ coincide com
+o valor de uma solução conhecida, acabou (foi o caso do exemplo). Mas é comum sobrar uma
+diferença (\emph{gap}). Na instância \arq{semconf_n120_s1}, por exemplo, a heurística
+encontra 39 recipientes e o PL dá $\zlp=37{,}56$, isto é, $\OPT\ge38$. O PL não decide entre
+38 e 39, e a sua solução ótima é \emph{fracionária}. É preciso \textbf{ramificar}: dividir o
+problema em subproblemas que, juntos, cobrem todas as soluções inteiras, cada um com um PL
+mais ``apertado''.
+
+\section{Por que não ramificar em $x_B$}
+
+O jeito ingênuo seria escolher $x_B$ fracionária e criar os ramos $x_B=0$ e $x_B=1$.
+\begin{itemize}
+  \item \textbf{No ramo $x_B=0$, o pricing gera $B$ de novo.} $B$ continua com custo reduzido
+    negativo para as novas duais, e o pricing não tem como ``saber'' que $B$ é proibido.
+    Proibir um conjunto específico destrói a estrutura de mochila do pricing.
+  \item \textbf{Ramos desbalanceados.} $x_B=1$ fixa um recipiente inteiro (muito
+    restritivo); $x_B=0$ quase não muda nada (há uma infinidade de outros recipientes).
+\end{itemize}
+
+\section{A regra de Ryan--Foster}
+
+A ideia \cite{ryanfoster} é ramificar sobre \textbf{pares de itens}. Para $i\ne j$,
+\[
+  \varphi_{ij}(x)=\sum_{B\in\B:\ i,j\in B}x_B,
+\]
+a ``fração da solução em que $i$ e $j$ estão juntos''. Numa solução inteira, $\varphi_{ij}$
+é 1 (juntos) ou 0 (separados).
+
+\begin{proposicao}[Proposição 7 do enunciado]
+\label[proposicao]{prop:7}
+Se $x^*$ satisfaz $\sum_{B\ni i}x^*_B=1$ para todo $i$, $x^*\ge0$, e $x^*$ é fracionária,
+então existem itens $i\ne j$ com $0<\varphi_{ij}(x^*)<1$.
+\end{proposicao}
+\begin{proof}
+Como $x^*$ é fracionária, existe $B$ com $0<x^*_B<1$. Seja $i\in B$ ($B$ não é vazio). A
+restrição de $i$ é uma igualdade e $x^*_B<1$, logo existe outro $B'\ne B$ com $i\in B'$ e
+$x^*_{B'}>0$. Como $B\ne B'$ e ambos contêm $i$, existe $j\ne i$ em exatamente um deles;
+suponha $j\in B\setminus B'$ (o outro caso é simétrico). Então
+$\varphi_{ij}\ge x^*_B>0$ e, como $B'$ contém $i$ mas não $j$,
+\[
+  \varphi_{ij}\ \le\ \sum_{B''\ni i}x^*_{B''}-x^*_{B'}\ =\ 1-x^*_{B'}\ <\ 1.\qedhere
+\]
+\end{proof}
+
+\begin{observacao}
+\label[observacao]{obs:prop7-viavel}
+A prova usa \textbf{só} que $x^*$ satisfaz as igualdades e é não negativa, e \emph{não} que
+$x^*$ é ótima. Isso será importante na discussão da parada antecipada
+(\cref{sec:farley-usos}): ramificar sobre o $x$ de um PMR não ótimo também é válido.
+\end{observacao}
+
+Em outras palavras: \emph{se todos os $\varphi_{ij}$ são inteiros, então $x^*$ é inteira}.
+
+\subsection{Os dois ramos}
+
+Escolhido um par $\{i,j\}$ com $\varphi_{ij}$ fracionário:
+\begin{center}
+\begin{tabular}{@{}p{6.6cm}p{6.6cm}@{}}
+\toprule
+ramo ``juntos'' ($\varphi_{ij}=1$) & ramo ``separados'' ($\varphi_{ij}=0$) \\
+\midrule
+$i$ e $j$ no \textbf{mesmo} recipiente & $i$ e $j$ em recipientes \textbf{diferentes} \\
+remove colunas com \textbf{exatamente um} dos dois & remove colunas com \textbf{os dois} \\
+pricing: $i$ e $j$ viram \textbf{um só elemento} & pricing: $\{i,j\}$ vira \textbf{um par em
+conflito} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{intuicao}
+Esta é a beleza do método: \textbf{nos dois ramos o pricing continua sendo uma mochila com
+conflitos}. ``Juntos'' funde dois elementos; ``separados'' acrescenta uma aresta. Ninguém
+precisa proibir um conjunto específico, ao contrário do branching em $x_B$.
+\end{intuicao}
+
+\begin{lema}[Lema 8 do enunciado]
+Toda solução viável do nó que satisfaz as decisões do nó satisfaz as decisões de
+\textbf{exatamente um} dos dois filhos, e o conjunto de soluções de cada filho está contido
+no do nó. Logo o menor valor de uma solução do nó é o menor entre os dos dois filhos.
+\end{lema}
+\begin{proof}
+Numa solução viável, $i$ e $j$ estão no mesmo recipiente ou não, e não as duas coisas. No
+primeiro caso, nenhum recipiente contém exatamente um deles, e a solução não usa colunas
+removidas no filho ``juntos''. No segundo, nenhum recipiente contém os dois, e a solução não
+usa colunas removidas no filho ``separados''. Como cada filho só remove colunas, as suas
+soluções já eram soluções do nó.
+\end{proof}
+
+\begin{corolario}
+O limitante de um filho nunca é menor que o do pai: o filho só tem menos soluções.
+\end{corolario}
+
+\section{Cada nó é uma instância menor do mesmo problema}
+\label{sec:grupos}
+
+As decisões acumuladas desde a raiz formam um conjunto $T$ de pares ``juntos'' e um
+conjunto $D$ de pares ``separados''.
+
+\begin{definicao}[Grupos]
+Os \emph{grupos} do nó são as componentes conexas do grafo $(I,T)$; o tamanho de um grupo é
+$s(G)=\sum_{i\in G}s_i$. ``Juntos'' é transitivo: se $T=\{\{1,4\},\{4,7\}\}$, então
+$\{1,4,7\}$ é um grupo.
+\end{definicao}
+
+\begin{definicao}[Conflito entre grupos e grupo inválido]
+Dois grupos distintos $G,G'$ \emph{conflitam} se existem $i\in G$ e $j\in G'$ numa mesma
+classe ou com $\{i,j\}\in D$. Um grupo é \emph{inválido} se $s(G)>C$, ou se contém dois
+itens distintos de uma mesma classe, ou dois itens que formam um par de $D$.
+\end{definicao}
+
+\begin{lema}[Lema 9 do enunciado]
+\label[lema]{lema:9}
+\begin{enumerate}[label=(\alph*)]
+  \item Se algum grupo é inválido, nenhuma solução viável satisfaz as decisões do nó, e o nó
+    deve ser podado.
+  \item Caso contrário, os grupos, com os tamanhos $s(G)$ e os conflitos acima, formam uma
+    instância $\IN$ do mesmo problema, e a aplicação $\{G_1,\dots,G_r\}\mapsto
+    G_1\cup\dots\cup G_r$ é uma bijeção entre as soluções viáveis de $\IN$ e as soluções
+    viáveis do problema original que satisfazem as decisões do nó, preservando o valor.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) Os itens de um grupo estão ligados por uma cadeia de pares ``juntos'', logo precisam
+estar todos num mesmo recipiente. Se o grupo é inválido, esse recipiente não seria válido
+(ou violaria $D$).
+
+(b) Numa solução que satisfaz $T$, cada grupo está inteiro num recipiente, então cada
+recipiente é uma união de grupos. Uma união de grupos é um recipiente válido do problema
+original, e que respeita $D$, se e somente se a soma dos tamanhos dos seus grupos é no
+máximo $C$ e ela não contém dois grupos que conflitam, isto é, se e somente se é um
+recipiente válido de $\IN$. Todo grupo tem tamanho $\le C$ (não é inválido), então $\IN$ é
+uma instância legítima.
+\end{proof}
+
+\subsection{Consequências práticas}
+
+\begin{enumerate}
+  \item \textbf{O PMR do nó} é o problema (M) da instância $\IN$, com um ``item'' por grupo.
+    Em termos dos itens originais, as colunas do nó são as uniões de grupos que formam um
+    recipiente válido de $\IN$.
+  \item \textbf{A Proposição 7 vale para $\IN$}: se a solução do nó é fracionária, existe um
+    par de grupos $G,G'$ com $0<\varphi_{GG'}<1$. Ramificar nele equivale a ramificar sobre
+    quaisquer $i\in G$, $j\in G'$. No ramo ``juntos'', os dois grupos se fundem (e o filho
+    é podado se o grupo resultante for inválido); no ramo ``separados'', os dois grupos
+    passam a conflitar.
+  \item \textbf{O pricing do nó} é a mochila com conflitos sobre os grupos, com valores
+    $u(G)$ e pesos $s(G)$.
+\end{enumerate}
+
+\begin{proposicao}[Viabilidade sem variáveis artificiais]
+\label[proposicao]{prop:sem-artificiais}
+Se o nó não é podado pelo \cref{lema:9}(a), a coluna $G$ (o próprio grupo) é um recipiente
+válido do nó, para todo grupo $G$. Logo o PMR de qualquer nó, inicializado com essas
+colunas, é sempre viável.
+\end{proposicao}
+\begin{proof}
+$G$ não é inválido: $s(G)\le C$, sem dois itens de uma mesma classe e sem par de $D$
+interno. Logo $G$ é válido no problema original e respeita $D$; contém a si próprio
+inteiro e nenhum item de outro grupo, então é admissível. A solução $x_G=1$ para cada grupo
+satisfaz todas as igualdades.
+\end{proof}
+
+\section{Implementação: banco global de colunas e admissibilidade}
+
+O enunciado oferece duas formas de implementar os nós: criar explicitamente a instância
+$\IN$ em cada nó, ou manter um \textbf{banco global} de colunas (conjuntos de itens
+originais) e usar, em cada nó, só as colunas admissíveis. Escolhemos o banco global.
+
+\begin{definicao}[Coluna admissível]
+Uma coluna $B$ (conjunto de itens originais) é \emph{admissível} num nó se
+\begin{enumerate}
+  \item para todo grupo $G$, $B\supseteq G$ ou $B\cap G=\emptyset$ (cada grupo inteiro ou
+    nada); e
+  \item nenhum par de $D$ está contido em $B$.
+\end{enumerate}
+\end{definicao}
+
+\subsection{Um único modelo do Gurobi para a árvore inteira}
+
+Em vez de reconstruir o PL em cada nó, mantemos \textbf{um único} modelo, que espelha o
+banco: a variável $x_c$ é a coluna $c$ do banco. Ao entrar num nó, as colunas não
+admissíveis recebem limite superior \codigo{UB = 0} e as admissíveis \codigo{UB =}
+$\infty$. Trocar de nó só altera limites, e o Gurobi reaproveita a base do simplex anterior
+(\emph{warm start}).
+
+\paragraph{Por que as duais continuam corretas com \codigo{UB = 0}.} O PL do nó passa a ter
+restrições extras $x_c\le0$ para as colunas proibidas. No dual, cada uma delas ganha uma
+variável $w_c\le0$, que entra no objetivo multiplicada pelo lado direito, \emph{zero}. Assim
+o objetivo dual continua sendo $\sum_iu_i$, e a dualidade forte dá $\sum_iu_i=\zpmr$ como
+antes. As colunas proibidas podem ter custo reduzido negativo em relação a $u$, mas isso não
+importa: elas não pertencem ao nó, e o pricing só procura colunas \emph{admissíveis} (uniões
+de grupos que respeitam $D$). Assim o limitante de Farley do nó vale para o PL \emph{do nó},
+que é o que interessa.
+
+\begin{nocodigo}
+\begin{itemize}
+  \item \codigo{Mestre::DefinirAdmissiveis(adm)} (\arq{mestre.cpp}): ajusta o UB de todas as
+    colunas numa só chamada ao Gurobi.
+  \item \codigo{FiltroAdmissivel} (\arq{bnp.cpp}): testa uma coluna em
+    $O(\abs{B}+\abs{D})$, com dois vetores auxiliares (\codigo{cont\_} conta itens por
+    grupo; \codigo{dentro\_} marca os itens da coluna) que são \textbf{limpos ao fim de cada
+    teste}, percorrendo só os itens da coluna. Assim o teste não custa $O(n)$.
+  \item Ao entrar num nó, as colunas $\{G\}$ de cada grupo são inseridas no banco (se ainda
+    não estiverem), pela \cref{prop:sem-artificiais}.
+  \item Checagem de depuração: toda coluna gerada pelo pricing do nó é testada pelo filtro;
+    se não for admissível, o programa imprime \codigo{ERRO}. Nunca aconteceu em nenhum
+    teste.
+\end{itemize}
+\end{nocodigo}
+
+\subsection{O cálculo dos grupos: \emph{union-find}}
+
+Os grupos são as componentes conexas de $(I,T)$, calculadas com a estrutura
+\emph{union-find} (união-busca): cada item aponta para um ``pai''; \codigo{Raiz(x)} sobe até
+a raiz do seu conjunto (comprimindo o caminho); \codigo{Une(a,b)} pendura a raiz de um
+conjunto na do outro. Processar todos os pares de $T$ e depois numerar as raízes dá os
+grupos, em tempo praticamente linear.
+
+\section{A escolha do par}
+
+Para cada coluna $c$ com $x_c>10^{-6}$, listam-se os grupos que ela contém e soma-se $x_c$
+a $\varphi_{GG'}$ para cada par de grupos dentro dela. Escolhe-se o par com $\varphi$
+fracionário ($10^{-6}<\varphi<1-10^{-6}$) \textbf{mais próximo de $\tfrac12$}, o par ``mais
+indeciso'', em que os dois filhos tendem a mudar bastante o PL. O par de grupos é
+representado por um item de cada grupo (o primeiro).
+
+Como uma solução básica tem no máximo $n$ colunas positivas, o cálculo é barato. Os pares
+de itens \emph{dentro} de um mesmo grupo têm sempre $\varphi=1$ e nunca são candidatos.
+
+\section{A ordem de exploração}
+
+\begin{description}
+  \item[Critério principal:] menor limitante (arredondado) primeiro, \emph{best-bound}. O
+    limitante global sobe o mais rápido possível.
+  \item[Desempate 1:] o nó mais profundo primeiro.
+  \item[Desempate 2:] o mais antigo; como o filho ``juntos'' é criado antes do
+    ``separados'', ele sai antes.
+\end{description}
+
+\begin{intuicao}
+Com gap 1 (o caso típico: incumbente $\ceil{\zlp}+1$), há só dois desfechos:
+\begin{itemize}
+  \item algum nó encontra uma solução de valor $\ceil{\zlp}$: ela vira incumbente, o
+    limitante a alcança, fim;
+  \item todos os nós terminam com limitante $\ge$ incumbente: prova-se que a incumbente é
+    ótima.
+\end{itemize}
+No segundo caso, \emph{todo} nó com limitante $\ceil{\zlp}$ precisa ser explorado,
+qualquer que seja a ordem. Então a ordem importa sobretudo para \textbf{achar soluções boas
+cedo}. Com gap 1, todos os nós abertos empatam no limitante e o desempate por profundidade
+faz a busca ``mergulhar'' como uma DFS. O filho ``juntos'' primeiro reduz o problema (funde
+itens) e tende a chegar a uma solução inteira.
+\end{intuicao}
+
+\section{Podas e o limitante global}
+
+Um nó é descartado em quatro situações:
+\begin{enumerate}
+  \item \textbf{inviabilidade} (\cref{lema:9}(a)): algum grupo é inválido;
+  \item \textbf{limitante} (antes de processar): o limitante herdado do pai já é $\ge$ a
+    incumbente, que pode ter melhorado depois que o nó foi criado;
+  \item \textbf{limitante} (depois da geração de colunas): $\ceil{lb-10^{-6}}\ge$ incumbente;
+  \item \textbf{integralidade}: a solução do PL do nó é inteira. Ela é verificada
+    (\codigo{CheckSolution}), vira incumbente se for melhor, e o nó está resolvido.
+\end{enumerate}
+O \textbf{limitante global} gravado é o menor limitante entre os nós ainda abertos; se a
+árvore se esgotar, é igual à incumbente (ótimo provado). Nunca fica abaixo do limitante
+trivial inicial (Seção 10.5 do enunciado).
+
+\section{O uso do limitante de Farley na árvore}
+\label{sec:farley-usos}
+
+O limitante de Farley é calculado sempre que o pricing exato roda. Há três usos possíveis:
+\begin{center}
+\begin{tabular}{@{}p{0.6cm}p{4.2cm}p{4.6cm}p{3.6cm}@{}}
+\toprule
+& condição & efeito & no código \\
+\midrule
+(i) & o tempo acaba no meio da geração de colunas & o melhor Farley é o limitante do nó
+(Seção 10.4) & \textbf{sempre} \\
+(ii) & $\ceil{\text{Farley}}\ge$ incumbente & poda o nó sem terminar a geração de colunas
+(Seção 10.5) & \textbf{sempre} \\
+(iii) & $\ceil{\text{Farley}}=\ceil{\zpmr}$ & para a geração de colunas e ramifica com o $x$
+do PMR & \textbf{desligado} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Por que (iii) é correto.} $\zlp$ está entre $\zpmr/\alpha$ e $\zpmr$; se os dois
+têm o mesmo teto, $\ceil{\zlp}$ já está determinado. E ramificar sobre um $x$ não ótimo é
+válido (\cref{obs:prop7-viavel}).
+
+\paragraph{Por que (iii) está desligado.} O resumo do algoritmo no enunciado (Seção 10.7b)
+diz: ``faça o pricing \ldots\ e repita até que o exato não encontre coluna de custo reduzido
+negativo''. Os usos (i) e (ii) têm respaldo explícito no texto; (iii) não. Decidimos seguir
+o texto literalmente. A opção fica disponível na constante
+\codigo{PARADA\_ANTECIPADA\_FARLEY} de \arq{bnp.cpp}, e o programa conta em quantos nós
+ela \emph{teria} disparado (``oportunidades''), para estudos futuros. O
+\cref{cap:resultados} mostra esses números.
+
+\section{O algoritmo completo}
+
+\begin{algorithm}[H]
+\caption{Branch-and-price (\codigo{BranchAndPrice}, \arq{bnp.cpp})}
+\label{alg:bp}
+\KwIn{instância; incumbente e colunas da heurística; limite de tempo $T$}
+banco $\gets\{\{i\}: i\in I\}\cup\{$recipientes da heurística$\}$\;
+abertos $\gets\{$raiz: $T=D=\emptyset$, $lb=$ limitante trivial$\}$\;
+\While{abertos $\ne\emptyset$ e há tempo}{
+  $N\gets$ retira o nó de menor $\ceil{lb}$ (empate: mais profundo; depois o mais antigo)\;
+  \lIf{$\ceil{lb_N}\ge UB$}{poda; \textbf{continue}}
+  calcula os grupos de $N$ (union-find em $T$)\;
+  \lIf{algum grupo é inválido}{poda (Lema 9a); \textbf{continue}}
+  UB$(x_c)\gets\infty$ se a coluna $c$ é admissível em $N$, senão $0$\;
+  insere no banco as colunas $\{G\}$ de cada grupo\;
+  monta a mochila do nó (grupos, cliques, pares de $D$) e o modelo do pricing exato\;
+  $(status, lb')\gets$ \textsc{GeraçãoDeColunas} (\cref{alg:cg})\;
+  $lb_N\gets\max(lb_N, lb')$\;
+  \lIf{$status=$ TEMPO}{devolve $N$ aos abertos; \textbf{break}}
+  \If{raiz ou a cada 50 nós}{heurística de arredondamento (\cref{cap:arred})}
+  \lIf{$\ceil{lb_N}\ge UB$}{poda; \textbf{continue}}
+  \lIf{$x$ inteira}{atualiza a incumbente (se viável e melhor); \textbf{continue}}
+  escolhe o par de grupos com $\varphi$ mais próximo de $\frac12$\;
+  cria os filhos ``juntos'' ($T\cup\{ij\}$) e ``separados'' ($D\cup\{ij\}$), com $lb=lb_N$\;
+}
+$LB\gets$ (abertos vazio) ? $UB$ : $\max(\text{trivial},\ \min_{N\in\text{abertos}}\ceil{lb_N})$\;
+\end{algorithm}
+
+\section{Um exemplo de árvore: o grafo de Grötzsch}
+\label{sec:arvore-grotzsch}
+
+\input{dados/arvore_grotzsch}

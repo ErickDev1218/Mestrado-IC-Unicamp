@@ -1,0 +1,19 @@
+Instance: n = 200, C = 100, k = 3939 conflict classes; lower bound 60
+[Heuristic: randomized FFD] round 1 (bias 0.133877): 62 bins
+[Heuristic: randomized FFD] round 475 (bias 0.0288439): 61 bins
+[B&P] colunas iniciais: 261 (200 unitarias + recipientes da heuristica)
+[Raiz] geracao de colunas convergiu: z_PMR = 59.610000  limitante: 59.610000 => OPT >= 60  (855 iteracoes, 1115 colunas, 1 chamadas ao exato)
+[B&P] 7.1s: nos 1, abertos 2, LB 60, incumbente 61, colunas 1115
+[B&P] 8.1s: nos 26, abertos 27, LB 60, incumbente 61, colunas 1387
+[B&P] 15.0s: nos 50, abertos 51, LB 60, incumbente 61, colunas 1708
+[B&P] 16.1s: nos 70, abertos 71, LB 60, incumbente 61, colunas 2067
+[B&P] 18.2s: nos 80, abertos 81, LB 60, incumbente 61, colunas 2249
+[B&P] 19.4s: nos 86, abertos 87, LB 60, incumbente 61, colunas 2307
+[B&P] 20.5s: nos 93, abertos 94, LB 60, incumbente 61, colunas 2359
+[Arred] no 197: nova incumbente com 60 recipientes (2383 colunas, 2.20s)
+[B&P] arvore esgotada: solucao OTIMA
+[B&P] nos: processados 100, ramificados 99, podados (inviavel 0, limitante 100, inteiro 0), abertos 0, profundidade max 99
+[B&P] colunas: 2383 (H1 1239, H2 771, exato 34); PLs 2144; chamadas ao exato 134 (6.01s)
+[B&P] nos em que a parada antecipada por Farley teria ocorrido: 7 (desligada)
+[B&P] arredondamento: 3 chamadas, 1 com nova incumbente (14.20s)
+Feasible solution with 60 bins (lower bound 60)

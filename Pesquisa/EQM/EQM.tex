@@ -1,4 +1,4 @@
-\documentclass{beamer}
+\documentclass[aspectratio=169]{beamer}
 
 \usetheme{Boadilla} % Escolha um tema
 \usepackage{tikz}
@@ -18,12 +18,13 @@
 \usepackage{adjustbox}
 
 \title{O Problema da Compra Mínima: Heurísticas e Formulações}
-\author{Antônio Erick Freitas Ferreira}
-\institute{Unicamp}
-\date{14 de Julho de 2026}
+\author[Antonio Erick Freitas Ferreira]{\texorpdfstring{Antonio Erick Freitas Ferreira \\ \vspace{.3cm} \small Orientador: Prof. Rafael Crivellari Saliba Schouery}{Antonio Erick Freitas Ferreira. Orientador: Prof. Rafael Crivellari Saliba Schouery}}
+% \author{Rafael}
+\institute{Instituto de Computação - Unicamp}
+\date{06 de Outubro de 2026}
 
 \input{../Texto/Secoes/Figuras/figuras}
-
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
 \begin{document}
 
 % Slide de título
@@ -35,13 +36,15 @@
 \begin{frame}{Introdução}
 
     \begin{center}
-        \includegraphics[width=0.7\textwidth]{../Texto/Secoes/Figuras/Photos/compra-venda.png}
+        \includegraphics[width=0.6\textwidth]{../Texto/Secoes/Figuras/Photos/compra-venda.png}
     \end{center}
-    \pause
 
     \begin{itemize}
-        \item Rusmevichientong et al. (2006).
-        % \item Guruswami et al. (2005)
+        \item Presença de relações comerciais na vida cotidiana
+        \pause 
+        \item Como precificar meus produtos de forma a maximizar o meu lucro?
+        \pause
+        \item Rusmevichientong et al. (2006) estabelece um modelo geral para precificação de múltiplos itens
     \end{itemize}
     
 
@@ -50,59 +53,79 @@
 \begin{frame}{Introdução}
 
     \begin{center}
-        \includegraphics[width=0.6\textwidth]{../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg}
+        \includegraphics[width=0.5\textwidth]{../Texto/Secoes/Figuras/Photos/compra-venda-imovel.jpg}
     \end{center}
 
     Possíveis comportamentos:
     \begin{itemize}
-        \item Comportamento de compra máxima.
+        \item Comportamento de compra máxima
         \pause
-        \item Comportamento de compra ranqueada.
+        \item Comportamento de compra ranqueada
         \pause
-        \item \textcolor{green!50!black}{Comportamento de compra mínima}.
+        \item Comportamento de compra livre de inveja
         \pause
-        \item Comportamento de compra livre de inveja.
+        \item \textcolor{green!50!black}{Comportamento de compra mínima}
     \end{itemize}
 
 \end{frame}
 
-\begin{frame}{Introdução}
+\begin{frame}{O Problema da Compra Mínima}
 
     \begin{columns}
 
-        \column{0.48\textwidth}
+        \column{0.45\textwidth}
         \centering
-        \conjuntoItens
-
+        \begin{figure}
+            \centering
+            \resizebox{!}{5.5cm}{\conjuntoItens}
+            \vspace{-0.2cm}
+            \caption{Conjunto de itens.}
+        \end{figure}
         \pause
 
-        \column{0.48\textwidth}
+        \column{0.45\textwidth}
         \centering
-        \conjuntoCompradores
+        \begin{figure}
+            \centering
+            \resizebox{!}{5.5cm}{\conjuntoCompradores}
+            \vspace{-0.2cm}
+            \caption{Conjunto de compradores.}
+        \end{figure}
 
     \end{columns}
 
 \end{frame}
 
-\begin{frame}{Introdução}
+\begin{frame}{O Problema da Compra Mínima}
 
     \begin{columns}
 
         \column{0.48\textwidth}
         \centering
-        \conjuntoItensValorados
-        \vspace*{6mm}
+        \begin{figure}
+            \centering
+            \resizebox{!}{5cm}{\conjuntoItensValorados}
+            \vspace{0.2cm}
+            \caption{Relações de valoração entre itens e compradores, representadas pelas arestas ponderadas da matriz V.}
+            
+        \end{figure}
         \pause
 
         \column{0.48\textwidth}
         \centering
-        \conjuntoItensPrecificados
+        \begin{figure}
+            \centering
+            \resizebox{!}{5.5cm}{\conjuntoItensPrecificados}
+            % \vspace{0.2cm}
+            \caption{Preços atribuídos aos itens e seleção induzida dos compradores segundo a regra do PCmin.}
+            
+        \end{figure}
 
     \end{columns}
 
 \end{frame}
 
-\begin{frame}{Introdução}
+\begin{frame}{Formalização do PCmin}
 
     Formalização do problema de compra mínima (PCmin):
     \begin{itemize}
@@ -119,32 +142,26 @@
 
 \end{frame}
 
-\begin{frame}{Introdução}
+\begin{frame}{Estado da Arte}
 
     \begin{itemize}
         \item Do ponto de vista exato, Catabriga (2025) foi o primeiro a propor formulações de PLI e PLIM para o PCmin.
         \pause
-        \item Do ponto de vista heurístico, não há trabalhos na literatura que abordem o PCmin.
+        \item Do ponto de vista heurístico, a pesquisa bibliográfica realizada não identificou trabalhos que abordem o PCmin.
     \end{itemize}
 
 \end{frame}
 
-\begin{frame}{Trabalhos Relacionados}
+\begin{frame}{Outros Trabalhos Relacionados}
     
     \begin{itemize}
-        \item Rusmevichientong et al. (2006).
+        \item Aggarwal et al. (2004) propuseram o PCmax e formulações para o problema.
         \pause
-        \item Aggarwal et al. (2004).
+        \item Guruswami et al. (2005) propuseram a precificação livre de inveja.
         \pause
-        \item Guruswami et al. (2005).
+        \item Heilporn et al. (2014) formalizaram o PLIM para o cenário livre de inveja, posteriormente expandido por Fernandes et al. (2015).
         \pause
-        \item Heilporn et al. (2014) e Fernandes et al. (2015).
-        \pause
-        \item Briest e Krysta (2007).
-        \pause
-        \item Chalermsook et al. (2012).
-        \pause
-        \item Catabriga (2025).
+        \item Briest e Krysta (2007) demonstraram que o PCmin é NP-difícil.
     \end{itemize}
 
 \end{frame}
@@ -157,7 +174,7 @@
 
     \[
         \begin{aligned}
-        &\text{maximize} \quad  z  = &c^T x \\
+        &\text{maximize} \quad  z  = &c x \\
         &\text{sujeito a} \quad & Ax & \leq  b \\
         & & x & \geq  0
         \end{aligned}
@@ -171,26 +188,28 @@
         \item $b \in \mathbb{R}^m$ representa os termos independentes das restrições;
         \item $z \in \mathbb{R}$ é o valor da função objetivo.
     \end{itemize}
+
+    George Dantzig (1947), Leonid Khachiyan (1979) e Narendra Karmarkar (1984) propuseram, respectivamente, os métodos simplex, dos elipsoides e de pontos interiores.
 \end{frame}
 
-\begin{frame}{Metodologia - Programação Linear}
+% \begin{frame}{Metodologia - Programação Linear}
     
-    \begin{itemize}
-        \item George Dantzig (1947) propôs o algoritmo simplex.
-        \pause
-        \item Leonid Khachiyan (1979) propôs o método dos elipsoides, provando que problemas de PL podem ser resolvidos em tempo polinomial.
-        \pause
-        \item Narendra Karmarkar (1984) propôs o método de pontos interiores.
-    \end{itemize}
+%     \begin{itemize}
+%         \item George Dantzig (1947) propôs o algoritmo simplex.
+%         \pause
+%         \item Leonid Khachiyan (1979) propôs o método dos elipsoides.
+%         \pause
+%         \item Narendra Karmarkar (1984) propôs o método de pontos interiores.
+%     \end{itemize}
 
-\end{frame}
+% \end{frame}
 
 \begin{frame}{Metodologia - Programação Linear Inteira e Inteira Mista}
     
     \begin{itemize}
         \item Impõe restrições de integralidade sobre algumas ou todas as variáveis de decisão.
         \pause
-        \item Problemas de PLI e PLIM são NP-difíceis.
+        \item PLI e PLIM são NP-difíceis.
         \pause
         \item Algoritmos sofisticados: Branch-and-Bound e Branch-and-Cut.
         \pause
@@ -204,7 +223,6 @@
     \begin{center}
         \includegraphics[width=0.5\textwidth]{../Texto/Secoes/Figuras/Photos/darwin.jpg}
     \end{center}
-    \pause
     \begin{itemize}
         \item Algoritmos genéticos (GA).
     \end{itemize}
@@ -221,10 +239,10 @@
 
 \end{frame}
 
-\begin{frame}{Metodologia - BRKGA}
+\begin{frame}{Metodologia - Algoritmo Genético de Chaves Aleatórias Enviesadas BRKGA}
 
     \begin{itemize}
-        \item Extensão do RKGA, proposto por Bean (1994).
+        \item Variante do RKGA, proposto por Bean (1994).
         \pause
         \item Uma solução é representada por um vetor de chaves aleatórias no intervalo $[0,1)$ e depois é interpretado por um decodificador específico.
         \pause
@@ -273,7 +291,7 @@
         \item Formulação de Decisão Indireta Binária (DIB).
         \item Formulação de Decisão Direta (DD).
         \pause
-        \item \textbf{Teorema 2:} Prova que o conjunto de preços $P$ é um subconjunto do conjunto de valorações $V$.
+        \item Sabemos que, em uma solução ótima, o preço de cada item pode ser escolhido a partir de um conjunto finito de valores determinado pelas valorações dos compradores para esse item.
     \end{itemize}
 
 \end{frame}
@@ -291,33 +309,87 @@
     \textbf{(DIB)}\qquad
     \max\quad & \sum_{b\in B}\sum_{p\in P} p\,y_{bp} \notag\\[0.4em]
     \text{s.a.}\quad
-    &\sum_{p\in P}x_{ip}\le1, && \forall i\in I, \label{eq:dib1}\\
-    &y_{bp}\le \sum_{\substack{i\in I\\ p\le v_{ib}}}x_{ip}, && \forall b\in B,\; \forall p\in P, \label{eq:dib2}\\
-    &\sum_{p\in P}y_{bp}\le1, && \forall b \in B, \label{eq:dib3}\\
-    &\sum_{\substack{p'<p\\ p'\le v_{ib}}} x_{ip'} \le 1-y_{bp}, && \forall b\in B,\; \forall i\in I,\; \forall p\in P, \label{eq:dib4}\\
-    &x_{ip},\,y_{bp}\in\{0,1\}, && \forall i\in I,\; \forall b\in B,\; \forall p\in P. \label{eq:dib5}
+    &\sum_{p\in P}x_{ip}\le1 && \forall i\in I \label{eq:dib1}\\
+    &y_{bp}\le \sum_{\substack{i\in I\\ p\le v_{ib}}}x_{ip} && \forall b\in B,\; \forall p\in P \label{eq:dib2}\\
+    &\sum_{p\in P}y_{bp}\le1 && \forall b \in B \label{eq:dib3}\\
+    &\sum_{\substack{p'<p\\ p'\le v_{ib}}} x_{ip'} \le 1-y_{bp} && \forall b\in B,\; \forall i\in I,\; \forall p\in P \label{eq:dib4}\\
+    &x_{ip},\,y_{bp}\in\{0,1\} && \forall i\in I,\; \forall b\in B,\; \forall p\in P \label{eq:dib5}
     \end{align}
 
 
 \end{frame}
 
 \begin{frame}[shrink]{Formulações matemáticas da literatura - DD}
-    \begin{center}
+    % \begin{center}
         
-        \begin{itemize}
-            \item $x_{ip}$ indica se o item $i$ recebe o preço $p$.
-            \item $y_{ib}$ indica se o item $i$ é viável para o comprador $b$ cosiderando o preço $\pi_i$.
-            \item $\pi_i$ indica o preço do item $i$.
-            \item $\hat{p}_{ib}$ indica o valor pago pelo comprador $b$ ao adquirir o item $i$.
-            \item $S_b$ indica os itens de interesse do comprador $b$.
-            \item $R_i$ indica a maior valoração do item $i$.
-            \item $R_b$ indica o maior valor associado pelo comprador $b$ a um item de seu interesse.
-            \item $\epsilon$ indica a menor diferença positiva dentre todas as valorações.
-        \end{itemize}
-    \end{center}
+    \begin{itemize}
+        \item $x_{ib}$ indica se o item $i$ é adquirido pelo comprador $b$.
+        \item $y_{ib}$ indica se o item $i$ é viável para o comprador $b$ cosiderando o preço $\pi_i$.
+        \item $\pi_i$ indica o preço do item $i$.
+        \item $\hat{p}_{ib}$ indica o valor pago pelo comprador $b$ ao adquirir o item $i$.
+        \item $S_b$ indica os itens de interesse do comprador $b$.
+        % \item $R_i$ indica a maior valoração do item $i$.
+        % \item $R_b$ indica o maior valor associado pelo comprador $b$ a um item de seu interesse.
+        % \item $\epsilon$ indica a menor diferença positiva dentre todas as valorações.
+    \end{itemize}
+    \vspace{0.5cm}
+    \pause
 
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        Maximização da receita
+        \begin{alignat*}{3}
+            &\max \quad && \sum_{b \in B} \sum_{i \in S_b} \hat{p}_{ib}\\
+            & \quad && \sum_{i \in S_b} x_{ib} \leq 1 \quad && \forall b \in B\\
+        \end{alignat*}
+        \pause
+
+        \column{0.48\textwidth}
+        Preço e pagamento
+        \begin{alignat*}{3}
+            & && v_{ib}\,x_{ib} - \hat{p}_{ib} \geq 0 \quad && \forall b \in B,\;\forall i \in S_b\\
+            & && \hat{p}_{ib} \leq \pi_i \quad && \forall b \in B,\;\forall i \in S_b\\
+            & && \hat{p}_{ib} \geq \pi_i - R_i(1 - x_{ib}) \quad && \forall b \in B,\;\forall i \in S_b\\
+        \end{alignat*}
+        
+    \end{columns}
+    
 \end{frame}
 
+
+\begin{frame}[shrink]{Formulações matemáticas da literatura - DD}
+    % \begin{center}
+        
+    \begin{itemize}
+        \item $x_{ib}$ indica se o item $i$ é adquirido pelo comprador $b$.
+        \item $y_{ib}$ indica se o item $i$ é viável para o comprador $b$ cosiderando o preço $\pi_i$.
+        \item $\pi_i$ indica o preço do item $i$.
+        \item $\hat{p}_{ib}$ indica o valor pago pelo comprador $b$ ao adquirir o item $i$.
+        \item $S_b$ indica os itens de interesse do comprador $b$.
+        % \item $R_i$ indica a maior valoração do item $i$.
+        % \item $R_b$ indica o maior valor associado pelo comprador $b$ a um item de seu interesse.
+        % \item $\epsilon$ indica a menor diferença positiva dentre todas as valorações.
+    \end{itemize}
+    \vspace{0.5cm}
+
+    \begin{columns}[T,onlytextwidth]
+
+        \column{0.48\textwidth}
+        Determinação dos itens viáveis
+        \begin{alignat*}{3}
+            & && y_{ib} \geq \frac{v_{ib} - \pi_i + \epsilon}{v_{ib} + \epsilon} \quad && \forall b \in B,\;\forall i \in S_b\\
+        \end{alignat*}
+        \pause
+
+        \column{0.48\textwidth}
+        Compra mínima
+        \begin{alignat*}{3}
+            & && \pi_i \geq \sum_{j \in S_b} \hat{p}_{jb} - R_b(1 - y_{ib}) \quad && \forall b \in B,\;\forall i \in S_b\\
+        \end{alignat*}
+        
+    \end{columns}
+    
+\end{frame}
 
 \begin{frame}[shrink]{Formulações matemáticas da literatura - DD}
     \footnotesize
@@ -325,15 +397,15 @@
     \textbf{(DD)} \quad
     &\max \quad && \sum_{b \in B} \sum_{i \in S_b} \hat{p}_{ib}\\
     &\text{sujeito a} \quad
-    && \sum_{i \in S_b} x_{ib} \leq 1, \quad && \forall b \in B \label{dd_1}\\
-    & && v_{ib}\,x_{ib} - \hat{p}_{ib} \geq 0, \quad && \forall b \in B,\;\forall i \in S_b \label{dd_2}\\
-    & && \hat{p}_{ib} \leq \pi_i, \quad && \forall b \in B,\;\forall i \in S_b \label{dd_3}\\
-    & && \hat{p}_{ib} \geq \pi_i - R_i(1 - x_{ib}), \quad && \forall b \in B,\;\forall i \in S_b \label{dd_4}\\
-    & && y_{ib} \geq \frac{v_{ib} - \pi_i + \epsilon}{v_{ib} + \epsilon}, \quad && \forall b \in B,\;\forall i \in S_b \label{dd_viab}\\
-    & && \pi_i \geq \sum_{j \in S_b} \hat{p}_{jb} - R_b(1 - y_{ib}), \quad && \forall b \in B,\;\forall i \in S_b \label{dd_pcm}\\
-    & && \hat{p}_{ib} \geq 0, \quad && \forall b \in B,\;\forall i \in S_b \label{dd_5}\\
-    & && \pi_i \geq 0, \quad && \forall i \in I \label{dd_6}\\
-    & && x_{ib},\,y_{ib} \in \{0,1\}, \quad && \forall b \in B,\;\forall i \in S_b \label{dd_7}
+    && \sum_{i \in S_b} x_{ib} \leq 1 \quad && \forall b \in B \label{dd_1}\\
+    & && v_{ib}\,x_{ib} - \hat{p}_{ib} \geq 0 \quad && \forall b \in B,\;\forall i \in S_b \label{dd_2}\\
+    & && \hat{p}_{ib} \leq \pi_i \quad && \forall b \in B,\;\forall i \in S_b \label{dd_3}\\
+    & && \hat{p}_{ib} \geq \pi_i - R_i(1 - x_{ib}) \quad && \forall b \in B,\;\forall i \in S_b \label{dd_4}\\
+    & && y_{ib} \geq \frac{v_{ib} - \pi_i + \epsilon}{v_{ib} + \epsilon} \quad && \forall b \in B,\;\forall i \in S_b \label{dd_viab}\\
+    & && \pi_i \geq \sum_{j \in S_b} \hat{p}_{jb} - R_b(1 - y_{ib}) \quad && \forall b \in B,\;\forall i \in S_b \label{dd_pcm}\\
+    & && \hat{p}_{ib} \geq 0 \quad && \forall b \in B,\;\forall i \in S_b \label{dd_5}\\
+    & && \pi_i \geq 0 \quad && \forall i \in I \label{dd_6}\\
+    & && x_{ib},\,y_{ib} \in \{0,1\} \quad && \forall b \in B,\;\forall i \in S_b \label{dd_7}
     \end{alignat}
 
 \end{frame}
@@ -349,47 +421,47 @@
 \end{frame}
 
 % Slide com equação
-\begin{frame}{Plano de trabalho}
-    \begin{table}
-    \label{cronograma}
-    \centering
-    \begin{adjustbox}{width=\textwidth}
-    \begin{tabular}{l ccc cccc c}
-    \toprule
-    & \multicolumn{8}{c}{\textbf{Meses}} \\
-    \cmidrule{2-9}
-    & \textbf{1º - 3º} & \textbf{4º - 6º} & \textbf{7º - 9º} & \textbf{10º - 12º} & \textbf{13º - 15º} & \textbf{16º - 18º} & \textbf{19º - 21º} & \textbf{22º - 24º} \\
-    \midrule
-    Disciplinas                   & • & • & • & • &   &   &   &   \\
-    EQM                           &   &   & • &   &   &   &   &   \\
-    Revisão bibliográfica        & • & • &   &   &   &   &   &   \\
-    % BEPE                          &   &   &   &   & • & • &   &   \\
-    PED                           &   &   &  &  & • & • &   &   \\
-    Desenvolvimento de formulações     &   &   & • & • & • &   &   &   \\
-    Desenvolvimento de heurísticas&   &   &   &   &  & • & •  &  • \\
-    Experimentação computacional  &   &   & • & • & • & • & • &  • \\
-    % Escrita de artigos científicos&   &   &   &   &   &   & • &   \\
-    Escrita de artigos científicos e dissertação        &   &   &   &   &   &   &   & • \\
-    % Entrega da dissertação e defesa&  &   &   &   &   &   &   & • \\
-    \bottomrule
-    \end{tabular}
-    \end{adjustbox}
-    \end{table}
-\end{frame}
+% \begin{frame}{Plano de trabalho}
+%     \begin{table}
+%     \label{cronograma}
+%     \centering
+%     \begin{adjustbox}{width=\textwidth}
+%     \begin{tabular}{l ccc cccc c}
+%     \toprule
+%     & \multicolumn{8}{c}{\textbf{Meses}} \\
+%     \cmidrule{2-9}
+%     & \textbf{1º - 3º} & \textbf{4º - 6º} & \textbf{7º - 9º} & \textbf{10º - 12º} & \textbf{13º - 15º} & \textbf{16º - 18º} & \textbf{19º - 21º} & \textbf{22º - 24º} \\
+%     \midrule
+%     Disciplinas                   & • & • & • & • &   &   &   &   \\
+%     EQM                           &   &   & • &   &   &   &   &   \\
+%     Revisão bibliográfica        & • & • &   &   &   &   &   &   \\
+%     % BEPE                          &   &   &   &   & • & • &   &   \\
+%     PED                           &   &   &  &  & • & • &   &   \\
+%     Desenvolvimento de formulações     &   &   & • & • & • &   &   &   \\
+%     Desenvolvimento de heurísticas&   &   &   &   &  & • & •  &  • \\
+%     Experimentação computacional  &   &   & • & • & • & • & • &  • \\
+%     % Escrita de artigos científicos&   &   &   &   &   &   & • &   \\
+%     Escrita de artigos científicos e dissertação        &   &   &   &   &   &   &   & • \\
+%     % Entrega da dissertação e defesa&  &   &   &   &   &   &   & • \\
+%     \bottomrule
+%     \end{tabular}
+%     \end{adjustbox}
+%     \end{table}
+% \end{frame}
 
-\begin{frame}{Materiais e métodos}
+% \begin{frame}{Materiais e métodos}
     
-    \begin{enumerate}
-        \item Desenvolvimento no Laboratório de Otimização e Combinatória (LOCo) do Instituto de Computação.
-        \pause
-        \item Experimentos computacionais serão executados nos servidores de alto desempenho do LOCo.
-        \pause
-        \item Suporte teórico e levantamento do estado da arte, será usado a biblioteca do IMECC e o Portal de Periódicos da CAPES.
-        \pause
-        \item Será realizado reuniões com o orientador além de reuniões periódicas com os demais membros do grupo de pesquisa do orientador.
-    \end{enumerate}
+%     \begin{enumerate}
+%         \item Desenvolvimento no Laboratório de Otimização e Combinatória (LOCo) do Instituto de Computação.
+%         \pause
+%         \item Experimentos computacionais serão executados nos servidores de alto desempenho do LOCo.
+%         \pause
+%         \item Suporte teórico e levantamento do estado da arte, será usado a biblioteca do IMECC e o Portal de Periódicos da CAPES.
+%         \pause
+%         \item Será realizado reuniões com o orientador além de reuniões periódicas com os demais membros do grupo de pesquisa do orientador.
+%     \end{enumerate}
 
-\end{frame}
+% \end{frame}
 
 \begin{frame}{Forma de análise dos resultados}
     
@@ -404,7 +476,7 @@
         \pause
         \item Para avaliar o comportamento estocástico das heurísticas, será usado a metodologia de \emph{Time-to-Target}.
         \pause
-        \item Por fim, as análises serão consolidadas em artigos científicos e na dissertação de mestrado.
+        \item Por fim, as análises serão consolidadas em possíveis artigos científicos e na dissertação de mestrado.
     \end{enumerate}
 
 \end{frame}

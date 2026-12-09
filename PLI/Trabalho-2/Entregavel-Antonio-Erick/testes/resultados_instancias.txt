@@ -1,0 +1,19 @@
+borda_e1: n=1 valor=1 limitante=1 tempo=0.02s otimo=1 OK
+borda_e2: n=4 valor=4 limitante=4 tempo=0.03s otimo=4 OK
+borda_e3: n=5 valor=5 limitante=5 tempo=0.02s otimo=5 OK
+borda_e4: n=6 valor=3 limitante=3 tempo=0.02s otimo=3 OK
+borda_e5: n=6 valor=2 limitante=2 tempo=0.02s otimo=2 OK
+dificil_densa_n: n=100 valor=13 limitante=11 tempo=30.03s 
+exemplo: n=8 valor=4 limitante=4 tempo=0.02s otimo=4 OK
+grande_e: n=250 valor=75 limitante=75 tempo=2.17s 
+grande_q: n=500 valor=124 limitante=124 tempo=26.98s 
+media_densa_l: n=120 valor=12 limitante=12 tempo=2.79s 
+media_densa_m: n=200 valor=16 limitante=16 tempo=8.43s 
+pequena_17: n=18 valor=11 limitante=11 tempo=0.02s otimo=11 OK
+pequena_33: n=16 valor=13 limitante=13 tempo=0.02s otimo=13 OK
+pequena_5: n=15 valor=10 limitante=10 tempo=0.03s otimo=10 OK
+pequena_ramifica_19: n=27 valor=10 limitante=10 tempo=0.02s otimo=10 OK
+pequena_ramifica_25: n=23 valor=9 limitante=9 tempo=0.02s otimo=9 OK
+pequena_ramifica_28: n=26 valor=9 limitante=9 tempo=0.04s otimo=9 OK
+pequena_ramifica_3: n=21 valor=8 limitante=8 tempo=0.02s otimo=8 OK
+pequena_ramifica_9: n=27 valor=10 limitante=10 tempo=0.02s otimo=10 OK

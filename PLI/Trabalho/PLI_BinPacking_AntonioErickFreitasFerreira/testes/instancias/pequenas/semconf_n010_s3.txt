@@ -1,0 +1,6 @@
+# familia=semconf n=10 C=100 semente=3
+# n (itens), C (capacidade), k (classes de conflito)
+10 100 0
+# tamanhos s_1 ... s_n
+25 47 44 18 33 48 40 50 47 14
+# classes: m_t seguido dos itens da classe

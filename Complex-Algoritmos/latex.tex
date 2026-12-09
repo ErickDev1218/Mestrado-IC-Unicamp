@@ -1,0 +1,65 @@
+\documentclass{article}
+\usepackage{graphicx}
+
+\usepackage[utf8]{inputenc} % Para aceitar acentos
+\usepackage[T1]{fontenc}    % Para renderizar fontes com acentos corretamente
+\usepackage[brazil]{babel}  % Para português (hifenização, datas, etc.)
+\usepackage[a4paper, margin=2.5cm]{geometry} % Ajusta a largura da folha
+\usepackage[ruled,vlined, linesnumbered]{algorithm2e}% Escrever pseudocódigo
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\newcommand{\blue}[1]{\textcolor{blue}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{Lista 02 - Introdução a Criptografia}
+\author{Antônio Erick Freitas Ferreira - 322980\\
+        \small Instituto de Computação - Unicamp - São Paulo - Brasil
+}
+
+\begin{document}
+\maketitle
+
+\textbf{Invariante de laço para o exercício 2.40 (Manber)}
+
+Invariante de laço 1 (laço para) - assuma que n = A.comprimento: 
+
+Imediatemente antes de cada iteração do laço para vale:
+\begin{enumerate}
+    \item $d = \sum_{t = 1}^{i-1} A[t] \cdot 6^{n-t}$ para todo elemento em $A[1 \cdots i-1]$ 
+    \item $k = n - i$
+\end{enumerate}
+
+\textbf{Inicialização:} quando $i = 1$. Neste caso, temos que 
+
+$d = \sum_{t = 1}^{0} A[t] \cdot 6^{n-t}$. Como o indice inferior é maior que o superior, o somatório é vazio e vale 0, o que condiz com o fato de que a soma dos elementos de $A[1 \cdots 0]$ que também é vazio, portanto a propriedade $1$ vale. Além disso, $k$ foi inicializado valendo $n - 1$, o que é verdade antes da primeira iteração pois $k = n - i = n - 1$, logo a propriedade $2$ também vale.
+
+\textbf{Manutenção:} suponha que as propriedades valem no início de uma iteração. Neste caso, temos que 
+
+$d = \sum_{t = 1}^{i-1} A[t] \cdot 6^{n-t}$ para todos os elementos em $A[1 \cdots i-1]$ e que $k = n - i$. Agora será adicionado a $d$ o valor do $i\text{-ésimo}$ elemento multiplicado por $6^{k}$, isto é, $d = d + A[i] \cdot 6^{n-i} = \sum_{t = 1}^{i} A[t] \cdot 6^{n-t}$ para todos os elementos de $A[1..i]$, portanto, a propriedade $1$ se mantém verdadeira. Além disso, $k$ é decrementado em 1 ao passo que $i$ é incrementado em 1, logo, se mantém a propriedade de que $k = n - i$, portanto a propriedade $2$ também vale.
+
+\textbf{Término:} quando $i = n + 1$. Segue, pela manutenção, que 
+$d = \sum_{t = 1}^{i-1} A[t] \cdot 6^{n-t}$ para todos os elementos $A[1 \cdots i-1]$, neste caso, temos que $d = \sum_{t = 1}^{n} A[t] \cdot 6^{n-t}$ para todos os elementos $A[1 \cdots n]$, que são todos os elementos de $A$. Além disso, $k$ segue sendo definido por $n-i$. Portanto, ao término $d$ contém o valor exato em decimal do arranjo de entrada em base 6.
+
+
+Invariante de laço 2 (laço enquanto):
+
+Imediatamente antes de cada iteração do laço enquanto vale:
+
+\begin{enumerate}
+    \item $dec = t \cdot 2^{j-1} + \sum_{k = 1}^{j - 1} 2^{k-1} \cdot B[k]$
+\end{enumerate}
+
+\textbf{Inicialização:} quando $j = 1$ e $t = dec$.
+
+Neste caso temos $dec = dec \cdot 2^{1-1} + \sum_{k = 1}^{1 - 1} 2^{k-1} \cdot B[k] = dec \cdot 1 + 0 = dec$, portanto a propriedade $1$ vale na inicialização.
+
+\textbf{Manutenção:} suponha que a propriedade vale no início de uma iteração. Neste caso, temos que $dec = t \cdot 2^{j-1} + \sum_{k = 1}^{j - 1} 2^{k-1} \cdot B[k]$. Agora $B[j] = t \mod 2$, $t = t/2$ e $j = j + 1$, o que equivale a dizer que $dec = \frac{t}{2} \cdot 2^{(j+1)-1} + \sum_{k = 1}^{(j + 1) - 1} 2^{k-1} \cdot B[k] = t \cdot 2^{j-1} + \sum_{k = 1}^{j} 2^{k-1} \cdot B[k]$, portanto a propriedade $1$ se mantém verdadeira.
+
+\textbf{Término:} quando t = 0. Neste caso segue, pela invariante, que $dec = t \cdot 2^{j-1} + \sum_{k = 1}^{j - 1} 2^{k-1} \cdot B[k] = 0 \cdot 2^{j-1} + \sum_{k = 1}^{j - 1} 2^{k-1} \cdot B[k] = \sum_{k = 1}^{j - 1} 2^{k-1} \cdot B[k]$, portanto o algoritmo encerra e B é um arranjo de bits que representa dec em base binária.
+ 
+\end{document}

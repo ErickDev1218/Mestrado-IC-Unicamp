@@ -1,0 +1,298 @@
+\chapter{Implementação}
+\label{cap:implementacao}
+
+Este capítulo percorre o código entregue (\arq{entrega-final/codigo/}). Todos os trechos
+mostrados são \textbf{extraídos automaticamente} dos arquivos entregues, com os números de
+linha reais: o que você lê aqui é exatamente o que está na entrega.
+
+\section{Arquitetura}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  mod/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,minimum width=3.1cm,
+              minimum height=1.0cm,fill=white},
+  forn/.style={mod,fill=gray!12},
+  seta/.style={-{Stealth[length=2mm]},thick}]
+\node[forn] (main) at (0,0) {\arq{main.cpp}\\lê, chama, verifica, grava};
+\node[forn] (data) at (-4.4,0) {\arq{binpacking.h}\\\codigo{BinPackingData}};
+\node[mod] (solver) at (0,-1.7) {\arq{binpacksolver.cpp}\\heurística FFD + chamada};
+\node[mod] (bnp) at (0,-3.6) {\arq{bnp.cpp}\\árvore, grupos, geração de colunas};
+\node[mod] (mestre) at (-4.4,-5.6) {\arq{mestre.cpp}\\PMR (PL no Gurobi)};
+\node[mod] (col) at (-4.4,-7.4) {\arq{colunas.cpp}\\banco global de colunas};
+\node[mod] (pric) at (-0.9,-5.6) {\arq{pricing.cpp}\\mochila genérica, H1, H2};
+\node[mod] (exato) at (2.6,-5.6) {\arq{pricing_exato.cpp}\\pricing exato (PI)};
+\node[mod] (arred) at (4.4,-3.6) {\arq{arredondamento.cpp}\\heurística de cobertura};
+\node[draw,dashed,rounded corners,font=\scriptsize,align=center] (grb) at (1.2,-7.6)
+  {Gurobi 13.0.3 (API C++)};
+\draw[seta] (main) -- (solver);
+\draw[seta] (solver) -- (bnp);
+\draw[seta,gray] (main) -- (data);
+\draw[seta] (bnp) -- (mestre);
+\draw[seta] (bnp) -- (pric);
+\draw[seta] (bnp) -- (exato);
+\draw[seta] (bnp) -- (arred);
+\draw[seta] (mestre) -- (col);
+\draw[seta,dashed] (mestre) -- (grb);
+\draw[seta,dashed] (exato) -- (grb);
+\draw[seta,dashed] (arred.south) |- (grb.east);
+\draw[seta,gray] (exato) -- (pric);
+\end{tikzpicture}
+\caption{Módulos e dependências. Em cinza, os arquivos fornecidos pelo professor
+(\arq{main.cpp}, \arq{binpacking.h} e \arq{binpacksolver.h} estão \textbf{sem alteração});
+em branco, os arquivos do projeto. Tracejado: chamadas ao Gurobi.}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{@{}lrp{8.3cm}@{}}
+\toprule
+arquivo & linhas & responsabilidade \\
+\midrule
+\arq{main.cpp} & 157 & fornecido: argumentos, leitura, \codigo{SolveBinPacking}, verificação, gravação \\
+\arq{binpacking.h} & 126 & fornecido: \codigo{BinPackingData} (instância + incumbente) \\
+\arq{binpacksolver.h} & 12 & fornecido: declaração de \codigo{SolveBinPacking} \\
+\arq{binpacksolver.cpp} & 142 & heurística FFD fornecida (mantida) + chamada do B\&P \\
+\arq{bnp.h/.cpp} & 19 + 655 & nós, grupos, admissibilidade, geração de colunas, branching, árvore \\
+\arq{mestre.h/.cpp} & 68 + 71 & o PMR: um modelo do Gurobi espelhando o banco \\
+\arq{colunas.h/.cpp} & 48 + 67 & banco global de colunas, uma por conjunto \\
+\arq{pricing.h/.cpp} & 68 + 104 & mochila com conflitos genérica; H1 e H2 \\
+\arq{pricing_exato.h/.cpp} & 51 + 74 & pricing exato (programa inteiro) \\
+\arq{arredondamento.h/.cpp} & 42 + 54 & heurística de arredondamento (cobertura) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{O fluxo de execução, do início ao fim}
+\label{sec:fluxo}
+
+\begin{enumerate}
+  \item \textbf{\codigo{main}} (\arq{main.cpp}, fornecido) lê os argumentos \codigo{-f -o -t
+    -r}, lê a instância (ignorando linhas com \codigo{\#} e itens repetidos numa classe),
+    preenche \codigo{BinPackingData} e chama \codigo{data.Prepare()}, que monta
+    \codigo{classes\_of[i]} (as classes de cada item, em ordem crescente) e o limitante
+    trivial.
+  \item \textbf{\codigo{SolveBinPacking(data, T)}} (\arq{binpacksolver.cpp}) inicia o
+    relógio, semeia o gerador aleatório com \codigo{-r} e roda a heurística FFD aleatorizada
+    fornecida (até 1000 rodadas). Se ela já atinge o limitante trivial, a solução é ótima e
+    a função retorna.
+  \item Senão, chama \textbf{\codigo{BranchAndPrice(data, T, inicio)}} (\arq{bnp.cpp}),
+    dentro de um \codigo{try}: qualquer \codigo{GRBException} é capturada e a melhor solução
+    encontrada até ali é mantida.
+  \item \codigo{BranchAndPrice}: cria o ambiente do Gurobi silencioso, o banco e o
+    \codigo{Mestre}; insere as colunas iniciais; cria a raiz; e roda o laço da árvore
+    (\cref{alg:bp}). Para cada nó:
+    \begin{enumerate}
+      \item \codigo{CalculaGrupos} (union-find); grupo inválido $\Rightarrow$ poda;
+      \item \codigo{FiltroAdmissivel} para cada coluna do banco $\Rightarrow$
+        \codigo{Mestre::DefinirAdmissiveis};
+      \item insere as colunas $\{G\}$;
+      \item \codigo{MontaMochilaNo} e \codigo{PricingExato(env, mochila)};
+      \item \codigo{GeracaoDeColunas}: \codigo{Mestre::Resolver} $\to$ duais $\to$
+        \codigo{PricingHeuristico} (H1, H2) $\to$ \codigo{PricingExato::Resolver} (se
+        preciso) $\to$ \codigo{Mestre::AdicionarColuna} $\to$ \ldots;
+      \item \codigo{HeuristicaArredondamento} (na raiz e a cada 50 nós);
+      \item poda por limitante; ou \codigo{SolucaoInteira} $\to$ \codigo{CheckSolution}
+        $\to$ \codigo{UpdateBest}; ou \codigo{EscolhePar} $\to$ dois filhos.
+    \end{enumerate}
+    Ao final, grava o limitante global em \codigo{data.lower\_bound}.
+  \item De volta ao \codigo{main}: \codigo{CheckSolution} verifica a solução de forma
+    independente (partição, capacidade, conflitos) e \codigo{WriteSolution} grava a saída no
+    formato da Seção 9.3.
+\end{enumerate}
+
+\section{Os arquivos fornecidos}
+
+\subsection{\texorpdfstring{\arq{binpacking.h}}{binpacking.h}: a classe \codigo{BinPackingData}}
+
+Reúne:
+\begin{itemize}
+  \item a entrada: \codigo{n}, \codigo{C}, \codigo{k}, \codigo{size[i]}, \codigo{cls[t]} e
+    \codigo{classes\_of[i]};
+  \item a semente (\codigo{seed});
+  \item a incumbente: \codigo{best\_value} e \codigo{best\_solution};
+  \item o limitante: \codigo{lower\_bound}.
+\end{itemize}
+Convenções importantes:
+\begin{itemize}
+  \item itens de 1 a $n$ (\codigo{size} tem $n+1$ posições; a 0 não é usada);
+  \item classes de 0 a $k-1$ no código (no texto, $S_1,\dots,S_k$);
+  \item \codigo{Conflict(i,j)}: intercala as listas \emph{ordenadas} \codigo{classes\_of[i]}
+    e \codigo{classes\_of[j]}, em tempo linear, procurando uma classe comum;
+  \item \codigo{UpdateBest} só aceita soluções \emph{estritamente} melhores;
+  \item \codigo{CheckSolution} verifica partição, capacidade e conflitos, e descreve a
+    primeira violação.
+\end{itemize}
+
+\subsection{\texorpdfstring{\arq{main.cpp}}{main.cpp}}
+
+\input{dados/trechos/main}
+
+\section{\texorpdfstring{\arq{binpacksolver.cpp}}{binpacksolver.cpp}: o ponto de entrada}
+
+A heurística fornecida (\codigo{ItemPriority}, \codigo{FirstFitRound},
+\codigo{RandomizedFFD}) foi mantida sem alteração. Em cada rodada ela sorteia uma
+``tendência'' $\beta\in[0,1]$ e ordena os itens por uma prioridade que mistura tamanho,
+participação em classes e acaso; depois empacota em \emph{First Fit} respeitando os
+conflitos (um vetor \codigo{used[b][t]} marca as classes presentes em cada recipiente). A
+única alteração é o fim de \codigo{SolveBinPacking}:
+
+\input{dados/trechos/solve}
+
+\section{\texorpdfstring{\arq{colunas.h/.cpp}}{colunas.h/.cpp}: o banco global de colunas}
+
+\begin{itemize}
+  \item \codigo{struct Coluna}: \codigo{itens} (ordenados) e \codigo{carga} $=s(B)$.
+  \item \codigo{BancoDeColunas}: um \codigo{vector<Coluna>} (o índice de uma coluna
+    \emph{nunca} muda) e um \codigo{std::map<vector<int>,int>} do conjunto de itens para o
+    índice, que garante ``uma única coluna por conjunto'' (Seção 10.5).
+\end{itemize}
+
+\input{dados/trechos/banco_adicionar}
+
+\begin{itemize}
+  \item \textbf{Forma canônica}: ordenar os itens faz $\{3,1\}$ e $\{1,3\}$ virarem o mesmo
+    vetor \codigo{[1,3]}, a mesma chave no \codigo{map}.
+  \item \textbf{Validação}: toda coluna nova passa por \codigo{RecipienteValido} (não
+    vazia, itens em $1..n$, sem repetição, $s(B)\le C$, sem conflitos). Se falhar, lança
+    \codigo{std::logic\_error}: uma coluna inválida só pode surgir por bug (por exemplo, no
+    pricing), e é melhor parar no ponto exato do erro do que contaminar o PMR em silêncio.
+\end{itemize}
+
+\section{\texorpdfstring{\arq{mestre.h/.cpp}}{mestre.h/.cpp}: o problema mestre restrito}
+
+\input{dados/trechos/mestre_construtor}
+
+O construtor cria as $n$ restrições ``$0=1$'', ainda \textbf{vazias}. Isso parece estranho,
+mas é o padrão da geração de colunas: as linhas existem desde o início, e as colunas chegam
+depois, uma a uma.
+
+\input{dados/trechos/mestre_adicionar}
+
+\codigo{AdicionarColuna} é a \textbf{única porta de entrada} de colunas: insere no banco e,
+se a coluna for nova, cria $x_c$ com um \codigo{GRBColumn} (coeficiente 1 em cada linha de
+item de $B$, custo 1, limites $[0,\infty)$). A checagem \codigo{c == var\_.size()} garante
+que o índice no banco e o índice da variável no Gurobi nunca se desalinham.
+
+\input{dados/trechos/mestre_admissiveis}
+
+\input{dados/trechos/mestre_resolver}
+
+Detalhe de C++: \codigo{modelo\_.get(GRB\_DoubleAttr\_Pi, ptr, n)} lê todas as duais
+numa única chamada e devolve um vetor alocado com \codigo{new[]}, que liberamos com
+\codigo{delete[]}. O mesmo para os valores primais \codigo{X}.
+
+\section{\texorpdfstring{\arq{pricing.h/.cpp}}{pricing.h/.cpp}: a mochila e as heurísticas}
+
+\input{dados/trechos/ordem_gulosa}
+\input{dados/trechos/guloso}
+\input{dados/trechos/pricing_heuristico}
+
+\section{\texorpdfstring{\codigo{pricing\_exato.h/.cpp}}{pricing\_exato.h/.cpp}: o pricing exato}
+
+\input{dados/trechos/exato_construtor}
+\input{dados/trechos/exato_resolver}
+
+\section{\texorpdfstring{\arq{bnp.cpp}}{bnp.cpp}: a árvore}
+
+\subsection{O nó e a ordem de exploração}
+
+\input{dados/trechos/no}
+\input{dados/trechos/prioridade}
+
+A \codigo{std::priority\_queue} devolve o elemento ``maior''; por isso o comparador
+responde ``\codigo{a} tem \emph{menos} prioridade que \codigo{b}?''. Um nó com limitante
+maior tem menos prioridade; no empate, o menos profundo; no empate, o mais novo.
+
+\subsection{Grupos}
+
+\input{dados/trechos/uniao_busca}
+\input{dados/trechos/calcula_grupos}
+
+\subsection{Admissibilidade}
+
+\input{dados/trechos/filtro}
+
+\subsection{A mochila de um nó}
+
+\input{dados/trechos/mochila_no}
+
+O vetor \codigo{marca[g]} guarda a última classe em que o grupo $g$ foi incluído, para que
+cada grupo entre no máximo uma vez em cada clique, mesmo que tenha vários itens tocando a
+mesma classe (o que, num grupo válido, não acontece, mas a proteção é barata).
+
+\subsection{A geração de colunas}
+
+\input{dados/trechos/geracao_colunas}
+
+\subsection{Branching e solução inteira}
+
+\input{dados/trechos/escolhe_par}
+\input{dados/trechos/solucao_inteira}
+
+\subsection{O laço da árvore}
+
+\input{dados/trechos/branch_and_price}
+
+\section{\texorpdfstring{\arq{arredondamento.cpp}}{arredondamento.cpp}}
+
+\input{dados/trechos/arredondamento}
+
+\section{Constantes e tolerâncias}
+
+\begin{center}
+\begin{tabular}{@{}llp{7.6cm}@{}}
+\toprule
+constante & valor & papel \\
+\midrule
+\codigo{EPS\_CR} & $10^{-6}$ & coluna aceita se $u(B)>1+10^{-6}$; evita laço por ruído \\
+\codigo{EPS\_INT} & $10^{-6}$ & $x$ ou $\varphi$ considerados inteiros \\
+\codigo{EPS\_VALOR} & $10^{-9}$ & dual $\le10^{-9}$ conta como $\le0$ no pricing \\
+\codigo{ArredondaLimitante} & $\ceil{z-10^{-6}}$ & limitante inteiro a partir de um real \\
+\codigo{MIPGap}, \codigo{MIPGapAbs} & $0$, $10^{-7}$ & pricing exato resolvido até o ótimo \\
+\codigo{PARADA\_ANTECIPADA\_FARLEY} & \codigo{false} & uso (iii) do Farley desligado \\
+\codigo{ARRED\_INTERVALO} & 50 & arredondamento a cada 50 nós \\
+\codigo{ARRED\_FRACAO\_CHAMADA} & 0{,}05 & 5\% de $T$ por chamada \\
+\codigo{ARRED\_MIN/MAX\_CHAMADA} & 0{,}2 s / 10 s & limites por chamada \\
+\codigo{ARRED\_FRACAO\_TOTAL} & 0{,}2 & no máximo 20\% de $T$ no total \\
+\codigo{Threads} & 1 & em todos os modelos do Gurobi \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{O \texorpdfstring{\arq{Makefile}}{Makefile}}
+
+\begin{itemize}
+  \item \codigo{GUROBI\_HOME}: a variável de ambiente, se existir (como recomenda o guia de
+    instalação do Gurobi); senão, a instalação mais recente em
+    \arq{/Library/gurobi*/macos_universal2} (\codigo{lastword} de um \codigo{sort} de
+    \codigo{wildcard}).
+  \item \codigo{GUROBI\_LIB}: deduzido de \arq{$(GUROBI_HOME)/lib}: procura
+    \arq{libgurobi[0-9]*.dylib} (ou \arq{.so}), descarta as variantes \arq{_light},
+    e transforma \arq{libgurobi130.dylib} em \arq{gurobi130}.
+  \item \codigo{-Wl,-rpath,...}: grava no executável onde achar a biblioteca dinâmica, para
+    que ele rode sem configurar variáveis de ambiente.
+  \item Se o Gurobi não for encontrado, o \codigo{make} para com uma mensagem que diz o que
+    ajustar.
+\end{itemize}
+
+\section{Como ler o log}
+\label{sec:log}
+
+O log completo do exemplo do enunciado (bateria final):
+
+\lstinputlisting[style=texto]{dados/logs/exemplo.log}
+
+\begin{description}
+  \item[\codigo{[Heuristic ...]}] cada melhora da heurística FFD (rodada e tendência
+    $\beta$).
+  \item[\codigo{[CG] it}] cada iteração da geração de colunas da raiz (só para $n\le30$):
+    o $\zpmr$, quem achou a coluna (H1, H2, EXATO) e o custo reduzido; nas chamadas ao exato,
+    o $\alpha$ e o limitante de Farley.
+  \item[\codigo{[Raiz]}] como terminou a geração de colunas da raiz e o limitante provado.
+  \item[\codigo{[No k]}] (só para $n\le30$) cada nó: decisões $T$, $D$, $\zpmr$, limitante e
+    o par escolhido, ou o motivo da poda.
+  \item[\codigo{[Arred]}] incumbentes encontradas pelo arredondamento.
+  \item[\codigo{[B\&P]}] resumo final: nós (processados, ramificados, podados por motivo),
+    colunas por origem, PLs, chamadas e tempo do exato, oportunidades de parada antecipada e
+    estatísticas do arredondamento.
+\end{description}

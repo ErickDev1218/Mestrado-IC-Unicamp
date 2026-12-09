@@ -1,0 +1,11 @@
+# gerador.py 15 25 1 25 5 2 2 5
+# n (itens), C (capacidade), k (classes de conflito)
+15 25 5
+# tamanhos s_1 ... s_n
+20 9 24 12 23 24 21 17 1 15 25 8 21 2 6
+# classes: m_t seguido dos itens da classe
+2 6 8
+2 7 9
+2 4 10
+2 4 12
+2 3 5

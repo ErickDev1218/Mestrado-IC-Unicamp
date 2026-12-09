@@ -1,0 +1,126 @@
+\chapter{Decisões de projeto}
+\label{cap:decisoes}
+
+Cada decisão abaixo foi tomada durante o desenvolvimento, com as alternativas consideradas e
+o motivo da escolha. Saber o \emph{porquê} de cada uma é tão importante quanto saber o
+\emph{quê}: são as perguntas naturais de uma arguição.
+
+\newcommand{\decisao}[4]{%
+  \begin{resumo}[#1]
+  \textbf{Escolha:} #2\par\smallskip
+  \textbf{Alternativas:} #3\par\smallskip
+  \textbf{Por quê:} #4
+  \end{resumo}}
+
+\section{Modelagem}
+
+\decisao{Restrições do PMR: partição ou cobertura}
+{partição ($=1$), como em (M).}
+{cobertura ($\ge1$), com duais $\ge0$ e numericamente mais estável.}
+{fidelidade ao enunciado; as provas usadas (Proposição 7, Lema 9) são feitas com igualdade.
+Como toda coluna é não vazia com coeficientes 1, $x_B\le1$ é implicado e o limite superior
+pode ser infinito.}
+
+\decisao{Representação dos nós no Gurobi}
+{um único modelo para a árvore inteira, espelhando um banco global de colunas; colunas não
+admissíveis recebem \codigo{UB = 0}.}
+{reconstruir o modelo a cada nó só com as colunas admissíveis.}
+{trocar de nó só altera limites, e o Gurobi reaproveita a base do simplex (\emph{warm
+start}); colunas geradas num nó servem para os outros. As duais continuam corretas: o termo
+dual de \codigo{UB = 0} é multiplicado por zero.}
+
+\decisao{Nós da árvore}
+{cada nó guarda as listas completas $T$ e $D$.}
+{guardar só o ponteiro para o pai e a decisão do nó (economiza memória).}
+{simplicidade e facilidade de depuração; a memória por nó é $O(\text{profundidade})$,
+pequena.}
+
+\section{Pricing}
+
+\decisao{Heurística de pricing}
+{cascata H1 (guloso de Dantzig, $O(n\log n)$) e, só se falhar, H2 (multi-início, $O(n^2)$).}
+{só H1; H2 com busca local; guloso aleatorizado (GRASP).}
+{o mais barato primeiro; H2 cobre os dois modos de falha do guloso (capacidade e
+conflitos); determinística (não depende da semente). Resultado: as heurísticas geraram
+97{,}7\% das colunas.}
+
+\decisao{Colunas por iteração}
+{uma: a melhor encontrada ($K=1$).}
+{todas as encontradas, ou até $K>1$.}
+{conter o crescimento do banco (a ``explosão de colunas''); o custo é um número maior de
+iterações. A comparação empírica entre valores de $K$ ficou como estudo futuro.}
+
+\decisao{Pricing genérico}
+{o pricing trabalha sobre ``elementos'' (itens na raiz, grupos nos demais nós).}
+{um pricing preso aos itens originais.}
+{o mesmo código de pricing (heurísticas e exato) serve para todos os nós; só muda a
+instância montada.}
+
+\decisao{Método exato de pricing}
+{programa inteiro no Gurobi (permitido pelo enunciado).}
+{branch-and-bound combinatório próprio; programação dinâmica.}
+{curto, robusto e fornece \codigo{ObjBound} para o limitante de Farley. A PD é
+pseudopolinomial e não trata conflitos; um B\&B próprio exigiria muito mais código.}
+
+\decisao{Conflitos no modelo exato}
+{uma restrição de clique por classe; arestas só para os pares ``separados''.}
+{uma restrição de aresta por par.}
+{a relaxação por cliques é estritamente mais forte (\cref{prop:clique}), e o Gurobi termina
+antes.}
+
+\section{Limitante e árvore}
+
+\decisao{Uso do limitante de Farley}
+{(i) quando o tempo acaba e (ii) para podar; (iii) parada antecipada \textbf{desligada}.}
+{(A) os três usos; (C) só o uso (i).}
+{(i) e (ii) têm respaldo explícito no enunciado (Seções 10.4 e 10.5); (iii) é correto, mas o
+resumo da Seção 10.7(b) pede gerar colunas ``até que o exato não encontre coluna''. A opção
+(iii) ficou numa constante, com contador de oportunidades, para estudo futuro.}
+
+\decisao{Escolha do par para ramificar}
+{par de grupos com $\varphi$ fracionário mais próximo de $\tfrac12$.}
+{o maior $\varphi$ fracionário (mais perto de 1), que favorece mergulhos.}
+{sugestão do enunciado; os dois filhos tendem a mudar bastante o PL.}
+
+\decisao{Ordem de exploração}
+{menor limitante primeiro; empate: o mais profundo; entre irmãos, ``juntos'' primeiro.}
+{DFS pura; \emph{best-bound} puro.}
+{combina os dois: com gap 1 (todos empatam) vira DFS, que acha soluções cedo; com gap maior,
+o limitante global sobe rápido.}
+
+\section{Heurística de arredondamento}
+
+\decisao{Modelo do arredondamento}
+{cobertura ($\ge1$) com reparo, sobre \textbf{todas} as colunas do banco.}
+{partição ($=1$); só as colunas ``promissoras''.}
+{cobertura é mais flexível e o reparo é trivial e seguro (\cref{lema:reparo}); uma coluna
+que não parece promissora para o PL pode ser justamente a peça de uma solução inteira.}
+
+\decisao{Quando e quanto tempo}
+{na raiz e a cada 50 nós; 5\% de $T$ por chamada (0{,}2 s a 10 s); no máximo 20\% de $T$.}
+{só na raiz; tempo fixo por chamada.}
+{o banco cresce durante a árvore; o orçamento proporcional a $T$ protege o tempo da árvore,
+que é quem prova o resultado. O efeito colateral (com $T$ grande, chamadas sem sucesso
+custam mais) está discutido na \cref{sec:efeito-T}.}
+
+\section{Engenharia}
+
+\decisao{Idioma do código novo}
+{português, sem acentos nos identificadores e comentários.}
+{inglês, como o código fornecido.}
+{facilidade de leitura e de explicação; o código fornecido foi mantido como estava.}
+
+\decisao{Arquivos fornecidos}
+{\arq{main.cpp}, \arq{binpacking.h} e \arq{binpacksolver.h} sem nenhuma alteração; em
+\arq{binpacksolver.cpp}, só a chamada do branch-and-price (e uma nota no cabeçalho).}
+{alterar a interface (por exemplo, novos parâmetros na linha de comando).}
+{fidelidade ao enunciado: a interface \codigo{-f -o -t -r} e o fluxo do \codigo{main} são
+os definidos pelo professor.}
+
+\decisao{Makefile}
+{\codigo{GUROBI\_HOME} e \codigo{GUROBI\_LIB} no início, com detecção automática
+(variável de ambiente ou \arq{/Library/gurobi*}; nome da biblioteca deduzido de
+\arq{lib/}).}
+{caminho e versão fixos.}
+{o enunciado exige o caminho configurável; a detecção faz o \codigo{make} puro funcionar em
+qualquer Mac com o Gurobi instalado no lugar padrão, em qualquer versão.}

@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/erickfreitas/Desktop/Mesa - Erick\u2019s MacBook Air/Mestrado-IC-Unicamp/PLI/chinese-postman-cortes/build/cmake_install.cmake",
+		"/Users/erickfreitas/Desktop/Mesa - Erick\u2019s MacBook Air/Mestrado-IC-Unicamp/PLI/chinese-postman-cortes/build/lemon-build/cmake_install.cmake",
+		"/Users/erickfreitas/Desktop/Mesa - Erick\u2019s MacBook Air/Mestrado-IC-Unicamp/PLI/chinese-postman-cortes/build/lemon-build/lemon/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

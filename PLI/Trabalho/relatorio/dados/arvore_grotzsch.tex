@@ -1,0 +1,62 @@
+A instância \arq{grotzsch_n011} (das nossas instâncias de teste, \cref{sec:mycielski}) tem 11
+itens de tamanho 1, capacidade $C=100$ e 20 classes de dois itens, uma por aresta do
+\textbf{grafo de Grötzsch}. Como a capacidade não importa, $\OPT=\chi=4$ (o número cromático
+do grafo). A heurística encontra 4 recipientes logo de início; o trabalho da árvore é
+\emph{provar} que não existe solução com 3.
+
+\paragraph{Nó raiz.} A geração de colunas termina com $\zpmr=\zlp=2{,}9$. Este é
+exatamente o \emph{número cromático fracionário} do grafo de Grötzsch, $\chi_f=29/10$, como
+prevê a teoria (\cref{sec:mycielski}). O log mostra as duas chamadas ao exato:
+\begin{center}
+\begin{tabular}{@{}rccl@{}}
+\toprule
+it. & $\zpmr$ & $\alpha$ & efeito \\
+\midrule
+16 & 3{,}0 & 1{,}25 & Farley: $\zlp\ge2{,}4$; o exato gera $\{6,7,8,9,10\}$ ($\cred=-0{,}25$) \\
+18 & 2{,}9 & 1{,}00 & convergiu: $\zlp=2{,}9$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+A coluna gerada pelo exato, $\{6,7,8,9,10\}$, é o conjunto independente de tamanho 5 do
+grafo (os vértices $w_1,\dots,w_5$ da construção de Mycielski), que as heurísticas não
+encontraram. O limitante é $\ceil{2{,}9}=3<4$: a raiz não basta.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  level distance=2.1cm,
+  level 1/.style={sibling distance=6.8cm},
+  level 2/.style={sibling distance=3.6cm},
+  no/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,inner sep=3pt,fill=white},
+  podado/.style={no,fill=red!8,draw=red!60!black},
+  aresta/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+\node[no] {Nó 0 (raiz)\\$T=D=\emptyset$\\$\zlp=2{,}9$, $LB=3<4$\\ramifica em $(1,4)$, $\varphi=0{,}5$}
+  child {node[podado] {Nó 1\\$T=\{(1,4)\}$\\$LB=4\ge4$\\\textbf{podado}}
+         edge from parent node[aresta,left=2pt] {juntos}}
+  child {node[no] {Nó 2\\$D=\{(1,4)\}$\\$\zlp=3{,}0$, $LB=3<4$\\ramifica em $(1,3)$, $\varphi=0{,}5$}
+    child {node[podado] {Nó 3\\$T=\{(1,3)\}$, $D=\{(1,4)\}$\\$LB=4\ge4$\\\textbf{podado}}
+           edge from parent node[aresta,left=2pt] {juntos}}
+    child {node[podado] {Nó 4\\$D=\{(1,4),(1,3)\}$\\$LB=4\ge4$\\\textbf{podado}}
+           edge from parent node[aresta,right=2pt] {separados}}
+    edge from parent node[aresta,right=2pt] {separados}};
+\end{tikzpicture}
+\caption{A árvore de branch-and-price da instância \arq{grotzsch_n011}, reconstruída do log.
+Incumbente: 4 (da heurística). Cinco nós processados, dois ramificados, três podados por
+limitante. Árvore esgotada: $\OPT=4$ provado.}
+\label{fig:arvore-grotzsch}
+\end{figure}
+
+\paragraph{Como ler a árvore.}
+\begin{itemize}
+  \item No nó 0, o par $(1,4)$ tem $\varphi=0{,}5$: na solução fracionária, os itens 1 e 4
+    estão juntos ``metade do tempo''. (No grafo, 1 e 4 são vértices não adjacentes do ciclo
+    $C_5$; podem ficar juntos.)
+  \item Nó 1 (``juntos''): 1 e 4 viram um grupo. O PL desse nó tem limitante $\ge4$: com 1 e
+    4 obrigatoriamente juntos, nem fracionariamente cabem em 3 recipientes. Podado.
+  \item Nó 2 (``separados''): o par $(1,4)$ vira um conflito. O PL sobe de 2{,}9 para
+    3{,}0, mas $\ceil{3{,}0}=3<4$ ainda não basta; ramifica em $(1,3)$.
+  \item Nós 3 e 4: os dois filhos têm limitante 4. Podados. A árvore se esgota e o
+    limitante global vira 4: \textbf{ótimo provado}.
+\end{itemize}
+Repare que o limitante só \emph{sobe} ao descer na árvore (2{,}9 $\to$ 3{,}0 $\to$ $\ge$4),
+como garante o Lema 8.

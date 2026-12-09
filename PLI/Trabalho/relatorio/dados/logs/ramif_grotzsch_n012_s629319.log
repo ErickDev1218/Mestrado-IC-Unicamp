@@ -1,0 +1,48 @@
+Instance: n = 12, C = 100, k = 22 conflict classes; lower bound 2
+[Heuristic: randomized FFD] round 1 (bias 0.133877): 4 bins
+[B&P] colunas iniciais: 15 (12 unitarias + recipientes da heuristica)
+[CG] it 1: z_PMR = 4.0000  H1 -> {5,8,11,12}  custo reduzido -3.0000
+[CG] it 2: z_PMR = 4.0000  H1 -> {5,8,9,11}  custo reduzido -3.0000
+[CG] it 3: z_PMR = 4.0000  H1 -> {3,5,8,9}  custo reduzido -3.0000
+[CG] it 4: z_PMR = 4.0000  H1 -> {5,8,12}  custo reduzido -2.0000
+[CG] it 5: z_PMR = 4.0000  H1 -> {8,9,10}  custo reduzido -2.0000
+[CG] it 6: z_PMR = 4.0000  H1 -> {5,12}  custo reduzido -1.0000
+[CG] it 7: z_PMR = 4.0000  H1 -> {4,5}  custo reduzido -1.0000
+[CG] it 8: z_PMR = 4.0000  H2 -> {6,7,10}  custo reduzido -2.0000
+[CG] it 9: z_PMR = 4.0000  H1 -> {1,3,5,12}  custo reduzido -1.5000
+[CG] it 10: z_PMR = 4.0000  H1 -> {2,4,7}  custo reduzido -2.0000
+[CG] it 11: z_PMR = 4.0000  H1 -> {8,10,11}  custo reduzido -2.0000
+[CG] it 12: z_PMR = 4.0000  H1 -> {1,11,12}  custo reduzido -2.0000
+[CG] it 13: z_PMR = 3.6667  H1 -> {1,4,11}  custo reduzido -1.3333
+[CG] it 14: z_PMR = 3.6000  H1 -> {1,2,7,11}  custo reduzido -1.4000
+[CG] it 15: z_PMR = 3.2500  H1 -> {1,2,7,11,12}  custo reduzido -0.5000
+[CG] it 16: z_PMR = 3.2500  H1 -> {1,2,4,11}  custo reduzido -0.6250
+[CG] it 17: z_PMR = 3.2000  H2 -> {4,7,10,11}  custo reduzido -1.0667
+[CG] it 18: z_PMR = 3.2000  H1 -> {1,6,7,12}  custo reduzido -0.6000
+[CG] it 19: z_PMR = 3.1250  H1 -> {1,2,3,12}  custo reduzido -0.8750
+[CG] it 20: z_PMR = 3.1250  H1 -> {3,5,8,12}  custo reduzido -0.1250
+[CG] it 21: z_PMR = 3.1000  H2 -> {1,2,4,5}  custo reduzido -0.3000
+[CG] it 22: z_PMR = 3.0625  H1 -> {8,9,10,11}  custo reduzido -0.1875
+[CG] it 23: z_PMR = 3.0000  H2 -> {1,2,4,5,11}  custo reduzido -0.2000
+[CG] it 24: z_PMR = 3.0000  H2 -> {1,2,4,7}  custo reduzido -0.3333
+[CG] it 25: z_PMR = 3.0000  H1 -> {4,9,10}  custo reduzido -0.5000
+[CG] it 26: z_PMR = 3.0000  H1 -> {1,2,3,5,12}  custo reduzido -0.2500
+[CG] it 27: z_PMR = 2.9333  H1 -> {1,2,4,7,11}  custo reduzido -0.2000
+[CG] it 28: z_PMR = 2.9167  H2 -> {6,8,10}  custo reduzido -0.0833
+[CG] it 29: z_PMR = 2.9000  EXATO: alpha <= 1.1000 (otimo)  Farley: z_LP >= 2.6364
+[CG] it 29: z_PMR = 2.9000  EXATO -> {1,3,6,12}  custo reduzido -0.1000
+[CG] it 30: z_PMR = 2.9000  EXATO: alpha <= 1.0500 (otimo)  Farley: z_LP >= 2.7619
+[CG] it 30: z_PMR = 2.9000  EXATO -> {4,9,10,11}  custo reduzido -0.0500
+[CG] it 31: z_PMR = 2.9000  EXATO: alpha <= 1.0000 (otimo)  Farley: z_LP >= 2.9000
+[Raiz] geracao de colunas convergiu: z_PMR = 2.900000  limitante: 2.900000 => OPT >= 3  (31 iteracoes, 45 colunas, 3 chamadas ao exato)
+[No 0] prof 0 T={} D={}: z_PMR = 2.9000, LB 3 -> ramifica no par (4,7), phi = 0.5000
+[No 1] prof 1: LB 4 >= incumbente 4 -> podado
+[No 2] prof 1 T={} D={(4,7)}: z_PMR = 3.0000, LB 3 -> ramifica no par (1,4), phi = 0.5000
+[No 3] prof 2: LB 4 >= incumbente 4 -> podado
+[No 4] prof 2: LB 4 >= incumbente 4 -> podado
+[B&P] arvore esgotada: solucao OTIMA
+[B&P] nos: processados 5, ramificados 2, podados (inviavel 0, limitante 3, inteiro 0), abertos 0, profundidade max 2
+[B&P] colunas: 56 (H1 31, H2 6, exato 2); PLs 44; chamadas ao exato 7 (0.01s)
+[B&P] nos em que a parada antecipada por Farley teria ocorrido: 1 (desligada)
+[B&P] arredondamento: 1 chamadas, 0 com nova incumbente (0.00s)
+Feasible solution with 4 bins (lower bound 4)

@@ -1,0 +1,91 @@
+\chapter*{Como usar este relatório}
+\addcontentsline{toc}{chapter}{Como usar este relatório}
+\markboth{Como usar este relatório}{}
+
+Este relatório foi escrito para \textbf{estudo}. O objetivo é que, ao terminá-lo, você
+consiga explicar \emph{qualquer} linha do código entregue, justificar \emph{qualquer}
+decisão tomada e reproduzir \emph{qualquer} prova usada pelo algoritmo. Por isso ele é
+longo e, propositalmente, repetitivo em alguns pontos: cada ideia aparece primeiro como
+intuição, depois como matemática e, por fim, como código.
+
+\section*{Organização}
+
+\begin{description}[leftmargin=1.2em]
+  \item[Capítulo 1 -- O problema.] Definição formal, notação, o exemplo do enunciado, as
+    cotas inferiores simples e a ligação com coloração de grafos.
+  \item[Capítulo 2 -- Formulações.] A formulação ``ingênua'' (por atribuição), por que ela
+    é ruim, a formulação por conjuntos (M), a relaxação linear, o dual (D) derivado passo a
+    passo e o que as variáveis duais significam.
+  \item[Capítulo 3 -- Geração de colunas.] O problema mestre restrito, o custo reduzido, o
+    problema de pricing, os três itens do Lema 6 (com provas), o limitante de Farley,
+    degenerescência e um exemplo completo resolvido iteração a iteração.
+  \item[Capítulo 4 -- O pricing.] A mochila com conflitos, as heurísticas H1 e H2 (com a
+    prova de otimalidade do guloso de Dantzig para a mochila fracionária), o modelo inteiro
+    exato, cliques contra arestas e o pricing ``genérico''.
+  \item[Capítulo 5 -- Branch-and-price.] Por que não ramificar em $x_B$, a regra de
+    Ryan--Foster, a Proposição 7 e o Lema 8 (com provas), os grupos e o Lema 9, a
+    admissibilidade de colunas, a árvore, as podas e o uso do limitante de Farley.
+  \item[Capítulo 6 -- Arredondamento e tempo.] A heurística de arredondamento por cobertura
+    (e a prova de que o reparo é seguro) e o controle do limite de tempo.
+  \item[Capítulo 7 -- Implementação.] Arquivo por arquivo, estrutura de dados por estrutura
+    de dados, com trechos do código real e o fluxo de execução completo, do \codigo{main}
+    até a gravação da saída.
+  \item[Capítulo 8 -- Testes.] Como o código foi verificado de forma independente: força
+    bruta, PL completo, verificador, instâncias de Mycielski e a propriedade IRUP.
+  \item[Capítulo 9 -- Resultados.] Os números da bateria final, com análise.
+  \item[Capítulo 10 -- Decisões de projeto.] Todas as escolhas feitas, as alternativas e o
+    porquê.
+  \item[Capítulo 11 -- Exercícios.] Perguntas de revisão, com respostas, para testar o
+    entendimento.
+\end{description}
+
+\section*{Convenções visuais}
+
+\begin{intuicao}
+Caixas azuis dão a ideia por trás de um resultado, antes (ou em vez) da prova formal.
+\end{intuicao}
+
+\begin{nocodigo}
+Caixas verdes dizem \emph{onde} e \emph{como} uma ideia aparece no código entregue
+(arquivo, função, linha).
+\end{nocodigo}
+
+\begin{atencao}
+Caixas laranjas apontam armadilhas: erros sutis que é fácil cometer, e que o código
+precisou evitar.
+\end{atencao}
+
+\section*{Notação}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+símbolo & significado \\
+\midrule
+$I=\{1,\dots,n\}$ & conjunto de itens \\
+$C$ & capacidade de cada recipiente \\
+$s_i$ & tamanho do item $i$, com $0<s_i\le C$ \\
+$S_1,\dots,S_k$ & classes de conflito \\
+$s(B)=\sum_{i\in B}s_i$ & tamanho (carga) de um conjunto $B$ \\
+$\B$ & conjunto de \emph{todos} os recipientes válidos não vazios \\
+$\Bp\subseteq\B$ & colunas do problema mestre restrito (PMR) \\
+$x_B$ & variável da coluna (recipiente) $B$ \\
+$u_i$ & variável dual da restrição do item $i$ \\
+$u(B)=\sum_{i\in B}u_i$ & ``valor'' dual de um recipiente \\
+$\cred_B=1-u(B)$ & custo reduzido da coluna $B$ \\
+$\alpha^*=\max_{B\in\B}u(B)$ & valor ótimo do pricing \\
+$\OPT$ & número mínimo de recipientes \\
+$\zlp$ & valor ótimo da relaxação linear de (M) com \emph{todas} as colunas \\
+$\zpmr$ & valor ótimo do PL do PMR \\
+$\varphi_{ij}$ & fração da solução em que $i$ e $j$ estão juntos \\
+$T$, $D$ & pares ``juntos'' e ``separados'' de um nó da árvore \\
+$G$ & grupo: componente conexa do grafo $(I,T)$ \\
+$\IN$ & instância reduzida de um nó (um ``item'' por grupo) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Os resultados numerados ``Fato 1'', ``Fato 2'', ``Proposição 3'', ``Fato 4'', ``Fato 5'',
+``Lema 6'', ``Proposição 7'', ``Lema 8'' e ``Lema 9'' seguem a numeração do
+\textbf{enunciado}, para facilitar a consulta cruzada. Os resultados novos deste relatório
+têm numeração própria por capítulo.

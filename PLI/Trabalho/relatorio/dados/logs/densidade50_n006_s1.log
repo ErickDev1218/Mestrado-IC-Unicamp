@@ -1,0 +1,16 @@
+Instance: n = 6, C = 100, k = 8 conflict classes; lower bound 2
+[Heuristic: randomized FFD] round 1 (bias 0.133877): 4 bins
+[Heuristic: randomized FFD] round 4 (bias 0.748991): 3 bins
+[B&P] colunas iniciais: 9 (6 unitarias + recipientes da heuristica)
+[CG] it 1: z_PMR = 3.0000  H1 -> {2,5}  custo reduzido -1.0000
+[CG] it 2: z_PMR = 3.0000  H2 -> {2,6}  custo reduzido -1.0000
+[CG] it 3: z_PMR = 3.0000  H1 -> {3,4}  custo reduzido -1.0000
+[CG] it 4: z_PMR = 3.0000  EXATO: alpha <= 1.0000 (otimo)  Farley: z_LP >= 3.0000
+[Raiz] geracao de colunas convergiu: z_PMR = 3.000000  limitante: 3.000000 => OPT >= 3  (4 iteracoes, 12 colunas, 1 chamadas ao exato)
+[No 0] prof 0: LB 3 >= incumbente 3 -> podado
+[B&P] arvore esgotada: solucao OTIMA
+[B&P] nos: processados 1, ramificados 0, podados (inviavel 0, limitante 1, inteiro 0), abertos 0, profundidade max 0
+[B&P] colunas: 12 (H1 2, H2 1, exato 0); PLs 4; chamadas ao exato 1 (0.00s)
+[B&P] nos em que a parada antecipada por Farley teria ocorrido: 0 (desligada)
+[B&P] arredondamento: 0 chamadas, 0 com nova incumbente (0.00s)
+Feasible solution with 3 bins (lower bound 3)

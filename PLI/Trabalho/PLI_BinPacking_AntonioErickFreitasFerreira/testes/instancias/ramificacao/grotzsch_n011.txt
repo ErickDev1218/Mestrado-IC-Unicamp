@@ -1,0 +1,26 @@
+# grafo de Grotzsch (chi = 4, chi_f = 2.9): cada aresta e uma classe de 2 itens; tamanhos 1, C = 100
+# n (itens), C (capacidade), k (classes de conflito)
+11 100 20
+# tamanhos s_1 ... s_n
+1 1 1 1 1 1 1 1 1 1 1
+# classes: m_t seguido dos itens da classe
+2 1 2
+2 5 6
+2 2 6
+2 6 11
+2 2 3
+2 1 7
+2 3 7
+2 7 11
+2 3 4
+2 2 8
+2 4 8
+2 8 11
+2 4 5
+2 3 9
+2 5 9
+2 9 11
+2 1 5
+2 4 10
+2 1 10
+2 10 11

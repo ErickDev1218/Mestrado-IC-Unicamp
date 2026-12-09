@@ -1,0 +1,230 @@
+\chapter{O problema de pricing}
+\label{cap:pricing}
+
+\section{Formulação genérica: a mochila com conflitos}
+
+O pricing foi implementado sobre \textbf{elementos}, e não sobre itens. Um elemento $e$
+tem um valor $v_e$ e um peso $w_e>0$; há uma capacidade $C$ e uma relação de conflito
+entre elementos. O problema é
+\begin{align}
+\text{(KC)}\qquad \alpha^*=\max\ & \sum_e v_e\,y_e \notag\\
+\text{s.a.}\ & \sum_e w_e\,y_e\le C \label{eq:kc-cap}\\
+& y_e+y_f\le1 && \text{para cada par } \{e,f\} \text{ em conflito} \label{eq:kc-aresta}\\
+& y_e\in\{0,1\}. \notag
+\end{align}
+\begin{itemize}
+  \item \textbf{No nó raiz}, os elementos são os itens: $v_i=u_i$, $w_i=s_i$, e os
+    conflitos vêm das classes.
+  \item \textbf{Nos demais nós da árvore}, os elementos são os \textbf{grupos} de itens
+    (\cref{sec:grupos}), com $v_G=u(G)$, $w_G=s(G)$ e conflitos herdados das classes e dos
+    pares ``separados''.
+\end{itemize}
+Escrever o pricing de forma genérica foi uma decisão de projeto: o \emph{mesmo} código
+(heurísticas e exato) serve para todos os nós, e só muda a instância que se monta.
+
+\begin{nocodigo}
+\codigo{struct InstanciaMochila} em \arq{pricing.h}: \codigo{m} (número de elementos),
+\codigo{capacidade}, \codigo{valor[e]}, \codigo{peso[e]}, e os conflitos guardados de três
+formas complementares (próxima seção). O vetor \codigo{itens\_do\_elemento[e]}, mantido em
+\arq{bnp.cpp}, traduz cada elemento de volta para os itens originais.
+\end{nocodigo}
+
+\section{Conflitos: arestas ou cliques?}
+\label{sec:cliques}
+
+Uma classe $S_t$ com $p$ elementos pode ser escrita de duas formas:
+\begin{itemize}
+  \item \textbf{por arestas:} $y_e+y_f\le1$ para cada par $\{e,f\}\subseteq S_t$
+    ($p(p-1)/2$ restrições);
+  \item \textbf{por clique:} $\sum_{e\in S_t}y_e\le1$ (\emph{uma} restrição).
+\end{itemize}
+
+\begin{proposicao}
+\label[proposicao]{prop:clique}
+As duas formas têm exatamente as mesmas soluções \emph{inteiras}, mas a relaxação linear da
+forma por clique está contida na da forma por arestas, estritamente se $p\ge3$.
+\end{proposicao}
+\begin{proof}
+\emph{Mesmas soluções inteiras:} com $y\in\{0,1\}$, ``no máximo um elemento de $S_t$'' é
+equivalente a ``nenhum par de $S_t$ com os dois em 1''.
+
+\emph{Contenção:} se $\sum_{e\in S_t}y_e\le1$ e $y\ge0$, então para qualquer par
+$y_e+y_f\le\sum_{e\in S_t}y_e\le1$. Logo todo ponto da relaxação por clique satisfaz as
+arestas.
+
+\emph{Estrita para $p\ge3$:} tome três elementos $a,b,c$ da classe com
+$y_a=y_b=y_c=\tfrac12$ (e os demais em 0). Cada aresta dá $\tfrac12+\tfrac12=1\le1$
+(satisfeita), mas a clique dá $\tfrac32>1$ (violada).
+\end{proof}
+
+\begin{intuicao}
+O Gurobi resolve o modelo inteiro com branch-and-bound, e a qualidade dos seus limitantes
+vem da relaxação linear. Com cliques a relaxação é mais ``apertada'', então ele poda mais e
+termina antes. É a mesma lição do \cref{cap:formulacoes}, em escala menor: entre
+formulações com as mesmas soluções inteiras, prefira a de relaxação mais forte.
+\end{intuicao}
+
+\paragraph{Cliques nos nós da árvore.} Num nó, a classe $S_t$ vira a clique formada pelos
+\emph{grupos} que tocam $S_t$. Isso continua válido porque (i) um recipiente tem no máximo
+um item de $S_t$, e (ii) um grupo válido tem no máximo um item de $S_t$; logo um recipiente
+contém no máximo um grupo que toca $S_t$. Os pares ``separados'' do branching não formam
+cliques e viram restrições de aresta.
+
+\begin{nocodigo}
+\arq{pricing.h}: os conflitos ficam guardados em (1) \codigo{cliques} (lista de cliques,
+usada pelo exato), (2) \codigo{pares\_extras} (arestas fora das cliques, usadas pelo
+exato), (3) a matriz \codigo{conflito[e][f]} e as listas \codigo{vizinhos[e]} (usadas pela
+heurística). \codigo{AdicionarClique} registra a clique e marca todos os seus pares na
+matriz; \codigo{AdicionarConflito} registra um par extra \emph{só se} ele ainda não estiver
+marcado (assim, um par já coberto por uma clique não gera aresta redundante).
+\end{nocodigo}
+
+\section{Heurística H1: o guloso de Dantzig}
+
+\paragraph{O algoritmo.} Considere só os elementos com $v_e>0$ (\cref{lema:ignorar}),
+ordenados por $v_e/w_e$ decrescente (``valor por unidade de espaço''). Percorra a lista e
+coloque cada elemento que \emph{cabe} e \emph{não conflita} com os já escolhidos.
+
+\subsection{Por que essa ordem? A mochila fracionária}
+
+A ordem vem da \textbf{mochila fracionária} (\emph{sem} conflitos), em que se pode levar
+uma fração $y_e\in[0,1]$ de cada elemento.
+
+\begin{teorema}[Dantzig \cite{dantzig}]
+\label[teorema]{teo:dantzig}
+Ordene os elementos com $v_1/w_1\ge v_2/w_2\ge\dots$. Tome $y_1=y_2=\dots=y_{r-1}=1$, em
+que $r$ é o primeiro elemento que não cabe por inteiro; tome $y_r$ = a fração que cabe, e os
+demais em 0. Essa solução é ótima para a mochila fracionária.
+\end{teorema}
+\begin{proof}[Prova (argumento de troca)]
+Suponha valores $v_e>0$ (os demais nunca ajudam) e o caso interessante em que nem todos os
+elementos cabem, de modo que a gulosa usa toda a capacidade. Seja $y^*$ ótima; podemos supor
+que ela também usa toda a capacidade (senão, aumentar alguma coordenada aumentaria o valor).
+Se $y^*\ne y^g$, como as duas têm o mesmo peso total $C$ e a gulosa ``enche'' os primeiros
+elementos ao máximo, existem $a<b$ (na ordem) com $y^*_a<y^g_a$ e $y^*_b>y^g_b$: a solução
+ótima leva ``menos'' de um elemento mais eficiente e ``mais'' de um menos eficiente. Transfira um espaço $\delta>0$ pequeno de $b$
+para $a$: diminua $y^*_b$ de $\delta/w_b$ e aumente $y^*_a$ de $\delta/w_a$. O peso total
+não muda, e o valor muda de
+\[
+  \delta\left(\frac{v_a}{w_a}-\frac{v_b}{w_b}\right)\ \ge\ 0 .
+\]
+Repetindo a troca, chega-se à solução gulosa sem nunca diminuir o valor; logo a gulosa
+também é ótima.
+\end{proof}
+
+O mesmo tipo de argumento prova a \emph{regra de Smith} para escalonamento
+($1\,\|\,\sum w_jC_j$: ordenar por $w_j/p_j$), o que explica a semelhança entre as duas
+regras: ambas ordenam por uma razão e ambas se provam por troca.
+
+\subsection{Por que H1 é só uma heurística}
+
+Para a mochila \textbf{0-1}, e mais ainda com conflitos, o guloso pode falhar.
+
+\begin{exemplo}[Falha pela capacidade]
+$C=10$; elemento $a$: $w=1$, $v=0{,}2$ (razão $0{,}20$); elemento $b$: $w=10$, $v=1{,}5$
+(razão $0{,}15$). O guloso escolhe $a$, e $b$ não cabe mais: valor $0{,}2<1$, ``nenhuma
+coluna''. Mas $\{b\}$ tem valor $1{,}5>1$.
+\end{exemplo}
+
+\begin{exemplo}[Falha pelos conflitos]
+Um elemento de razão alta que conflita com muitos outros entra primeiro e bloqueia uma
+combinação muito melhor desses outros.
+\end{exemplo}
+
+\section{Heurística H2: guloso multi-início}
+
+Para cada elemento $j$ com $v_j>0$: comece com $B=\{j\}$ (``força'' $j$ dentro) e complete
+com o guloso na ordem de Dantzig. Fique com a melhor das tentativas.
+\begin{itemize}
+  \item Cada tentativa responde, aproximadamente, a ``qual a melhor coluna que contém
+    $j$?''. Nos contraexemplos acima, a tentativa com semente $b$ acha $\{b\}$.
+  \item \textbf{H1 é um caso particular de H2}: a tentativa com semente igual ao primeiro
+    elemento da ordem reproduz exatamente H1 (o primeiro elemento sempre cabe, pois
+    $w_e\le C$).
+\end{itemize}
+
+\subsection{A cascata}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+nível & método & custo & quando roda \\
+\midrule
+1 & H1 & $O(m\log m+\textstyle\sum_e\deg e)$ & sempre \\
+2 & H2 & $O(m\cdot(m+\textstyle\sum_e\deg e))$ & só se H1 falhar \\
+3 & exato (PI) & exponencial no pior caso & só se H1 e H2 falharem \\
+\bottomrule
+\end{tabular}
+\end{center}
+O mais barato vem primeiro. É o mesmo princípio que o enunciado impõe entre heurística e
+exato (Seção 10.1, requisito 2). Em cada iteração é adicionada \textbf{uma} coluna: a melhor
+encontrada pelo nível que teve sucesso.
+
+\begin{nocodigo}[: \arq{pricing.cpp}]
+\begin{itemize}
+  \item \codigo{OrdemGulosa}: filtra $v_e>10^{-9}$ e ordena comparando
+    \codigo{valor[a]*peso[b]} com \codigo{valor[b]*peso[a]} (\textbf{sem divisão}, evitando
+    erro de arredondamento na ordenação); desempates: maior valor, depois menor índice
+    (ordem determinística).
+  \item \codigo{Guloso(semente)}: mantém um vetor \codigo{bloqueado}, com
+    \codigo{bloqueado[f]=1} se $f$ já está em $B$ \emph{ou} conflita com algum elemento de
+    $B$. O teste ``pode entrar?'' vira \codigo{!bloqueado[e] \&\& cabe}, em $O(1)$; cada
+    inserção custa $O(\deg e)$ para marcar os vizinhos.
+  \item \codigo{PricingHeuristico}: H1; se falhar, H2 com uma semente por candidato;
+    devolve a melhor coluna com valor $>$ limiar e a estratégia (1 ou 2).
+\end{itemize}
+\end{nocodigo}
+
+\section{O pricing exato: programa inteiro}
+\label{sec:exato}
+
+\begin{align*}
+\alpha^*=\max\ & \sum_e v_e\,y_e\\
+\text{s.a.}\ & \textstyle\sum_e w_e\,y_e\le C\\
+& \textstyle\sum_{e\in K}y_e\le1 && \text{para cada clique } K\\
+& y_e+y_f\le1 && \text{para cada par extra } \{e,f\}\\
+& y_e\in\{0,1\},\quad y_e=0 \text{ se } v_e\le0 .
+\end{align*}
+
+Detalhes de implementação, todos com uma razão:
+\begin{description}
+  \item[Um modelo por nó.] Dentro de um nó, as restrições não mudam; só os coeficientes da
+    função objetivo (as duais). O modelo é montado no construtor de \codigo{PricingExato} e,
+    a cada chamada, só \codigo{Obj} e \codigo{UB} são atualizados, em lote.
+  \item[$y_e=0$ se $v_e\le0$.] Pelo \cref{lema:ignorar}; feito com \codigo{UB = 0}.
+  \item[\codigo{MIPGap = 0}, \codigo{MIPGapAbs = 1e-7}.] Queremos $\alpha^*$ exato, para que o
+    limitante de Farley seja o mais forte possível.
+  \item[\codigo{ObjBound}, nunca \codigo{ObjVal}.] O Gurobi informa o valor da melhor solução
+    encontrada (\codigo{ObjVal}) e um limitante superior provado (\codigo{ObjBound}
+    $\ge\alpha^*$). Todo certificado (convergência, Farley) usa \codigo{ObjBound}. Assim,
+    mesmo se o exato for interrompido por tempo, $\zpmr/\max(1,\text{ObjBound})$ continua
+    sendo um limitante válido: um $\alpha$ maior só enfraquece o limitante, nunca o torna
+    errado.
+  \item[O valor da coluna é recalculado.] A coluna devolvida tem o seu valor recalculado a
+    partir dos valores originais (\codigo{res.valor += valor[e]}), sem confiar no
+    \codigo{ObjVal}.
+  \item[\codigo{Threads = 1}.] Execução determinística e comparável.
+\end{description}
+
+\begin{atencao}
+O enunciado (Seção 10.1, requisito 4) só permite o Gurobi com variáveis inteiras em dois
+lugares: no pricing exato (este modelo) e na heurística de arredondamento. No resto (o PL do
+PMR, os limitantes, as podas), o Gurobi é usado \emph{só} como solver de PL. No código, as
+únicas variáveis \codigo{GRB\_BINARY} estão em \arq{pricing_exato.cpp} e
+\arq{arredondamento.cpp}; as do PMR são \codigo{GRB\_CONTINUOUS}.
+\end{atencao}
+
+\section{Por que não programação dinâmica?}
+
+A PD clássica da mochila tem custo $O(m\,C)$ e resolve a mochila \emph{sem conflitos}. Dois
+problemas:
+\begin{enumerate}
+  \item é \textbf{pseudopolinomial}: polinomial no \emph{valor} de $C$, exponencial no
+    número de bits de $C$ (com $C=10^9$ seria inviável);
+  \item os conflitos quebram a estrutura: o estado ``capacidade usada'' não sabe
+    \emph{quais} elementos já estão dentro.
+\end{enumerate}
+Ela poderia ser usada como \emph{limitante} (ignorar conflitos dá $\alpha_{PD}\ge\alpha^*$,
+um $\alpha$ válido para Farley), mas não como método exato. Um branch-and-bound
+combinatório próprio (com o limitante de Dantzig) seria uma alternativa viável; o modelo
+inteiro no Gurobi foi escolhido por ser curto, robusto e fornecer \codigo{ObjBound} de graça.

@@ -1,0 +1,39 @@
+Instance: n = 200, C = 100, k = 9913 conflict classes; lower bound 62
+[Heuristic: randomized FFD] round 1 (bias 0.133877): 67 bins
+[Heuristic: randomized FFD] round 3 (bias 0.677791): 66 bins
+[Heuristic: randomized FFD] round 39 (bias 0.010538): 65 bins
+[B&P] colunas iniciais: 265 (200 unitarias + recipientes da heuristica)
+[Raiz] geracao de colunas convergiu: z_PMR = 61.360000  limitante: 61.360000 => OPT >= 62  (898 iteracoes, 1162 colunas, 1 chamadas ao exato)
+[Arred] no 0: nova incumbente com 64 recipientes (1162 colunas, 6.00s)
+[B&P] 7.1s: nos 1, abertos 2, LB 62, incumbente 64, colunas 1162
+[B&P] 8.2s: nos 18, abertos 19, LB 62, incumbente 64, colunas 1292
+[B&P] 9.2s: nos 34, abertos 35, LB 62, incumbente 64, colunas 1503
+[B&P] 10.2s: nos 48, abertos 49, LB 62, incumbente 64, colunas 1651
+[Arred] no 97: nova incumbente com 63 recipientes (1681 colunas, 6.00s)
+[B&P] 16.5s: nos 50, abertos 51, LB 62, incumbente 63, colunas 1681
+[B&P] 17.5s: nos 59, abertos 60, LB 62, incumbente 63, colunas 1784
+[B&P] 21.5s: nos 62, abertos 63, LB 62, incumbente 63, colunas 1872
+[B&P] 22.8s: nos 63, abertos 64, LB 62, incumbente 63, colunas 1884
+[B&P] 25.4s: nos 64, abertos 65, LB 62, incumbente 63, colunas 1902
+[B&P] 28.6s: nos 65, abertos 66, LB 62, incumbente 63, colunas 1917
+[B&P] 30.4s: nos 66, abertos 67, LB 62, incumbente 63, colunas 1926
+[B&P] 31.8s: nos 67, abertos 68, LB 62, incumbente 63, colunas 1939
+[B&P] 35.0s: nos 68, abertos 69, LB 62, incumbente 63, colunas 1950
+[B&P] 36.8s: nos 71, abertos 72, LB 62, incumbente 63, colunas 1959
+[B&P] 38.0s: nos 73, abertos 74, LB 62, incumbente 63, colunas 1990
+[B&P] 39.7s: nos 74, abertos 75, LB 62, incumbente 63, colunas 1999
+[B&P] 41.1s: nos 75, abertos 76, LB 62, incumbente 63, colunas 2013
+[B&P] 43.7s: nos 76, abertos 77, LB 62, incumbente 63, colunas 2026
+[B&P] 46.1s: nos 79, abertos 80, LB 62, incumbente 63, colunas 2050
+[B&P] 47.3s: nos 81, abertos 82, LB 62, incumbente 63, colunas 2061
+[B&P] 49.0s: nos 83, abertos 84, LB 62, incumbente 63, colunas 2072
+[B&P] 50.1s: nos 87, abertos 88, LB 62, incumbente 63, colunas 2111
+[B&P] 51.1s: nos 94, abertos 95, LB 62, incumbente 63, colunas 2148
+[B&P] 57.6s: nos 100, abertos 101, LB 62, incumbente 63, colunas 2163
+[B&P] no 201 (prof 101): nova incumbente com 62 recipientes
+[B&P] arvore esgotada: solucao OTIMA
+[B&P] nos: processados 102, ramificados 101, podados (inviavel 0, limitante 101, inteiro 1), abertos 0, profundidade max 101
+[B&P] colunas: 2163 (H1 978, H2 757, exato 89); PLs 1926; chamadas ao exato 191 (37.05s)
+[B&P] nos em que a parada antecipada por Farley teria ocorrido: 11 (desligada)
+[B&P] arredondamento: 3 chamadas, 2 com nova incumbente (18.00s)
+Feasible solution with 62 bins (lower bound 62)
